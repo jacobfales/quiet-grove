@@ -1,0 +1,75 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Acts Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: follow-along map for Acts
+   IDEA the same 3-zone route as "Acts in one picture", now on real maps
+   PICTURE two terrain maps with numbered stops that match scenes 1 to 12
+   COLOUR parchment ground; blue / purple / teal zones; gold, green, purple, red for Paul's 4 trips
+   TYPE EB Garamond + Nunito Sans
+   LAYOUT laptop: map left, numbered stops right, per part; phone: map then stops */
+:root{color-scheme:light dark;--bg:light-dark(#f6f2ea,#15171c);--ink:light-dark(#1f2430,#ece7dd);--soft:light-dark(#4a4f5c,#b9b4aa);--card:light-dark(#fbf9f4,#1d2027);--z1:light-dark(#1f5fa8,#4f8fd8);--z2:light-dark(#6b4fa0,#9d83d4);--z3:light-dark(#0e6e76,#3fa6ae);--t1:#b8860b;--t2:#2e7d32;--t3:#6a1b9a;--t4:#c62828}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Nunito Sans',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-family:'EB Garamond',Georgia,serif;font-weight:600;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+.lede{font-size:17px;color:var(--soft);margin:0 0 22px;max-width:64ch}
+.lede b{color:var(--ink)}
+.part{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start;margin:0 0 36px}
+.part.two{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.map{border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 10%,transparent)}
+.map img{display:block;width:100%;height:auto}
+.side h2{font-family:'EB Garamond',Georgia,serif;font-weight:600;font-size:32px;line-height:1.05;margin:0 0 4px}
+.side .sub{color:var(--soft);margin:0 0 14px;font-size:15px}
+.stops{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.s{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;background:var(--card);border-radius:12px;padding:12px 14px;align-items:start}
+.num{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px}
+.s h3{margin:0;font-size:17px;line-height:1.25}
+.s .where{font-size:14px;font-weight:700;color:var(--c);margin:1px 0 2px}
+.s p{margin:0;font-size:15px;color:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0 0 14px;font-size:14px;font-weight:700}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:22px;height:5px;border-radius:3px;background:var(--c);display:inline-block}
+@media(max-width:860px){.part,.part.two{grid-template-columns:1fr}}
+</style>
+
+<div class="band"><div class="wrap">
+<h1>Acts on the map</h1>
+<p class="lede">The same 12 scenes as <b>Acts in one picture</b>, on real maps. Find a number on the map, then read it on the right. Colors match: <b style="color:var(--z1)">Jerusalem</b>, <b style="color:var(--z2)">Judea and Samaria</b>, <b style="color:var(--z3)">the whole world</b>.</p>
+
+<section class="part">
+<div class="map"><img src="acts_map1.jpg" alt="Map of Acts 1 to 12: Jerusalem, Samaria, the Gaza road, Joppa, Caesarea, Damascus and Antioch, with numbered stops"></div>
+<div class="side">
+<h2>Part 1 and 2 · ch. 1 to 12</h2>
+<p class="sub">From Jerusalem out to Samaria, Syria and the coast. Mostly Peter.</p>
+<ol class="stops">
+<li class="s" style="--c:var(--z1)"><div class="num">1–4</div><div><h3>Jesus goes up · Pentecost · jail · Stephen</h3><div class="where">Jerusalem</div><p>The church starts here. 3,000 baptized. Stephen is killed, and believers scatter.</p></div></li>
+<li class="s" style="--c:var(--z2)"><div class="num">5</div><div><h3>Philip</h3><div class="where">Samaria → the Gaza road</div><p>Preaches to Samaritans, then baptizes an Ethiopian on the road.</p></div></li>
+<li class="s" style="--c:var(--z2)"><div class="num">6</div><div><h3>Saul sees Jesus</h3><div class="where">Jerusalem → Damascus</div><p>On his way to arrest Christians. Blind 3 days, then baptized.</p></div></li>
+<li class="s" style="--c:var(--z2)"><div class="num">7</div><div><h3>Cornelius</h3><div class="where">Joppa → Caesarea, then Antioch</div><p>Peter’s vision in Joppa. First Gentile baptized in Caesarea. “Christians” first named in Antioch.</p></div></li>
+<li class="s" style="--c:var(--z1)"><div class="num">8</div><div><h3>Peter freed</h3><div class="where">Jerusalem</div><p>Herod kills James and jails Peter. An angel lets him out.</p></div></li>
+</ol>
+</div>
+</section>
+
+<section class="part two">
+<div class="map"><img src="acts_map2.jpg" alt="Map of Acts 13 to 28: Paul's three trips from Antioch and his voyage as a prisoner to Rome, with numbered stops"></div>
+<div class="side">
+<h2>Part 3 · ch. 13 to 28</h2>
+<p class="sub">Paul’s 3 trips from Antioch, then a prisoner to Rome.</p>
+<div class="legend"><span style="--c:var(--t1)"><i></i>Trip 1</span><span style="--c:var(--t2)"><i></i>Trip 2</span><span style="--c:var(--t3)"><i></i>Trip 3</span><span style="--c:var(--t4)"><i></i>To Rome</span></div>
+<ol class="stops">
+<li class="s" style="--c:var(--t1)"><div class="num">9</div><div><h3>Trip 1</h3><div class="where">Antioch → Cyprus → Lystra</div><p>Paul and Barnabas. Stoned in Lystra, gets back up.</p></div></li>
+<li class="s" style="--c:var(--z3)"><div class="num">10</div><div><h3>The big decision</h3><div class="where">Jerusalem</div><p>Gentiles don’t have to live the law of Moses (ch. 15).</p></div></li>
+<li class="s" style="--c:var(--t2)"><div class="num">11</div><div><h3>Trips 2 and 3</h3><div class="where">Philippi → Athens → Corinth → Ephesus</div><p>Jail and an earthquake, Mars Hill, 18 months in Corinth, 3 years in Ephesus. Then arrested in Jerusalem.</p></div></li>
+<li class="s" style="--c:var(--t4)"><div class="num">12</div><div><h3>To Rome</h3><div class="where">Caesarea → Malta → Rome</div><p>2 years in prison, a shipwreck, then house arrest in Rome. Acts ends.</p></div></li>
+</ol>
+</div>
+</section>
+</div></div>
+
+<script id="outlinks">document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&a.origin&&a.origin!==location.origin)a.target="_blank"},true)</script></body></html>

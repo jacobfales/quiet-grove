@@ -1,0 +1,126 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Mis Lecciones</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;600;700&display=swap">
+<style>
+/* Layout: one column. Top = two short lists (working on now, got it down). Below = the full checklist grouped by lesson, one color per group. Tap a row to move it: not yet -> working on -> got it. */
+:root{
+  --bg:#eef1f5; --surface:#ffffff; --ink:#1c2633; --muted:#5d6b7b; --line:#d5dde6;
+  --l1:#2f6db3; --l2:#7a4bb0; --l3:#1f8a80; --cada:#6b7480; --msg:#b5563a; --new:#c4467a;
+  --work:#c98a12; --worksoft:#fbefd2; --done:#2e8b4e; --donesoft:#dcf1e3;
+  --display:"Fraunces",Georgia,serif; --body:"Figtree",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121821; --surface:#1a222d; --ink:#e7edf3; --muted:#9aa8b6; --line:#2b3644;
+  --l1:#7fb0ea; --l2:#b896e6; --l3:#62c9bd; --cada:#a9b2bc; --msg:#ea9a80; --new:#ee8db4;
+  --work:#f0b94a; --worksoft:#3a2f17; --done:#6fd08f; --donesoft:#17331f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121821; --surface:#1a222d; --ink:#e7edf3; --muted:#9aa8b6; --line:#2b3644;
+  --l1:#7fb0ea; --l2:#b896e6; --l3:#62c9bd; --cada:#a9b2bc; --msg:#ea9a80; --new:#ee8db4;
+  --work:#f0b94a; --worksoft:#3a2f17; --done:#6fd08f; --donesoft:#17331f; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;padding-inline:16px;padding-block:28px 60px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1,h2{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:2rem;line-height:1.1}
+h2{font-size:1.2rem}
+.sub{color:var(--muted);margin:6px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-size:.85rem}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-weight:700;border:1px solid var(--line);background:var(--surface)}
+.pill i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.now{border-top:5px solid var(--work)}
+.have{border-top:5px solid var(--done)}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.count{font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem}
+.empty{color:var(--muted);font-size:.92rem;margin:0}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.mini li{display:flex;gap:8px;align-items:center;font-weight:600}
+.mini li .tag{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c);min-width:5.2rem}
+.group{border-left:5px solid var(--c)}
+.group h2{color:var(--c)}
+.group .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.group .bar b{display:block;height:100%;background:var(--done);width:0}
+button.row{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;width:100%;padding:8px 10px;border-radius:9px;background:var(--bg)}
+button.row:focus-visible{outline:3px solid var(--work);outline-offset:2px}
+.box{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:var(--surface)}
+.row .name{min-width:0}
+.row .st{font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.row.work{background:var(--worksoft)} .row.work .box{border-color:var(--work);background:var(--work)} .row.work .st{color:var(--work)}
+.row.done{background:var(--donesoft)} .row.done .box{border-color:var(--done);background:var(--done)} .row.done .st{color:var(--done)}
+.row.done .name{text-decoration:line-through;text-decoration-color:var(--done)}
+.docs{display:flex;flex-wrap:wrap;gap:8px}
+.docs:empty{display:none}
+.docs a{font-size:.85rem;font-weight:700;color:var(--c);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.later p{margin:0}
+.later a{color:var(--l1)}
+.bigdoc{display:block;text-align:center;font-weight:700;text-decoration:none;color:var(--surface);background:var(--l1);padding:12px 16px;border-radius:12px}
+.plan a{color:var(--l1)}
+.plan ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:4px}
+.note{font-size:.85rem;color:var(--muted);margin:0}
+@media (prefers-reduced-motion:no-preference){button.row{transition:background .15s}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Mis Lecciones</h1>
+    <p class="sub">Tap a part once = working on it. Tap again = got it down.</p>
+  </header>
+
+  <a class="bigdoc" href="https://docs.google.com/document/d/1Grx_QMXDoygExQyBhcrzL9Y0xV-TpiL2IzMeuQWhYBQ/edit" target="_blank" rel="noopener">Open Edited Lessons ↗</a>
+
+  <section class="card now"><div class="head"><h2>Working on now</h2><span class="count" id="nNow"></span></div><ul class="mini" id="nowList"></ul></section>
+  <section class="card have"><div class="head"><h2>Got it down</h2><span class="count" id="nHave"></span></div><ul class="mini" id="haveList"></ul></section>
+
+  <div id="groups"></div>
+  <section class="card later">
+    <p><b>Later:</b> a few spiritual messages you like (after Lessons 1 to 3).</p>
+    <p><b>Old notes:</b> all kept in the <a href="https://drive.google.com/drive/folders/1JQFa36nSIMR4fYwzZnTeagjimbpmIUn1" target="_blank" rel="noopener">Missionary · Everything folder</a>.</p>
+  </section>
+  <p class="note" id="save">Saved for you on every device.</p>
+</div>
+
+<script>
+(function(){
+  var G=[
+    {k:'l1',name:'Lección 1 · La Restauración',c:'var(--l1)',tag:'Lección 1',items:['Intro','Profetas','Jesús','Apostasía','José Smith','Autoridad','Libro de Mormón','Testimonio']},
+    {k:'l2',name:'Lección 2 · El Plan de Salvación',c:'var(--l2)',tag:'Lección 2',items:['Apertura','Vida premortal','Adán y Eva','Vida en la tierra','Jesucristo','Mundo de los espíritus','Resurrección y Juicio','Los tres reinos de gloria','Testimonio']},
+    {k:'l3',name:'Lección 3 · El Evangelio de Jesucristo',c:'var(--l3)',tag:'Lección 3',items:['Introducción','La Fe','El Arrepentimiento','El Bautismo','El Espíritu Santo','Perseverar hasta el fin','Final']},
+    {k:'cada',name:'Every lesson · open + close',c:'var(--cada)',tag:'Every lesson',doc:['Cada lección','https://docs.google.com/document/d/18yMHhja_qb9SPb7elB5wl4yGHghdrA_0z7DzCE0eN9k/edit'],items:['Para abrir','Para cerrar']}
+  ];
+  var ALL=[];G.forEach(function(g){g.items.forEach(function(n,i){ALL.push({id:g.k+'-'+i,g:g,name:n})})});
+  var st={}, ref=null, LABEL={'':'Not yet',work:'Working on',done:'Got it'}, NEXT={'':'work',work:'done',done:''};
+  function lsGet(){try{return JSON.parse(localStorage.getItem('ml-st'))||null}catch(e){return null}}
+  function lsPut(){try{localStorage.setItem('ml-st',JSON.stringify(st))}catch(e){}}
+  var l=lsGet(); if(l) st=l;
+  var groups=document.getElementById('groups');
+  G.forEach(function(g){
+    var s=document.createElement('section');s.className='card group';s.style.setProperty('--c',g.c);s.style.marginBottom='20px';
+    s.innerHTML='<div class="head"><h2></h2><span class="count"></span></div><div class="bar"><b></b></div><div class="docs"></div><ul></ul>';
+    if(g.doc){for(var j=0;j<g.doc.length;j+=2){var a=document.createElement('a');a.href=g.doc[j+1];a.target='_blank';a.rel='noopener';a.textContent='Open: '+g.doc[j]+' ↗';s.querySelector('.docs').appendChild(a)}}
+    if(g.hint){var p=document.createElement('p');p.className='note';p.textContent=g.hint;s.appendChild(p)}
+    s.querySelector('h2').textContent=g.name;g.el=s;
+    g.items.forEach(function(n,i){
+      var id=g.k+'-'+i,li=document.createElement('li'),b=document.createElement('button');
+      b.className='row';b.type='button';b.id='r-'+id;
+      b.innerHTML='<span class="box"></span><span class="name"></span><span class="st"></span>';
+      b.querySelector('.name').textContent=n;
+      b.onclick=function(){st[id]=NEXT[st[id]||''];if(!st[id])delete st[id];paint();save()};
+      li.appendChild(b);s.querySelector('ul').appendChild(li)});
+    groups.appendChild(s)});
+  function mini(el,list,empty){el.innerHTML='';if(!list.length){el.innerHTML='<li class="empty"></li>';el.firstChild.textContent=empty;return}
+    list.forEach(function(x){var li=document.createElement('li');li.style.setProperty('--c',x.g.c);li.innerHTML='<span class="tag"></span><span></span>';li.firstChild.textContent=x.g.tag;li.lastChild.textContent=x.name;el.appendChild(li)})}
+  function paint(){
+    ALL.forEach(function(x){var v=st[x.id]||'',b=document.getElementById('r-'+x.id);b.className='row'+(v?' '+v:'');b.querySelector('.st').textContent=LABEL[v];b.querySelector('.box').textContent=v==='done'?'✓':'';b.setAttribute('aria-label',x.g.tag+', '+x.name+': '+LABEL[v])});
+    G.forEach(function(g){var d=0;g.items.forEach(function(n,i){if(st[g.k+'-'+i]==='done')d++});g.el.querySelector('.count').textContent=g.items.length?d+' of '+g.items.length:'';g.el.querySelector('.bar b').style.width=(g.items.length?100*d/g.items.length:0)+'%'});
+    var now=ALL.filter(function(x){return st[x.id]==='work'}),have=ALL.filter(function(x){return st[x.id]==='done'});
+    mini(document.getElementById('nowList'),now,'Nothing yet. Tap a row below to start one.');
+    mini(document.getElementById('haveList'),have,'Nothing checked off yet. Tap a row twice when you can say it without looking.');
+    document.getElementById('nNow').textContent=now.length;document.getElementById('nHave').textContent=have.length+' of '+ALL.length}
+  function save(){lsPut();if(ref)ref.set({st:st,updated:new Date().toISOString()}).catch(function(){document.getElementById('save').textContent='Saved on this device only. Could not reach the cloud.'})}
+  paint();
+  if(window.claude&&claude.use)claude.use('db').then(function(db){if(!db)return;ref=db.doc('lessons/status');
+    ref.onSnapshot(function(snap){var d=snap&&(snap.data?snap.data():snap);if(d&&d.st){st=d.st;lsPut();paint()}})}).catch(function(){});
+})();
+</script>
+
+<script id="outlinks">document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&a.origin&&a.origin!==location.origin)a.target="_blank"},true)</script></body></html>

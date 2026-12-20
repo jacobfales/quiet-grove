@@ -1,0 +1,204 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Religion 250 Midterm 2 Practice Test</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one narrow column of question cards, sticky score bar on top, matching set at the end */
+:root{
+  --bg:#f5f4f8; --card:#ffffff; --fg:#1d1b26; --muted:#615d72; --line:#dcd9e6;
+  --accent:#4b3fb8; --accent-soft:#e9e6fb; --good:#1f7a4d; --good-soft:#e3f4ea; --bad:#b3362f; --bad-soft:#fbe7e5;
+  --display:"Fraunces",Georgia,serif; --body:"Inter",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14131b; --card:#1d1c27; --fg:#ecebf3; --muted:#a19db3; --line:#33313f;
+  --accent:#a99dff; --accent-soft:#2a2645; --good:#6fd39c; --good-soft:#163024; --bad:#f08a82; --bad-soft:#3a1d1b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14131b; --card:#1d1c27; --fg:#ecebf3; --muted:#a19db3; --line:#33313f;
+  --accent:#a99dff; --accent-soft:#2a2645; --good:#6fd39c; --good-soft:#163024; --bad:#f08a82; --bad-soft:#3a1d1b; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px;display:flex;flex-direction:column;gap:16px}
+h1{font:600 clamp(26px,5vw,36px)/1.15 var(--display);margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:4px 0 0}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.score{font-weight:600;font-variant-numeric:tabular-nums}
+.track{flex:1;min-width:120px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--accent);transition:width .3s}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:6px 12px;border-radius:8px}
+.btn:hover{border-color:var(--accent)}
+.btn:focus-visible,.opt:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sect{font:600 13px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.q h3{margin:0;font:600 17px/1.4 var(--body)}
+.q h3 span{color:var(--muted);font-weight:500;margin-right:6px;font-variant-numeric:tabular-nums}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1px solid var(--line);background:transparent;color:var(--fg);padding:10px 12px;border-radius:8px;display:flex;gap:10px}
+.opt b{color:var(--muted);font-weight:600}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.why{margin:0;padding:10px 12px;border-radius:8px;background:var(--accent-soft);font-size:15px}
+.why strong{color:var(--accent)}
+.match{display:grid;gap:10px}
+.mrow{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;align-items:center}
+.mrow label{font-weight:500}
+select{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);min-width:0;width:100%}
+select.right{border-color:var(--good);background:var(--good-soft)}
+select.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.done{background:var(--card);border:2px solid var(--accent);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.done h2{margin:0;font:600 26px var(--display)}
+@media (max-width:480px){.mrow{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Religion 250 Midterm 2 Practice Test</h1>
+    <p class="sub">Built like the real exam: 57 questions in class order. About half are "which gospel" questions, #42 is the professor's own sample question, and 52-57 match each antithesis to its commandment. Tap an answer to check it.</p>
+  </header>
+  <div class="bar">
+    <span class="score" id="score">0 / 0 right</span>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <button class="btn" id="retry" type="button">Redo the ones I missed</button>
+    <button class="btn" id="reset" type="button">Start over</button>
+  </div>
+  <div id="list"></div>
+  <div class="done" id="done" hidden></div>
+</div>
+
+<script>
+const G=["Matthew","Mark","Luke","John"];
+const g=(q,ans,why)=>[q,G,G.indexOf(ans),why,true];
+const Q=[
+["The four gospels",[
+g("Which gospel was written first?","Mark","Mark, about 60 to 65 AD, in Rome. Matthew and Luke copied from it."),
+g("Which gospel is Peter's memories, written down by his helper?","Mark","Mark was Peter's helper in Rome (Eusebius)."),
+g("Which gospel presents Jesus as the Messiah, the Son of David, for the Jews?","Matthew","Matthew writes to Jews and keeps proving Jesus is their promised king."),
+g("Which gospel presents Jesus as a universal savior?","Luke","The professor's own example. Luke: Jesus saves everybody, Jew and Gentile, man and woman, rich and poor."),
+g("Which gospel has the most human Christology (Jesus gets angry, sighs, heals a blind man in two tries)?","Mark","Mark is the most human. John is the most divine."),
+g("Which gospel has the highest Christology, showing Jesus as fully God?","John","John 1:1: 'the Word was God.' John is the 10."),
+g("Which gospel is NOT one of the Synoptic Gospels?","John","John does his own thing. Matthew, Mark and Luke 'see the same way.'"),
+g("Which gospel quotes the Old Testament the most?","Matthew","Matthew writes for Jews, so he keeps showing prophecy fulfilled."),
+g("Which gospel presents Jesus as a new Moses who gives five big sermons?","Matthew","Moses gave the law on a mountain; Jesus gives the Sermon on the Mount."),
+g("Which gospel was written by a Gentile doctor who was not an eyewitness and interviewed people like Mary?","Luke","Luke 1:1-3."),
+g("Which gospel was written by a former tax collector?","Matthew","Matthew, also called Levi (Matthew 9:9)."),
+g("Which gospel is the shortest and keeps saying 'immediately'?","Mark","Mark is short and fast."),
+g("Which gospel has no birth story and starts with Jesus already grown, at his baptism?","Mark","Mark skips the childhood."),
+g("Which gospel is the shortest, yet gives the MOST detail when it tells the same story as the others?","Mark","The woman with the issue of blood: Matthew uses 3 verses, Mark uses 10."),
+g("Which gospel keeps some of the Aramaic words Jesus actually spoke?","Mark","Jesus spoke Aramaic. Mark keeps phrases like 'Talitha cumi.'"),
+g("Which gospel is the hardest on Peter?","Mark","It's Peter's own memories, and Peter is hard on himself."),
+g("Which gospel tells the birth story from Joseph's side, with the star and the wise men?","Matthew","Matthew tells the royal version."),
+g("Which gospel has the shepherds and the feeding trough?","Luke","Luke tells the lowly version, from Mary's side."),
+g("Which gospel lists Jesus's family tree in three sets of 14?","Matthew","14 = D-V-D = David. Son of David."),
+g("Which gospel writer also wrote the book of Acts, in the best Greek of the four?","Luke","Luke and Acts are about 27% of the New Testament."),
+g("Which gospel pays the most attention to women, outsiders and the Holy Ghost?","Luke","Luke, the gospel for everybody."),
+g("Which gospel was published at Ephesus?","John","John, the disciple whom Jesus loved."),
+g("Which gospel is the only one with the wedding at Cana, Nicodemus and Lazarus?","John","Those stories are only in John."),
+g("Which gospel's writer never names himself and calls himself 'the disciple whom Jesus loved'?","John","John."),
+g("Which gospel ends at 16:8 with the women running from the tomb, scared?","Mark","Mark's ending."),
+g("Which gospel's symbol is the ox?","Luke","Mark lion, Matthew angel, Luke ox, John eagle."),
+["What does the word 'gospel' literally mean?",["Holy writing","Good news","Life story","Testimony"],1,"Good news. The gospels are not biographies."],
+["Matthew, Mark and Luke together are called:",["The Epistles","The Pentateuch","The Synoptic Gospels","The Apocrypha"],2,"Synoptic = syn (same) + optic (see)."],
+["Which Roman historian says a man named Christus was put to death by Pontius Pilate?",["Josephus","Tacitus","Pliny the Younger","Suetonius"],1,"Tacitus. Josephus (Jewish) calls James 'the brother of Jesus, the so-called Christ.'"]
+]],
+["Birth and early life",[
+["What is Mary's Hebrew name?",["Martha","Miriam","Elisabeth","Mara"],1,"Miriam, a young woman from Nazareth."],
+["The Immaculate Conception teaches that who was born without sin?",["Jesus","Mary","Joseph","John the Baptist"],1,"Mary, not Jesus."],
+["Joseph was a 'tekton.' What does that mean?",["A carpenter who built tables and chairs","A craftsman, most likely a stone cutter","A shepherd","A tax collector"],1,"The professor: tekton means craftsman, most likely a stone cutter working near Sepphoris. Not a furniture maker."],
+["A 'kataluma' (Luke 2:7) is:",["An inn","A stable","A guest room in a house","A cave"],2,"No room in the guest room, so Jesus was laid in a feeding trough."],
+["What do we know about Jesus's brothers and sisters?",["He was an only child","He had 4 named brothers and at least 2 sisters","He had 2 brothers","They were his cousins"],1,"At least 7 kids; Jesus is the oldest (Mark 6:3)."],
+["Which four women are in Matthew's genealogy?",["Sarah, Rebekah, Rachel, Leah","Tamar, Rahab, Ruth, Bathsheba","Eve, Miriam, Deborah, Esther","Hannah, Naomi, Ruth, Mary"],1,"All had unusual stories, which prepares readers for Mary."],
+["What does the number 14 stand for in Matthew's genealogy?",["The 14 tribes","David","Moses","The 14 stations"],1,"D(4) + V(6) + D(4) = 14."]
+]],
+["Sermon on the Mount",[
+["The word 'beatitude' means:",["Commandment","Blessed or happy","Teaching","Promise"],1,"The professor: 'beatitude just means blessed or happy.'"],
+["The Greek word 'teleios' (be ye therefore perfect, Matthew 5:48) means:",["Sinless","Complete or mature, like ripe fruit","Obedient","Holy"],1,"Reach your purpose, not 'never mess up.'"],
+["D&C 93 says Jesus 'received not of the fulness at first' but grew:",["Line upon line","Grace for grace","Faith to faith","Day by day"],1,"D&C 93:12-13."]
+]],
+["Healing",[
+["Jesus forgives the sins of the man let down through the roof before he heals him. Which way of healing is this?",["By touch","By command","By being touched","Secondary means"],1,"Mark 2. Only God can forgive sins, so the scribes get angry."],
+["The woman with the issue of blood touches his robe. Which way of healing is this?",["By touch","By command","By being touched","Secondary means"],2,"Power goes out of him and he calls her 'Daughter' (Mark 5)."]
+]],
+["Exorcism",[
+["The first missionary commissioned by Jesus during his ministry is:",["John the Baptist","A Gentile from the Decapolis who lived in a cemetery","A Jew from Tyre whose daughter Jesus healed","Himself"],1,"This is the professor's real question #42, word for word from class. The man with Legion: Jesus tells him 'go home and tell.'",true],
+["According to Mark 3, blasphemy against the Holy Ghost is:",["Swearing in the temple","Knowing Jesus is the Messiah but saying Satan is behind his power","Denying the resurrection","Breaking the Sabbath"],1,"The professor: attributing Jesus's power to Satan."],
+["In the parable of the strong man's house, the 'goods' Jesus takes back are:",["Gold","The world","Us","The temple"],2,"Strong man = Satan, house = this world, goods = us."],
+["Jesus cast seven devils out of:",["Martha","Mary Magdalene","Peter's mother-in-law","The man with Legion"],1,"Mary Magdalene."]
+]],
+["Parables",[
+["According to Mark 4, why does Jesus teach in parables?",["To make stories easy for children","To find those who have ears to hear and eyes to see","To hide the gospel from the apostles","Because the Romans banned preaching"],1,"The professor: only the spiritually in tune respond."],
+["Which parable teaches that the kingdom stays open to anyone who comes home, and warns against the older brother?",["The Lost Sheep","The Lost Coin","The Prodigal Son","The Good Samaritan"],2,"Luke 15:11-32."]
+]],
+["Passion Week",[
+["What question did the Pharisees ask Jesus at the temple to trap him?",["Whose wife will she be in the resurrection?","Is it lawful to give tribute to Caesar?","By what authority do you do these things?","Which is the greatest commandment?"],1,"Yes = pro-Rome, no = rebel. 'Render unto Caesar.'"],
+["Why was the Sadducees' question about the woman who married seven brothers a trap?",["They didn't believe in the resurrection","They were Roman spies","She was a Samaritan","It broke the Sabbath"],0,"A fake question. Jesus answers it in kind and proves the resurrection: God of the living."],
+["Who are the two witnesses of the resurrection in John 20-21?",["Thomas and Peter","Mary Magdalene and Peter","Mary and Martha","John and Thomas"],1,"A student asked, 'Are the two witnesses Mary and just the disciples?' The professor said: 'Mary and Peter, Mary and John, Mary the disciples. Yes.' So witness 1 is always Mary Magdalene (John 20). Witness 2 is the apostles (Peter, John, the disciples) in John 21. On the test, pick the answer with Mary Magdalene plus Peter, or plus the disciples/apostles."],
+["How does John 21 make up for Peter's three denials?",["Peter walks on water","Jesus asks 'Lovest thou me?' three times","Peter heals a lame man","Jesus renames him"],1,"By a fire of coals: 'Feed my sheep.'"]
+]]
+];
+// 52-57: professor's format: he gives Jesus's teaching (the antithesis), you pick the commandment
+const MATCH=[
+["Love everyone, even your enemies","Love your neighbor","Matthew 5:43-44. The professor's own example for #57."],
+["Don't even be angry with your brother","Thou shalt not kill","Matthew 5:21-22."],
+["Don't even look at a woman with lust","Thou shalt not commit adultery","Matthew 5:27-28."],
+["Don't divorce, except for fornication","Give her a writing of divorcement","Matthew 5:31-32."],
+["Swear not at all. Just say yes or no","Perform unto the Lord thine oaths","Matthew 5:33-37."],
+["Turn the other cheek","An eye for an eye","Matthew 5:38-39."]];
+
+const list=document.getElementById("list"),scoreEl=document.getElementById("score"),fill=document.getElementById("fill"),done=document.getElementById("done");
+let state={},total=0;
+const L="ABCD";
+function render(only){
+  list.innerHTML="";let n=0;total=0;
+  Q.forEach(([sec,qs],si)=>{
+    const items=qs.map((q,qi)=>[q,si+"-"+qi]);
+    const show=items.filter(([,k])=>!only||only.has(k));
+    if(show.length){const h=document.createElement("p");h.className="sect";h.textContent=sec;list.append(h);}
+    items.forEach(([[text,opts0,ans0,why,fixed],k])=>{
+      n++; if(only&&!only.has(k))return;
+      const ord=fixed?opts0.map((_,i)=>i):opts0.map((_,i)=>i).sort(()=>Math.random()-.5),opts=ord.map(i=>opts0[i]),ans=ord.indexOf(ans0);
+      total++;
+      const c=document.createElement("div");c.className="q";
+      c.innerHTML=`<h3><span>${n}.</span>${text}</h3><div class="opts"></div>`;
+      const o=c.querySelector(".opts");
+      opts.forEach((t,i)=>{const b=document.createElement("button");b.type="button";b.className="opt";b.innerHTML=`<b>${L[i]}</b><span>${t}</span>`;
+        b.onclick=()=>{if(k in state)return;state[k]=i===ans;
+          o.querySelectorAll("button").forEach((x,j)=>{x.disabled=true;if(j===ans)x.classList.add("right");else if(j===i)x.classList.add("wrong")});
+          const p=document.createElement("p");p.className="why";p.innerHTML=`<strong>${i===ans?"Right.":"Answer: "+opts[ans]+"."}</strong> ${why}`;c.append(p);upd()};
+        o.append(b)});
+      list.append(c);
+    });
+  });
+  const mk=MATCH.map((_,i)=>"m"+i).filter(k=>!only||only.has(k));
+  if(mk.length){
+    const h=document.createElement("p");h.className="sect";h.textContent="Matching (52-57): the six antitheses";list.append(h);
+    const c=document.createElement("div");c.className="q";
+    c.innerHTML=`<h3>Match each teaching of Jesus (the antithesis) to the commandment it answers.</h3><div class="match"></div><button class="btn" type="button">Check matching</button>`;
+    const m=c.querySelector(".match");const opts=MATCH.map(x=>x[1]).sort(()=>Math.random()-.5);
+    MATCH.forEach(([anti],i)=>{if(!mk.includes("m"+i))return;total++;const r=document.createElement("div");r.className="mrow";
+      r.innerHTML=`<label for="m${i}">${52+i}. ${anti}</label><select id="m${i}"><option value="">Pick one</option>${opts.map(s=>`<option>${s}</option>`).join("")}</select>`;m.append(r)});
+    c.querySelector("button").onclick=e=>{let ok=0;
+      mk.forEach(k=>{const i=+k.slice(1),s=c.querySelector("#"+k);s.disabled=true;const r=s.value===MATCH[i][1];state[k]=r;if(r)ok++;s.classList.add(r?"right":"wrong")});
+      e.target.disabled=true;
+      const p=document.createElement("p");p.className="why";p.innerHTML=`<strong>${ok} of ${mk.length}.</strong>`+mk.map(k=>{const [a,l,v]=MATCH[+k.slice(1)];return `<br>• ${a} → <b>${l}</b> (${v})`}).join("")+"<br>The point: Jesus came 'not to destroy, but to fulfill.' He wants the heart.";c.append(p);upd()};
+    list.append(c);
+  }
+  upd();
+}
+function upd(){
+  const ans=Object.keys(state).length,right=Object.values(state).filter(Boolean).length;
+  scoreEl.textContent=`${right} / ${ans} right · ${total-ans} left`;
+  fill.style.width=(total?ans/total*100:0)+"%";
+  if(ans===total&&total){const pct=Math.round(right/total*100);done.hidden=false;
+    done.innerHTML=`<h2>${pct}%: ${right} of ${total}</h2><p>${pct>=90?"You're ready. Take the real one.":pct>=75?"Close. Hit \"Redo the ones I missed\" once, then take the real one.":"Redo the ones you missed, then rewatch those parts of the study video."}</p>`;
+  } else done.hidden=true;
+}
+document.getElementById("retry").onclick=()=>{const miss=new Set(Object.keys(state).filter(k=>!state[k]));if(!miss.size)return;state={};render(miss);scrollTo(0,0)};
+document.getElementById("reset").onclick=()=>{state={};render();scrollTo(0,0)};
+render();
+</script>
+
+<script id="outlinks">document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&a.origin&&a.origin!==location.origin)a.target="_blank"},true)</script></body></html>

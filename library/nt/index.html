@@ -1,0 +1,269 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>New Testament Made Simple</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: one big calm reading column (~62ch); pictures break wider than the text on white cards; sticky single-row jump bar that tracks the section in view. */
+:root{--gold:#a8750b;--blue:#1d5fb0;--red:#b3362a;--green:#2b7a3f;--purple:#6a1b9a;--teal:#1f7f80;--brown:#7a5236;--bg:#f7f4ec;--fg:#1d2026;--muted:#5d6470;--line:#e0dace;--accent:#94690f;--accentsoft:#efe2bf;--card:#ffffff;
+ --serif:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gold:#e0b04f;--blue:#79aef0;--red:#f08a7a;--green:#74c98c;--purple:#c39af0;--teal:#5fc4c4;--brown:#d29a6f;--bg:#17181b;--fg:#ebe7df;--muted:#a6a9b0;--line:#2f3137;--accent:#dcae4e;--accentsoft:#3a3020;--card:#ffffff;color-scheme:dark}}
+:root[data-theme="dark"]{--gold:#e0b04f;--blue:#79aef0;--red:#f08a7a;--green:#74c98c;--purple:#c39af0;--teal:#5fc4c4;--brown:#d29a6f;--bg:#17181b;--fg:#ebe7df;--muted:#a6a9b0;--line:#2f3137;--accent:#dcae4e;--accentsoft:#3a3020;--card:#ffffff;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:20px;line-height:1.72}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:16px;padding-block:28px 120px}
+header{max-width:62ch;margin:0 auto}
+header h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+header p{color:var(--muted);margin:.6rem 0 0;font-size:1.05rem;font-style:italic}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;background:var(--bg);border-bottom:1px solid var(--line);margin:26px -16px 0;padding:10px 16px 8px;font-family:var(--sans)}
+.bandrow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.bandrow a{flex:1;text-align:center;text-decoration:none;font-weight:700;font-size:16px;color:var(--muted);padding:8px 12px;border-radius:10px;border:1px solid var(--line);white-space:nowrap}
+.bandrow a.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.subrow{display:none;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:8px}
+.subrow.on{display:flex}
+.subrow a{flex:none;text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.subrow a.on{color:var(--fg);background:var(--accentsoft)}
+nav a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.contents{max-width:62ch;margin:26px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:620px){.contents{grid-template-columns:1fr}}
+.cband{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--fg);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:12px 14px;font-family:var(--sans)}
+.cband b{font-size:17px}.cband span{font-size:14px;color:var(--muted);line-height:1.4}
+.bandhead{max-width:62ch;margin:120px auto 0;padding:22px 0 0;border-top:3px double var(--accent);scroll-margin-top:110px}
+.bandnum{font-family:var(--sans);font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.bandtitle{font-size:clamp(2.4rem,6vw,3.2rem);font-weight:700;line-height:1.1;color:var(--accent)}
+.bandhead p{margin:.3rem 0 0;color:var(--muted);font-style:italic}
+details.war{border:1px solid var(--line);border-left:6px solid var(--red);border-radius:10px;margin:14px 0;background:color-mix(in srgb,var(--bg) 92%,var(--red))}
+details.war summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:flex-start;padding:14px 16px}
+details.war summary::-webkit-details-marker{display:none}
+details.war summary::after{content:"Open ▾";margin-left:auto;font-family:var(--sans);font-size:14px;font-weight:700;color:var(--red);white-space:nowrap;padding-top:4px}
+details.war[open] summary::after{content:"Close ▴"}
+.wn{flex:none;width:38px;height:38px;border-radius:50%;background:var(--red);color:var(--bg);font-family:var(--sans);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:18px}
+.wt{display:flex;flex-direction:column;min-width:0}
+.wt b{font-size:1.2rem;line-height:1.25}.wt i{font-family:var(--sans);font-style:normal;font-size:.9rem;color:var(--muted)}
+.wt span{font-size:1rem;margin-top:2px}
+.wbody{padding:0 16px 10px}
+.wbody figure.wide{width:100%;margin-left:0;transform:none}
+section{max-width:62ch;margin:0 auto;padding-top:80px;scroll-margin-top:110px}
+.num{font-family:var(--sans);font-weight:700;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h2{font-size:clamp(2rem,5vw,2.6rem);line-height:1.15;margin:.2rem 0 .5rem;padding-bottom:.45rem;border-bottom:3px solid var(--accent);text-wrap:balance}
+.intro{font-style:italic;color:var(--muted);font-size:1.08rem;margin:0 0 1.6rem}
+h3{font-size:1.32rem;font-weight:700;margin:2.4rem 0 .6rem;text-wrap:balance}
+ol.steps{padding-left:1.6rem;margin:.6rem 0}
+ol.steps li{margin:0 0 .9rem;padding-left:.3rem}
+ol.steps li::marker{color:var(--accent);font-weight:700;font-family:var(--sans)}
+dl{margin:.4rem 0}
+dt{font-size:1.2rem;font-weight:700;margin-top:1.5rem;line-height:1.3}
+dd{margin:.25rem 0 0 0;padding-left:1rem;border-left:2px solid var(--line)}
+dd em{color:var(--muted)}
+figure{margin:2.2rem 0}
+figure.wide{width:min(960px,calc(100vw - 32px));margin-left:50%;transform:translateX(-50%)}
+figcaption{display:flex;flex-direction:column;margin-bottom:.6rem;max-width:62ch}
+figure.wide figcaption{margin-left:auto;margin-right:auto;width:100%}
+figcaption b{font-size:1.25rem;line-height:1.3}
+figcaption span{font-size:.98rem;color:var(--muted);font-style:italic}
+figure img{display:block;width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 14px rgba(0,0,0,.06)}
+.story{display:flex;flex-direction:column;gap:22px;margin:1rem 0 1.4rem}
+.sg{border-left:6px solid var(--c);padding:2px 0 2px 18px}
+.g-gold{--c:var(--gold)}.g-blue{--c:var(--blue)}.g-red{--c:var(--red)}.g-green{--c:var(--green)}.g-purple{--c:var(--purple)}.g-teal{--c:var(--teal)}.g-brown{--c:var(--brown)}
+.sgt{font-family:var(--sans);font-weight:700;font-size:1.15rem;color:var(--c);margin-bottom:.35rem;letter-spacing:.01em}
+.sgr .row{display:grid;grid-template-columns:9.4rem 1fr;gap:12px;padding:.45rem 0;border-top:1px solid var(--line)}
+.sgr .row:first-child{border-top:0}
+.sgr .row b{font-family:var(--sans);font-size:1.02rem;padding-top:.1rem;color:var(--c);font-variant-numeric:tabular-nums}
+@media (max-width:520px){.sgr .row{grid-template-columns:1fr;gap:0}}
+.sgr .row.nr{grid-template-columns:1fr}
+.pair{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:start;width:min(1100px,calc(100vw - 32px));margin:2rem 0 2rem 50%;transform:translateX(-50%)}
+.pair figure{margin:0}
+.pair .pr{position:sticky;top:70px}
+@media (max-width:760px){.pair{grid-template-columns:1fr}.pair .pr{position:static}}
+.wg{border-left:6px solid var(--c);padding:2px 0 14px 18px;margin:2rem 0 0;border-radius:2px}
+.wg h3{color:var(--c);margin-top:.2rem}
+.wg dd{border-left-color:var(--c)}
+.wg dt{margin-top:1.1rem}
+footer{max-width:62ch;margin:96px auto 0;color:var(--muted);font-size:.95rem;font-style:italic;border-top:1px solid var(--line);padding-top:1rem}
+</style>
+<div class="wrap">
+<header><h1>New Testament Made Simple</h1><p>Maps, timeline, Paul&#x27;s journeys, family trees + who&#x27;s who. Read it next to the scriptures, not instead of them.</p></header>
+
+<nav id="nav"><div class="bandrow"><a class="band" href="#band-0" data-b="0">Start here</a><a class="band" href="#band-1" data-b="1">The story</a><a class="band" href="#band-2" data-b="2">Look it up</a></div><div class="subrow" data-b="0"><a href="#the-whole-new-testament-in-8-lines" data-s="the-whole-new-testament-in-8-lines">Overview</a><a href="#the-land" data-s="the-land">The land</a><a href="#timeline" data-s="timeline">Timeline</a><a href="#who-wrote-what" data-s="who-wrote-what">Writers</a></div><div class="subrow" data-b="1"><a href="#the-4-gospels" data-s="the-4-gospels">Gospels</a><a href="#where-jesus-went" data-s="where-jesus-went">Jesus&#x27;s travels</a><a href="#holy-week" data-s="holy-week">Holy Week</a><a href="#how-the-church-spread" data-s="how-the-church-spread">Church spreads</a><a href="#paul-s-journeys" data-s="paul-s-journeys">Paul</a></div><div class="subrow" data-b="2"><a href="#who-s-who" data-s="who-s-who">People</a><a href="#same-name-different-person" data-s="same-name-different-person">Same names</a><a href="#family-trees" data-s="family-trees">Families</a></div></nav>
+<div class="bandhead" id="band-0" data-b="0"><div class="bandnum">1 of 3</div><div class="bandtitle">Start here</div><p>The big picture first: what happens, where, and when.</p></div>
+<section id="the-whole-new-testament-in-8-lines" data-b="0"><div class="num">Part 1</div><h2>The whole New Testament in 8 lines</h2><p class="intro">Start here. If you only read one part, read this.</p>
+<ol class="steps"><li>About 5 BC: Jesus is born in Bethlehem while Rome rules and Herod is king.</li><li>He grows up in Nazareth. Around age 30, John the Baptist baptizes him.</li><li>For about 3 years he teaches, heals and calls 12 apostles, mostly around the Sea of Galilee.</li><li>Jewish leaders turn against him. In his last week he suffers in Gethsemane and is crucified in Jerusalem.</li><li>On the third day he rises from the dead and appears to many people.</li><li>The Holy Ghost comes at Pentecost, and the apostles spread the gospel from Jerusalem outward (Acts).</li><li>Saul, an enemy of the church, sees Jesus, becomes Paul, and preaches across the Roman world. His letters fill most of the rest of the book.</li><li>John&#x27;s Revelation ends it: in the end, Christ wins.</li></ol>
+<h3>The 4 groups of people</h3>
+<div class="story"><div class="sg g-blue"><div class="sgt">Jews</div><div class="sgr"><div class="row nr"><span>God&#x27;s covenant people. Jesus and the apostles were Jews. Their leaders split into groups like the Pharisees and Sadducees.</span></div></div></div><div class="sg g-green"><div class="sgt">Samaritans</div><div class="sgr"><div class="row nr"><span>Live in Samaria, between Galilee and Judea. Part Israelite, with their own temple. Jews and Samaritans did not get along.</span></div></div></div><div class="sg g-gold"><div class="sgt">Gentiles</div><div class="sgr"><div class="row"><b>Acts 10</b><span>Everyone who is not a Jew. At first the gospel goes only to Jews. Starting with Cornelius, it goes to everyone.</span></div></div></div><div class="sg g-red"><div class="sgt">Romans</div><div class="sgr"><div class="row nr"><span>They rule the whole region. They let local kings like the Herods rule for them, and Roman governors like Pilate keep order.</span></div></div></div></div>
+</section>
+<section id="the-land" data-b="0"><div class="num">Part 2</div><h2>The land</h2><p class="intro">Where everything happened: Jesus&#x27;s small homeland, then Paul&#x27;s big Roman world.</p>
+<figure class=""><a href="img/land_israel.jpg" target="_blank" rel="noopener"><img src="img/land_israel.jpg" width="1820" height="2501" alt="Map 1: The land of Jesus" loading="lazy"></a></figure>
+<h3>Map 1 in plain words</h3>
+<ol class="steps"><li>Israel has 3 parts, north to south: Galilee, Samaria, Judea.</li><li>Galilee (north) is where Jesus grew up (Nazareth) and did most of his teaching (around the Sea of Galilee).</li><li>Judea (south) has Jerusalem and the temple, and Bethlehem where he was born.</li><li>Samaria is in between. Most Jews walked around it, but Jesus went right through.</li><li>The Jordan River runs from the Sea of Galilee down to the Dead Sea. Jesus was baptized in it.</li></ol>
+<figure class="wide"><a href="img/land_med.jpg" target="_blank" rel="noopener"><img src="img/land_med.jpg" width="2600" height="1798" alt="Map 2: Paul&#x27;s Roman world" loading="lazy"></a></figure>
+<h3>Map 2 in plain words</h3>
+<ol class="steps"><li>Rome rules everything on this map, from Italy to Judea.</li><li>Paul grew up in Tarsus. His home base was Antioch in Syria.</li><li>He started churches in Asia (Turkey today), Galatia, Macedonia and Greece. Most of his letters are named after these places: Ephesians, Galatians, Philippians, Thessalonians, Corinthians.</li><li>His last trip took him all the way to Rome as a prisoner.</li></ol>
+</section>
+<section id="timeline" data-b="0"><div class="num">Part 3</div><h2>Timeline</h2><p class="intro">Everything in order, from Herod the Great to John&#x27;s Revelation.</p>
+<div class="pair"><div class="pl"><figure><figcaption><b>The whole timeline</b><span>Top to bottom, one color per part of the story. Tap any picture to open it full size.</span></figcaption><a href="img/timeline.jpg" target="_blank" rel="noopener"><img src="img/timeline.jpg" width="1578" height="2883" alt="The whole timeline" loading="lazy"></a></figure></div><div class="pr"><figure><figcaption><b>Where it happened</b><span>This map stays put while you scroll. Paul&#x27;s world map is in The land.</span></figcaption><a href="img/land_israel.jpg" target="_blank" rel="noopener"><img src="img/land_israel.jpg" width="1820" height="2501" alt="Where it happened" loading="lazy"></a></figure></div></div>
+</section>
+<section id="who-wrote-what" data-b="0"><div class="num">Part 4</div><h2>Who wrote what</h2><p class="intro">All 27 books, who wrote them, and what each one is about. The number is how many chapters.</p>
+<h3>Why it feels out of order</h3>
+<ol class="steps"><li>The books are not in time order. They are grouped by type.</li><li>Paul&#x27;s letters are sorted from longest (Romans) to shortest (Philemon), not by when he wrote them.</li><li>Many letters are named after who received them, not who wrote them. Romans = to the Romans.</li></ol>
+<h3>Every book in a sentence or two</h3>
+<div class="story"><div class="sg g-gold"><div class="sgt">The Gospels: Jesus&#x27;s life</div><div class="sgr"><div class="row"><b>Matthew · 28</b><span>By Matthew, an apostle. Jesus is the promised Messiah. Birth and wise men, Sermon on the Mount (5–7), parables, the last week. Ends with &quot;Go ye therefore, and teach all nations.&quot;</span></div><div class="row"><b>Mark · 16</b><span>By Mark, Peter&#x27;s helper. The short, fast Gospel. Miracle after miracle, then the cross and the empty tomb.</span></div><div class="row"><b>Luke · 24</b><span>By Luke, a doctor and Paul&#x27;s friend. The most complete story. Shepherds and the manger (2), Jesus at 12, the Good Samaritan (10), the Prodigal Son (15), the road to Emmaus (24).</span></div><div class="row"><b>John · 21</b><span>By John, the Beloved apostle. Who Jesus really is. Water into wine, Nicodemus (3), the woman at the well (4), Lazarus (11), the long talk at the Last Supper (13–17).</span></div></div></div><div class="sg g-blue"><div class="sgt">History</div><div class="sgr"><div class="row"><b>Acts · 28</b><span>Also by Luke. The church after Jesus. Pentecost (2), Stephen (7), Saul&#x27;s conversion (9), Cornelius (10), then Paul&#x27;s journeys and trip to Rome (13–28).</span></div></div></div><div class="sg g-teal"><div class="sgt">Paul&#x27;s letters to churches</div><div class="sgr"><div class="row"><b>Romans · 16</b><span>All have sinned, and we are saved by the grace of Christ. Nothing can separate us from His love (8).</span></div><div class="row"><b>1 Corinthians · 16</b><span>Fixing a divided church. Charity, the pure love of Christ (13). The resurrection (15).</span></div><div class="row"><b>2 Corinthians · 13</b><span>Paul defends his calling. Godly sorrow leads to repentance (7). His thorn in the flesh (12).</span></div><div class="row"><b>Galatians · 6</b><span>Don&#x27;t go back to the law of Moses. The fruit of the Spirit is love, joy, peace (5).</span></div><div class="row"><b>Ephesians · 6</b><span>One church built on apostles and prophets (2, 4). Put on the whole armor of God (6).</span></div><div class="row"><b>Philippians · 4</b><span>Joy, even in prison. &quot;I can do all things through Christ&quot; (4:13).</span></div><div class="row"><b>Colossians · 4</b><span>Christ is above everything. Don&#x27;t let worldly ideas fool you.</span></div><div class="row"><b>1 Thessalonians · 5</b><span>The Second Coming. The dead in Christ will rise first (4).</span></div><div class="row"><b>2 Thessalonians · 3</b><span>Christ won&#x27;t come again until there is first a falling away (2).</span></div></div></div><div class="sg g-green"><div class="sgt">Paul&#x27;s letters to friends and leaders</div><div class="sgr"><div class="row"><b>1 Timothy · 6</b><span>Advice to a young leader. What bishops should be like (3). The love of money is the root of evil (6).</span></div><div class="row"><b>2 Timothy · 4</b><span>Paul&#x27;s last letter. Hard times in the last days (3). &quot;I have fought a good fight&quot; (4).</span></div><div class="row"><b>Titus · 3</b><span>How to set up the church on Crete.</span></div><div class="row"><b>Philemon · 1</b><span>Take back your runaway slave Onesimus, as a brother.</span></div><div class="row"><b>Hebrews · 13</b><span>Jesus is greater than the old law and the old priests. The faith chapter (11).</span></div></div></div><div class="sg g-purple"><div class="sgt">Letters from other apostles</div><div class="sgr"><div class="row"><b>James · 5</b><span>By the Lord&#x27;s brother. Ask God for wisdom (1:5). Faith without works is dead (2). Control your tongue (3).</span></div><div class="row"><b>1 Peter · 5</b><span>Stay strong when you suffer. Christ preached to the spirits in prison (3–4).</span></div><div class="row"><b>2 Peter · 3</b><span>Add virtue, knowledge and charity to your faith (1). Scripture comes by the Holy Ghost.</span></div><div class="row"><b>1 John · 5</b><span>God is love, so love one another (4).</span></div><div class="row"><b>2 John · 1</b><span>To &quot;the elect lady&quot;: keep loving and watch for deceivers.</span></div><div class="row"><b>3 John · 1</b><span>To Gaius: keep helping faithful missionaries.</span></div><div class="row"><b>Jude · 1</b><span>By the Lord&#x27;s brother. Fight for the faith and watch out for false teachers.</span></div></div></div><div class="sg g-red"><div class="sgt">Prophecy</div><div class="sgr"><div class="row"><b>Revelation · 22</b><span>By John, on Patmos. His vision: Letters to 7 churches (2–3), the book with 7 seals, war in heaven (12), Christ&#x27;s Second Coming (19), a new heaven and earth (21).</span></div></div></div></div>
+<figure class="wide"><a href="img/churches7.jpg" target="_blank" rel="noopener"><img src="img/churches7.jpg" width="2600" height="1799" alt="The 7 churches in Revelation" loading="lazy"></a></figure>
+</section>
+<div class="bandhead" id="band-1" data-b="1"><div class="bandnum">2 of 3</div><div class="bandtitle">The story</div><p>Jesus&#x27;s life and the early church, step by step.</p></div>
+<section id="the-4-gospels" data-b="1"><div class="num">Part 5</div><h2>The 4 Gospels</h2><p class="intro">Four tellings of one life. Here is what each one includes.</p>
+<h3>The easy rule</h3>
+<ol class="steps"><li>Four men told the same life of Jesus, each for a different audience.</li><li>Matthew, Mark and Luke tell a lot of the same stories in a similar order.</li><li>John skips many of those and adds stories nobody else tells, like Lazarus and the woman at the well.</li></ol>
+<figure class=""><a href="img/gospels.jpg" target="_blank" rel="noopener"><img src="img/gospels.jpg" width="1739" height="2260" alt="Who tells what" loading="lazy"></a></figure>
+<div class="story"><div class="sg g-blue"><div class="sgt">Matthew</div><div class="sgr"><div class="row"><b>Audience</b><span>Jews. Over and over: &quot;that it might be fulfilled.&quot;</span></div><div class="row"><b>Only here</b><span>Wise men, the Sermon on the Mount as one big sermon.</span></div></div></div><div class="sg g-red"><div class="sgt">Mark</div><div class="sgr"><div class="row"><b>Audience</b><span>Romans. Short and quick, with the word &quot;straightway&quot; everywhere.</span></div><div class="row"><b>Only here</b><span>Almost nothing. Most of Mark is also in Matthew and Luke.</span></div></div></div><div class="sg g-green"><div class="sgt">Luke</div><div class="sgr"><div class="row"><b>Audience</b><span>Gentiles. Careful history.</span></div><div class="row"><b>Only here</b><span>Shepherds, Jesus at 12, the Good Samaritan, the Prodigal Son.</span></div></div></div><div class="sg g-purple"><div class="sgt">John</div><div class="sgr"><div class="row"><b>Audience</b><span>Believers who want to go deeper.</span></div><div class="row"><b>Only here</b><span>Water into wine, Nicodemus, the woman at the well, Lazarus, washing feet.</span></div></div></div></div>
+</section>
+<section id="where-jesus-went" data-b="1"><div class="num">Part 6</div><h2>Where Jesus went</h2><p class="intro">Jesus&#x27;s whole life on one map. The numbers match the list.</p>
+<figure class=""><a href="img/ministry.jpg" target="_blank" rel="noopener"><img src="img/ministry.jpg" width="1820" height="2458" alt="Where Jesus went" loading="lazy"></a></figure>
+<div class="story"><div class="sg g-gold"><div class="sgt">Early years</div><div class="sgr"><div class="row"><b>Luke 2</b><span>1. Born in Bethlehem.</span></div><div class="row"><b>Matthew 2</b><span>2. Escapes to Egypt from Herod.</span></div><div class="row"><b>Luke 2</b><span>3. Grows up in Nazareth.</span></div></div></div><div class="sg g-blue"><div class="sgt">Getting started</div><div class="sgr"><div class="row"><b>Matthew 3</b><span>4. Baptized by John in the Jordan River.</span></div><div class="row"><b>Matthew 4</b><span>5. Fasts 40 days in the wilderness and is tempted.</span></div><div class="row"><b>John 2</b><span>6. First miracle: water into wine at Cana.</span></div><div class="row"><b>John 2–3</b><span>7. Cleanses the temple in Jerusalem. Teaches Nicodemus.</span></div><div class="row"><b>John 4</b><span>8. Teaches a Samaritan woman at a well in Sychar.</span></div><div class="row"><b>Luke 4</b><span>9. His hometown, Nazareth, rejects him.</span></div></div></div><div class="sg g-green"><div class="sgt">The Galilee years</div><div class="sgr"><div class="row"><b>Matthew 4</b><span>10. Makes Capernaum his home base. Calls the fishermen.</span></div><div class="row"><b>Luke 9</b><span>11. Feeds 5,000 near Bethsaida.</span></div><div class="row"><b>Matthew 16</b><span>12. At Caesarea Philippi, Peter says, &quot;Thou art the Christ.&quot;</span></div></div></div><div class="sg g-red"><div class="sgt">The road to the cross</div><div class="sgr"><div class="row"><b>Luke 19</b><span>13. Jericho: Zacchaeus climbs a tree to see him.</span></div><div class="row"><b>John 11</b><span>14. Bethany: raises Lazarus from the dead.</span></div><div class="row"><b>Matthew 21</b><span>15. Jerusalem: his last week begins.</span></div></div></div></div>
+</section>
+<section id="holy-week" data-b="1"><div class="num">Part 7</div><h2>Holy Week</h2><p class="intro">The most important week in history, one day at a time.</p>
+<h3>The easy rule</h3>
+<ol class="steps"><li>The Gospels slow way down here. About a third of all four Gospels is this one week.</li><li>Jesus stays in Bethany at night and goes into Jerusalem each day.</li><li>Thursday night to Sunday morning is the center of everything: Gethsemane, the cross, the empty tomb.</li></ol>
+<figure class="wide"><a href="img/holyweek.jpg" target="_blank" rel="noopener"><img src="img/holyweek.jpg" width="2338" height="1419" alt="Holy Week" loading="lazy"></a></figure>
+</section>
+<section id="how-the-church-spread" data-b="1"><div class="num">Part 8</div><h2>How the church spread</h2><p class="intro">After Jesus ascends, the gospel moves out from Jerusalem.</p>
+<figure class=""><a href="img/church.jpg" target="_blank" rel="noopener"><img src="img/church.jpg" width="1820" height="2501" alt="How the church spread" loading="lazy"></a></figure>
+<div class="story"><div class="sg g-blue"><div class="sgt">Jerusalem</div><div class="sgr"><div class="row"><b>Acts 1–2</b><span>1. Jesus ascends. At Pentecost the Holy Ghost comes and 3,000 are baptized.</span></div><div class="row"><b>Acts 7</b><span>2. Stephen is stoned. Saul holds the coats.</span></div></div></div><div class="sg g-green"><div class="sgt">Judea and Samaria</div><div class="sgr"><div class="row"><b>Acts 8</b><span>3. Philip preaches in Samaria and many believe.</span></div><div class="row"><b>Acts 8</b><span>4. On the Gaza road, Philip baptizes an Ethiopian official.</span></div></div></div><div class="sg g-purple"><div class="sgt">To the whole world</div><div class="sgr"><div class="row"><b>Acts 9</b><span>5. On the road to Damascus, Saul sees Jesus and is blinded. Ananias heals him.</span></div><div class="row"><b>Acts 9–10</b><span>6. In Joppa, Peter raises Tabitha and sees a vision: the gospel is for everyone.</span></div><div class="row"><b>Acts 10</b><span>7. In Caesarea, Peter baptizes Cornelius, the first Gentile.</span></div><div class="row"><b>Acts 11</b><span>8. In Antioch, the disciples are first called Christians.</span></div><div class="row"><b>Acts 12</b><span>9. Back in Jerusalem, Herod kills James and jails Peter. An angel sets Peter free.</span></div></div></div></div>
+</section>
+<section id="paul-s-journeys" data-b="1"><div class="num">Part 9</div><h2>Paul&#x27;s journeys</h2><p class="intro">Tap a trip to open its map and steps. The numbers on each map match the list under it.</p>
+<h3>The easy rule</h3>
+<ol class="steps"><li>Paul makes 3 missionary trips from Antioch, then a 4th trip to Rome as a prisoner.</li><li>On each trip he starts churches, then later writes them letters. That is where most of his letters come from.</li><li>Tap a trip to open its map. The numbers on the map match the list.</li></ol>
+<details class="war"><summary><span class="wn">1</span><span class="wt"><b>First journey</b><i>about AD 46–48 · Acts 13–14</i><span>Paul and Barnabas sail to Cyprus, then preach across Galatia. Paul is stoned at Lystra.</span></span></summary><div class="wbody">
+<figure class="wide"><a href="img/j1.jpg" target="_blank" rel="noopener"><img src="img/j1.jpg" width="2600" height="1798" alt="" loading="lazy"></a></figure>
+<div class="story"><div class="sg g-blue"><div class="sgt">What happened</div><div class="sgr"><div class="row"><b>Acts 13</b><span>1. The church in Antioch sends Paul and Barnabas.</span></div><div class="row"><b>Acts 13</b><span>2. Salamis, on Cyprus: they preach in the synagogues.</span></div><div class="row"><b>Acts 13</b><span>3. Paphos: a sorcerer is struck blind and the governor believes.</span></div><div class="row"><b>Acts 13</b><span>4. Perga: John Mark goes home.</span></div><div class="row"><b>Acts 13</b><span>5. Antioch in Pisidia: Paul&#x27;s big sermon. When Jews reject it, he turns to the Gentiles.</span></div><div class="row"><b>Acts 14</b><span>6. Iconium: a plot to stone them, so they leave.</span></div><div class="row"><b>Acts 14</b><span>7. Lystra: Paul heals a lame man. People call them gods, then stone Paul and leave him for dead.</span></div><div class="row"><b>Acts 14</b><span>8. Derbe: many disciples. Then they go back the way they came, to Antioch.</span></div></div></div></div>
+</div></details>
+<details class="war"><summary><span class="wn">2</span><span class="wt"><b>Second journey</b><i>about AD 49–52 · Acts 15:36–18:22</i><span>Paul and Silas cross into Europe: Philippi, Thessalonica, Athens, Corinth.</span></span></summary><div class="wbody">
+<figure class="wide"><a href="img/j2.jpg" target="_blank" rel="noopener"><img src="img/j2.jpg" width="2600" height="1799" alt="" loading="lazy"></a></figure>
+<div class="story"><div class="sg g-green"><div class="sgt">What happened</div><div class="sgr"><div class="row"><b>Acts 15</b><span>1. Paul and Barnabas argue about John Mark and split up. Paul takes Silas.</span></div><div class="row"><b>Acts 16</b><span>2. Lystra: Timothy joins them.</span></div><div class="row"><b>Acts 16</b><span>3. Troas: a vision of a man begging, &quot;Come over into Macedonia.&quot;</span></div><div class="row"><b>Acts 16</b><span>4. Philippi: Lydia is baptized. Paul and Silas are jailed, sing hymns, and an earthquake opens the doors.</span></div><div class="row"><b>Acts 17</b><span>5. Thessalonica: a riot drives them out.</span></div><div class="row"><b>Acts 17</b><span>6. Berea: people search the scriptures every day.</span></div><div class="row"><b>Acts 17</b><span>7. Athens: Paul preaches on Mars Hill about the &quot;unknown god.&quot;</span></div><div class="row"><b>Acts 18</b><span>8. Corinth: 18 months with Aquila and Priscilla. Writes 1 and 2 Thessalonians.</span></div><div class="row"><b>Acts 18</b><span>9. Ephesus: a short stop.</span></div><div class="row"><b>Acts 18</b><span>10. Caesarea, Jerusalem, then home to Antioch.</span></div></div></div></div>
+</div></details>
+<details class="war"><summary><span class="wn">3</span><span class="wt"><b>Third journey</b><i>about AD 53–57 · Acts 18:23–21:17</i><span>Three years in Ephesus, then back through Greece. Arrested in Jerusalem.</span></span></summary><div class="wbody">
+<figure class="wide"><a href="img/j3.jpg" target="_blank" rel="noopener"><img src="img/j3.jpg" width="2600" height="1798" alt="" loading="lazy"></a></figure>
+<div class="story"><div class="sg g-purple"><div class="sgt">What happened</div><div class="sgr"><div class="row"><b>Acts 18</b><span>1. Leaves Antioch again.</span></div><div class="row"><b>Acts 18</b><span>2. Visits the churches in Galatia.</span></div><div class="row"><b>Acts 19</b><span>3. Ephesus: 3 years. Miracles, then a riot started by silversmiths who sell idols. Writes 1 Corinthians.</span></div><div class="row"><b>Acts 20</b><span>4. Macedonia: writes 2 Corinthians.</span></div><div class="row"><b>Acts 20</b><span>5. Corinth: writes Romans.</span></div><div class="row"><b>Acts 20</b><span>6. Troas: Eutychus falls asleep, falls from a window, and Paul raises him.</span></div><div class="row"><b>Acts 20</b><span>7. Miletus: a tearful goodbye to the leaders from Ephesus.</span></div><div class="row"><b>Acts 21</b><span>8. Tyre: friends beg him not to go to Jerusalem.</span></div><div class="row"><b>Acts 21</b><span>9. Caesarea, then Jerusalem, where he is arrested at the temple.</span></div></div></div></div>
+</div></details>
+<details class="war"><summary><span class="wn">4</span><span class="wt"><b>The trip to Rome</b><i>about AD 57–62 · Acts 21–28</i><span>A prisoner on a ship, shipwrecked on Malta, then 2 years under arrest in Rome.</span></span></summary><div class="wbody">
+<figure class="wide"><a href="img/j4.jpg" target="_blank" rel="noopener"><img src="img/j4.jpg" width="2600" height="1798" alt="" loading="lazy"></a></figure>
+<div class="story"><div class="sg g-red"><div class="sgt">What happened</div><div class="sgr"><div class="row"><b>Acts 21–23</b><span>1. Jerusalem: a mob attacks Paul at the temple. Roman soldiers arrest him.</span></div><div class="row"><b>Acts 24–26</b><span>2. Caesarea: 2 years in prison. Speaks to Felix, Festus and King Agrippa. He appeals to Caesar.</span></div><div class="row"><b>Acts 27</b><span>3. Sidon: sails as a prisoner.</span></div><div class="row"><b>Acts 27</b><span>4. Myra: changes ships.</span></div><div class="row"><b>Acts 27</b><span>5. Crete: Paul warns them not to sail on. They don&#x27;t listen.</span></div><div class="row"><b>Acts 27–28</b><span>6. Malta: a storm wrecks the ship. Everyone lives. A snake bites Paul and he is fine.</span></div><div class="row"><b>Acts 28</b><span>7. Syracuse, on Sicily.</span></div><div class="row"><b>Acts 28</b><span>8. Puteoli, in Italy.</span></div><div class="row"><b>Acts 28</b><span>9. Rome: 2 years under house arrest, teaching anyone who comes. Writes Ephesians, Philippians, Colossians, Philemon.</span></div></div></div></div>
+</div></details>
+<h3>Which letter goes with which trip</h3>
+<div class="story"><div class="sg g-green"><div class="sgt">Second journey</div><div class="sgr"><div class="row"><b>From Corinth</b><span>1 Thessalonians, 2 Thessalonians</span></div></div></div><div class="sg g-purple"><div class="sgt">Third journey</div><div class="sgr"><div class="row"><b>From Ephesus</b><span>1 Corinthians</span></div><div class="row"><b>From Macedonia</b><span>2 Corinthians</span></div><div class="row"><b>From Corinth</b><span>Romans</span></div><div class="row"><b>Not sure</b><span>Galatians (maybe earlier)</span></div></div></div><div class="sg g-red"><div class="sgt">In prison in Rome</div><div class="sgr"><div class="row"><b>First time</b><span>Ephesians, Philippians, Colossians, Philemon</span></div></div></div><div class="sg g-brown"><div class="sgt">After that</div><div class="sgr"><div class="row"><b>Last letters</b><span>1 Timothy, Titus, then 2 Timothy just before he dies. Hebrews: date unknown.</span></div></div></div></div>
+</section>
+<div class="bandhead" id="band-2" data-b="2"><div class="bandnum">3 of 3</div><div class="bandtitle">Look it up</div><p>Every person and family, ready when you need them.</p></div>
+<section id="who-s-who" data-b="2"><div class="num">Part 10</div><h2>Who&#x27;s who</h2><p class="intro">Every person worth knowing, grouped by who they were.</p>
+<div class="wg g-gold">
+<h3>1. Jesus&#x27;s family</h3>
+<dl>
+<dt>Mary</dt><dd>The mother of Jesus. An angel tells her she will be the mother of the Son of God.</dd>
+<dt>Joseph</dt><dd>Mary&#x27;s husband, a carpenter. Raises Jesus and protects the family.</dd>
+<dt>James + Jude</dt><dd>Jesus&#x27;s brothers. Later James leads the church in Jerusalem. Each writes a letter.</dd>
+<dt>Elisabeth + Zacharias</dt><dd>Mary&#x27;s cousin and her husband, a priest. Parents of John the Baptist.</dd>
+<dt>John the Baptist</dt><dd>Prepares the way and baptizes Jesus. Killed by Herod Antipas.</dd>
+</dl>
+</div>
+<div class="wg g-blue">
+<h3>2. The Twelve Apostles</h3>
+<dl>
+<dt>Peter (Simon)</dt><dd>Fisherman, the chief apostle. Walks on water, denies Jesus 3 times, then leads the church.</dd>
+<dt>Andrew</dt><dd>Peter&#x27;s brother. Brings Peter to Jesus.</dd>
+<dt>James + John</dt><dd>Sons of Zebedee, the &quot;sons of thunder.&quot; With Peter, Jesus&#x27;s closest three. John is the Beloved apostle.</dd>
+<dt>Philip + Bartholomew (Nathanael)</dt><dd>Philip brings Nathanael: &quot;Come and see.&quot;</dd>
+<dt>Matthew (Levi)</dt><dd>A tax collector who leaves his table to follow Jesus. Writes Matthew.</dd>
+<dt>Thomas</dt><dd>Doubts until he sees Jesus&#x27;s wounds: &quot;My Lord and my God.&quot;</dd>
+<dt>James (son of Alphaeus), Thaddeus, Simon the Zealot</dt><dd>The quieter three. Little is written about them.</dd>
+<dt>Judas Iscariot</dt><dd>Betrays Jesus for 30 pieces of silver. Matthias takes his place (Acts 1).</dd>
+</dl>
+</div>
+<div class="wg g-green">
+<h3>3. Women who followed Jesus</h3>
+<dl>
+<dt>Mary Magdalene</dt><dd>Healed by Jesus. First to see him risen.</dd>
+<dt>Mary + Martha</dt><dd>Sisters in Bethany. Martha serves, Mary listens. Their brother is Lazarus.</dd>
+<dt>Joanna, Salome, and other women</dt><dd>Support Jesus&#x27;s ministry and come to the tomb on Easter morning.</dd>
+</dl>
+</div>
+<div class="wg g-red">
+<h3>4. People Jesus met</h3>
+<dl>
+<dt>Nicodemus</dt><dd>A Pharisee who visits at night. Jesus teaches him about being born again.</dd>
+<dt>The woman at the well</dt><dd>A Samaritan. Jesus tells her he is the Messiah, and she tells her whole town.</dd>
+<dt>Zacchaeus</dt><dd>A short, rich tax collector who climbs a tree to see Jesus and changes his life.</dd>
+<dt>Lazarus</dt><dd>Jesus&#x27;s friend, raised after 4 days in the tomb.</dd>
+</dl>
+</div>
+<div class="wg g-purple">
+<h3>5. Jewish leaders and groups</h3>
+<dl>
+<dt>Pharisees</dt><dd>Strict about the law and traditions. Often argue with Jesus. Paul was one.</dd>
+<dt>Sadducees</dt><dd>Rich priests who run the temple. Don&#x27;t believe in the resurrection.</dd>
+<dt>Scribes</dt><dd>Experts in the law who copy and explain it.</dd>
+<dt>Sanhedrin</dt><dd>The Jewish high council. They put Jesus on trial.</dd>
+<dt>Zealots</dt><dd>Want to fight Rome. One apostle, Simon, was a Zealot.</dd>
+<dt>Annas + Caiaphas</dt><dd>High priests. Caiaphas leads the plot to kill Jesus.</dd>
+<dt>Gamaliel</dt><dd>A wise Pharisee who taught Paul. Tells the council to leave the apostles alone.</dd>
+</dl>
+</div>
+<div class="wg g-teal">
+<h3>6. The Herods</h3>
+<dl>
+<dt>Herod the Great</dt><dd>King when Jesus is born. Kills the babies in Bethlehem.</dd>
+<dt>Herod Antipas</dt><dd>His son. Kills John the Baptist and mocks Jesus.</dd>
+<dt>Herod Agrippa I</dt><dd>His grandson. Kills the apostle James and jails Peter.</dd>
+<dt>Herod Agrippa II</dt><dd>Hears Paul: &quot;Almost thou persuadest me to be a Christian.&quot;</dd>
+</dl>
+</div>
+<div class="wg g-brown">
+<h3>7. Romans</h3>
+<dl>
+<dt>Augustus + Tiberius</dt><dd>Emperors during Jesus&#x27;s life. Augustus calls the census that brings Joseph to Bethlehem.</dd>
+<dt>Pontius Pilate</dt><dd>The governor who sentences Jesus to die, then washes his hands.</dd>
+<dt>Cornelius</dt><dd>A Roman officer, the first Gentile baptized.</dd>
+<dt>Felix + Festus</dt><dd>Governors who keep Paul in prison in Caesarea.</dd>
+<dt>Nero</dt><dd>The emperor who blames Christians for Rome&#x27;s fire and kills Peter and Paul.</dd>
+</dl>
+</div>
+<div class="wg g-gold">
+<h3>8. The early church</h3>
+<dl>
+<dt>Stephen</dt><dd>The first Christian killed for his faith. Sees Jesus standing at God&#x27;s right hand.</dd>
+<dt>Philip the evangelist</dt><dd>Preaches in Samaria and baptizes the Ethiopian. Not the apostle Philip.</dd>
+<dt>Barnabas</dt><dd>Paul&#x27;s first companion. Encourages everyone.</dd>
+<dt>John Mark</dt><dd>Barnabas&#x27;s cousin. Goes home early on the first trip, later writes Mark.</dd>
+<dt>Ananias + Sapphira</dt><dd>A couple who lie about money and die.</dd>
+<dt>Ananias of Damascus</dt><dd>Heals Saul&#x27;s blindness. Not the liar.</dd>
+</dl>
+</div>
+<div class="wg g-blue">
+<h3>9. Paul and his helpers</h3>
+<dl>
+<dt>Paul (Saul)</dt><dd>A Pharisee who hunts Christians until he sees Jesus. Becomes the great missionary.</dd><dd><em><b>Why:</b> he wrote 14 of the 27 books.</em></dd>
+<dt>Silas</dt><dd>Paul&#x27;s partner on the second trip. Sings in the Philippi jail.</dd>
+<dt>Timothy</dt><dd>A young convert from Lystra. Paul writes him 2 letters.</dd>
+<dt>Luke</dt><dd>The doctor who travels with Paul and writes Luke and Acts.</dd>
+<dt>Lydia</dt><dd>A seller of purple cloth, the first convert in Europe.</dd>
+<dt>Aquila + Priscilla</dt><dd>A tentmaker couple. Work with Paul in Corinth and Ephesus.</dd>
+<dt>Titus</dt><dd>A Gentile helper. Paul writes him a letter.</dd>
+<dt>Philemon + Onesimus</dt><dd>Onesimus is a runaway slave. Paul sends him back to Philemon as a brother.</dd>
+</dl>
+</div>
+</section>
+<section id="same-name-different-person" data-b="2"><div class="num">Part 11</div><h2>Same name, different person</h2><p class="intro">The number one reason the New Testament gets confusing.</p>
+<div class="story"><div class="sg g-gold"><div class="sgt">Mary (5)</div><div class="sgr"><div class="row"><b>1</b><span>The mother of Jesus.</span></div><div class="row"><b>2</b><span>Mary Magdalene, first to see him risen.</span></div><div class="row"><b>3</b><span>Mary of Bethany, sister of Martha and Lazarus.</span></div><div class="row"><b>4</b><span>Mary, mother of James and Joses, at the cross.</span></div><div class="row"><b>5</b><span>Mary, mother of John Mark (Acts 12).</span></div></div></div><div class="sg g-blue"><div class="sgt">James (3)</div><div class="sgr"><div class="row"><b>1</b><span>James, son of Zebedee. Apostle, John&#x27;s brother. Killed by Herod.</span></div><div class="row"><b>2</b><span>James, son of Alphaeus. Another apostle.</span></div><div class="row"><b>3</b><span>James, the Lord&#x27;s brother. Leads the Jerusalem church, writes James.</span></div></div></div><div class="sg g-green"><div class="sgt">John (3)</div><div class="sgr"><div class="row"><b>1</b><span>John the Baptist.</span></div><div class="row"><b>2</b><span>John the apostle, son of Zebedee. Writes John, 1–3 John, Revelation.</span></div><div class="row"><b>3</b><span>John Mark, writes Mark.</span></div></div></div><div class="sg g-red"><div class="sgt">Simon (5)</div><div class="sgr"><div class="row"><b>1</b><span>Simon Peter, the chief apostle.</span></div><div class="row"><b>2</b><span>Simon the Zealot, another apostle.</span></div><div class="row"><b>3</b><span>Simon of Cyrene, carries the cross.</span></div><div class="row"><b>4</b><span>Simon the tanner, Peter stays at his house in Joppa.</span></div><div class="row"><b>5</b><span>Simon the sorcerer, tries to buy the priesthood (Acts 8).</span></div></div></div><div class="sg g-purple"><div class="sgt">Herod (4)</div><div class="sgr"><div class="row"><b>1</b><span>Herod the Great, the baby killer.</span></div><div class="row"><b>2</b><span>Herod Antipas, kills John the Baptist.</span></div><div class="row"><b>3</b><span>Herod Agrippa I, kills James.</span></div><div class="row"><b>4</b><span>Herod Agrippa II, hears Paul.</span></div></div></div><div class="sg g-teal"><div class="sgt">Judas (3)</div><div class="sgr"><div class="row"><b>1</b><span>Judas Iscariot, the betrayer.</span></div><div class="row"><b>2</b><span>Judas (Thaddeus), another apostle, &quot;not Iscariot.&quot;</span></div><div class="row"><b>3</b><span>Judas (Jude), the Lord&#x27;s brother.</span></div></div></div><div class="sg g-brown"><div class="sgt">Philip (3)</div><div class="sgr"><div class="row"><b>1</b><span>Philip the apostle.</span></div><div class="row"><b>2</b><span>Philip the evangelist (Acts 8).</span></div><div class="row"><b>3</b><span>Philip the ruler, a son of Herod.</span></div></div></div><div class="sg g-gold"><div class="sgt">Ananias (3)</div><div class="sgr"><div class="row"><b>1</b><span>The man who lies and dies (Acts 5).</span></div><div class="row"><b>2</b><span>The man who heals Saul (Acts 9).</span></div><div class="row"><b>3</b><span>The high priest who has Paul slapped (Acts 23).</span></div></div></div><div class="sg g-blue"><div class="sgt">Joseph (3)</div><div class="sgr"><div class="row"><b>1</b><span>Mary&#x27;s husband.</span></div><div class="row"><b>2</b><span>Joseph of Arimathea, gives his tomb.</span></div><div class="row"><b>3</b><span>Joseph called Barsabas, almost chosen to replace Judas.</span></div></div></div><div class="sg g-green"><div class="sgt">Lazarus (2)</div><div class="sgr"><div class="row"><b>1</b><span>Jesus&#x27;s friend, raised from the dead.</span></div><div class="row"><b>2</b><span>The poor beggar in Jesus&#x27;s parable.</span></div></div></div></div>
+</section>
+<section id="family-trees" data-b="2"><div class="num">Part 12</div><h2>Family trees</h2><p class="intro">Who is related to who, so the names stop blurring together.</p>
+<figure class="wide"><a href="img/tree_herod.jpg" target="_blank" rel="noopener"><img src="img/tree_herod.jpg" width="2821" height="811" alt="The Herod family" loading="lazy"></a></figure>
+<figure class="wide"><a href="img/tree_jesus.jpg" target="_blank" rel="noopener"><img src="img/tree_jesus.jpg" width="2606" height="783" alt="Jesus&#x27;s family and the apostles&#x27; families" loading="lazy"></a></figure>
+</section>
+<footer>Dates and map spots are approximate.</footer>
+</div>
+<script>
+(()=>{const bands=[...document.querySelectorAll('.bandrow a')],subs=[...document.querySelectorAll('.subrow')],secs=[...document.querySelectorAll('section[data-b]')];
+function upd(){let cur=secs[0];for(const s of secs){if(s.getBoundingClientRect().top<180)cur=s}
+ const b=cur.dataset.b;bands.forEach(a=>a.classList.toggle('on',a.dataset.b===b));subs.forEach(r=>r.classList.toggle('on',r.dataset.b===b));
+ document.querySelectorAll('.subrow a').forEach(a=>a.classList.toggle('on',a.dataset.s===cur.id))}
+addEventListener('scroll',upd,{passive:true});upd();})();
+</script>
+
+<script id="outlinks">document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&a.origin&&a.origin!==location.origin)a.target="_blank"},true)</script></body></html>

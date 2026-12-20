@@ -156,6 +156,20 @@ h3.h{font-size:24px;margin-top:34px}
 .bklist li.done b{color:var(--acc)}
 .bklist span{color:var(--soft);font-size:15px}
 
+/* library */
+.lib{list-style:none;margin:4px 0 0;padding:0}
+.lib li{border-bottom:1px solid var(--line)}
+.lib a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;min-height:64px;padding:10px 0;text-decoration:none;color:inherit}
+.lib b{display:block;font:500 19px/1.25 var(--serif)}
+.lib small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.lib .chev{color:var(--soft)}
+.lib .chev svg{width:18px;height:18px;display:block}
+.lib .cov{width:40px;height:54px;border-radius:3px 6px 6px 3px;background:var(--c);box-shadow:inset 4px 0 0 rgba(0,0,0,.18);display:grid;place-items:center;color:rgba(255,255,255,.92);font:700 11px/1 "Source Sans 3",sans-serif;letter-spacing:.04em}
+.lib .ic{width:40px;display:grid;place-items:center;color:var(--acc)}
+.lib .ic svg{width:22px;height:22px}
+.libframe{display:block;width:100%;border:0;background:#fff;height:calc(100dvh - 53px - 63px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+@media(min-width:760px){.libframe{height:calc(100dvh - 53px)}}
+
 /* sheet */
 .sheet{position:fixed;inset:0;z-index:40;display:none;background:rgba(10,16,22,.45)}
 .sheet.on{display:block}
@@ -173,8 +187,23 @@ h3.h{font-size:24px;margin-top:34px}
 .toast.on{display:flex}
 .toast button{border:0;background:none;color:inherit;text-decoration:underline;font-weight:700;min-height:36px}
 @media(prefers-reduced-motion:no-preference){section[data-view].on{animation:fade .18s ease-out}@keyframes fade{from{opacity:.4}to{opacity:1}}}
+/* reading segments */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px;border-radius:10px;background:var(--panel)}
+.seg a{display:grid;place-items:center;min-height:38px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px;font-weight:600;text-align:center;line-height:1.1;padding:0 4px}
+.seg a[aria-selected=true]{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+[data-pane]{display:none}[data-pane].on{display:block}
+.dm{list-style:none;margin:4px 0 0;padding:0}
+.dm li{border-bottom:1px solid var(--line)}
+.dm button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;width:100%;min-height:64px;padding:10px 0;border:0;background:none;text-align:left;color:inherit}
+.dm b{font:600 15px/1.3 "Source Sans 3",sans-serif;color:var(--acc)}
+.dm span{grid-column:1;font:400 18px/1.4 var(--serif)}
+.dm i{grid-row:1/3;grid-column:2;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;color:#fff}
+.dm button[aria-pressed=true] i{background:var(--acc);border-color:var(--acc)}
+.dmhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:26px}
+.dmhead h3{font-size:22px}
+.dmhead span{color:var(--soft);font-size:15px;white-space:nowrap}
 </style>
-<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Religion"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){if(window.top!==window)return;const mine="1797791217";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Religion"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){if(window.top!==window)return;const mine="1797792400";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
 <body>
 <header class="top">
  <button class="back" id="back" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
@@ -213,36 +242,53 @@ h3.h{font-size:24px;margin-top:34px}
 <!-- READING -->
 <section data-view="reading">
  <div class="wrap blk">
-  <p class="lab">Book of Mormon</p>
-  <h2>Chapter by chapter</h2>
-  <div class="big"><b id="rDone">0</b><span>of 239 chapters</span></div>
-  <div class="books" id="books" aria-hidden="true"></div>
-  <div class="bknames"><span>1 Nefi</span><span>Alma</span><span>Moroni</span></div>
-
-  <div class="next">
-   <p class="lab" id="rNextLab">Next chapter</p>
-   <h3 id="rNext">1 Nefi 1</h3>
-   <form id="rForm" autocomplete="off">
-    <div class="f"><label class="l" for="rDate">Date</label><input type="date" id="rDate"></div>
-    <div class="f"><label class="l" for="rJ">Jacob: what stood out</label><textarea id="rJ" placeholder="Lo que me llamó la atención fue..."></textarea></div>
-    <div class="f"><label class="l" for="rS">Sydney: what stood out</label><textarea id="rS" placeholder="Optional"></textarea></div>
-    <div class="f"><label class="l" for="rQ">Questions</label><textarea id="rQ" placeholder="Anything we didn't understand"></textarea></div>
-    <div class="acts"><button class="btn" type="submit" id="rSave">Save chapter</button><button class="link" type="button" id="rCancel" hidden>Cancel edit</button></div>
-   </form>
-   <ul class="rules">
-    <li>One verse counts as a full day.</li>
-    <li>Never miss twice in a row.</li>
-    <li>No catching up. Start from today.</li>
-   </ul>
+  <div class="seg" role="tablist" aria-label="Reading">
+   <a href="#reading" data-seg="today" role="tab">Today</a><a href="#reading-all" data-seg="all" role="tab">Everything</a><a href="#reading-dm" data-seg="dm" role="tab">Doctrinal Mastery</a>
   </div>
 
-  <h3 class="h">Notebook</h3>
-  <div id="notes"></div>
+  <div data-pane="today">
+   <div class="next" style="margin-top:14px;border-top:0;padding-top:10px">
+    <p class="lab" id="rNextLab">Next chapter</p>
+    <h3 id="rNext">1 Nefi 1</h3>
+    <p class="sub2" id="rCount">0 of 239 chapters</p>
+    <form id="rForm" autocomplete="off">
+     <div class="f"><label class="l" for="rDate">Date</label><input type="date" id="rDate"></div>
+     <div class="f"><label class="l" for="rJ">Jacob: what stood out</label><textarea id="rJ" placeholder="Lo que me llamó la atención fue..."></textarea></div>
+     <div class="f"><label class="l" for="rS">Sydney: what stood out</label><textarea id="rS" placeholder="Optional"></textarea></div>
+     <div class="f"><label class="l" for="rQ">Questions</label><textarea id="rQ" placeholder="Anything we didn't understand"></textarea></div>
+     <div class="acts"><button class="btn" type="submit" id="rSave">Save chapter</button><button class="link" type="button" id="rCancel" hidden>Cancel edit</button></div>
+    </form>
+    <ul class="rules">
+     <li>One verse counts as a full day.</li>
+     <li>Never miss twice in a row.</li>
+     <li>No catching up. Start from today.</li>
+    </ul>
+   </div>
+  </div>
 
-  <h3 class="h">Backup</h3>
-  <p class="sub2">Everything saves on this phone. Copy a backup now and then and keep it in Notes.</p>
-  <div class="acts"><button class="ghost" type="button" id="bkCopy">Copy backup</button><button class="ghost" type="button" id="bkLoad">Restore</button></div>
-  <div id="bkBox" hidden><div class="f"><label class="l" for="bkText">Paste a backup</label><textarea id="bkText"></textarea></div><div class="acts"><button class="btn" type="button" id="bkGo">Restore it</button></div></div>
+  <div data-pane="all">
+   <p class="lab" style="margin-top:22px">Book of Mormon</p>
+   <h2>Everything we've read</h2>
+   <div class="big"><b id="rDone">0</b><span>of 239 chapters</span></div>
+   <div class="books" id="books" aria-hidden="true"></div>
+   <div class="bknames"><span>1 Nefi</span><span>Alma</span><span>Moroni</span></div>
+   <ul class="bklist" id="bkList2" style="margin-top:18px"></ul>
+
+   <h3 class="h">Notebook</h3>
+   <div id="notes"></div>
+
+   <h3 class="h">Backup</h3>
+   <p class="sub2">Everything saves on this phone. Copy a backup now and then and keep it in Notes.</p>
+   <div class="acts"><button class="ghost" type="button" id="bkCopy">Copy backup</button><button class="ghost" type="button" id="bkLoad">Restore</button></div>
+   <div id="bkBox" hidden><div class="f"><label class="l" for="bkText">Paste a backup</label><textarea id="bkText"></textarea></div><div class="acts"><button class="btn" type="button" id="bkGo">Restore it</button></div></div>
+  </div>
+
+  <div data-pane="dm">
+   <p class="lab" style="margin-top:22px">Seminary key scriptures</p>
+   <h2>Doctrinal Mastery</h2>
+   <p class="sub2">Say the key phrase from memory, then tap it when you know it.</p>
+   <div id="dmList"></div>
+  </div>
  </div>
 </section>
 
@@ -263,6 +309,11 @@ h3.h{font-size:24px;margin-top:34px}
 <section data-view="sacrament">
  <div class="prow"><button class="ghost" type="button" data-sheet="prayers">Sacrament prayers</button><button class="ghost" type="button" data-sheet="pray">Praying in Spanish</button></div>
  <iframe class="frame" id="sacFrame" title="Sacrament journal" loading="lazy"></iframe>
+</section>
+
+<!-- STUDY PAGE (opened from Book) -->
+<section data-view="libview">
+ <iframe class="libframe" id="libFrame" title="Study page"></iframe>
 </section>
 
 <!-- BOOK -->
@@ -302,7 +353,9 @@ h3.h{font-size:24px;margin-top:34px}
   </ul>
   <h3 class="h">The 15 books</h3>
   <ul class="bklist" id="bkList"></ul>
-  <p class="sub2" style="margin-top:22px">Maps, family trees and the full war steps are on the big study page: <a href="https://claude.ai/artifact/FMtMmXDVbgA5rKfGTWjWvf">open it</a>.</p>
+  <p class="sub2" style="margin-top:22px">Maps, family trees and the full war steps are on the big study page: <a href="#lib-bom">open it</a>.</p>
+  <h3 class="h" id="libTop">All my study pages</h3>
+  <div id="libList"></div>
  </div>
 </section>
 </main>
@@ -341,7 +394,8 @@ h3.h{font-size:24px;margin-top:34px}
  <ul><li><b>En el nombre de Jesucristo, amén.</b></li></ul>
 </template>
 
-<script src="lessons.js?v=1797791217"></script>
+<script src="lessons.js?v=1797792400"></script>
+<script src="dm.js?v=1797792400"></script>
 <script>
 {
 const $=id=>document.getElementById(id), all=(q,r=document)=>[...r.querySelectorAll(q)];
@@ -354,8 +408,8 @@ const L=window.LESSONS||[];
 
 /* ---- storage (this device) ---- */
 const KEY='religion-app-v1';
-let S={readings:{},known:{}};
-try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object')S={readings:o.readings||{},known:o.known||{}}}catch(e){}
+let S={readings:{},known:{},dm:{}};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object')S={readings:o.readings||{},known:o.known||{},dm:o.dm||{}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save on this device')}};
 
 /* ---- Book of Mormon chapters ---- */
@@ -386,6 +440,7 @@ const ICON={l1:'<circle cx="60" cy="70" r="26" fill="#fff"/><path d="M60 20v14M6
  fe:'<path d="M60 110V60" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M60 64c-24 0-34-18-34-34 22 0 34 12 34 34zM60 74c18 0 30-14 30-30-18 0-30 10-30 30z" fill="#fff"/>',
  es:'<path d="M60 36c-12-8-28-10-44-6v66c16-4 32-2 44 6 12-8 28-10 44-6V30c-16-4-32-2-44 6z" fill="#fff"/>'};
 
+const dmTotal=()=>(window.DM||[]).reduce((a,g)=>a+g.p.length,0),dmKnown=()=>Object.keys(S.dm).length;
 /* ---- render: today ---- */
 function renderToday(){
  const n=nextIdx(),done=readIdx().length;
@@ -395,7 +450,8 @@ function renderToday(){
  const [fl,fi]=firstOpen();
  const rows=[
   ['#'+secId(fl,fi),'Lesson to practice',fl.n+' · '+fl.s[fi].t],
-  ['#reading','Book of Mormon',done+' of 239 chapters'],
+  ['#reading-all','Book of Mormon',done+' of 239 chapters'],
+  ['#reading-dm','Doctrinal Mastery',dmKnown()+' of '+dmTotal()+' known'],
   ['#sacrament','Sunday','Sacrament journal'],
   ['sheet:pray','Praying in Spanish','The 3 forms'],
   ['sheet:prayers','Sacrament prayers','El pan y el agua']];
@@ -409,7 +465,7 @@ function renderToday(){
 let editing=0;
 function renderReading(){
  const r=readIdx(),n=nextIdx(),set=new Set(r);
- $('rDone').textContent=r.length;
+ $('rDone').textContent=r.length;$('rCount').textContent=r.length+' of 239 chapters read';
  let at=0;$('books').innerHTML=BOOKS.map(([b,c])=>{let k=0;for(let i=1;i<=c;i++)if(set.has(at+i))k++;at+=c;return `<i style="flex:${c}"><u style="width:${(k/c*100).toFixed(1)}%"></u></i>`}).join('');
  if(!editing){$('rNextLab').textContent=n>239?'Done':'Next chapter';$('rNext').textContent=n>239?'You finished the book':CH[n-1].name;$('rSave').disabled=n>239}
  const list=r.sort((a,b)=>b-a);
@@ -418,6 +474,7 @@ function renderReading(){
   return `<div class="note"><h4>${esc(CH[i-1].name)}<span>${x.date?esc(nice(x.date)):''}</span></h4>${ps}<div class="acts"><button class="link" type="button" data-edit="${i}">Edit</button><button class="link" type="button" data-del="${i}" style="color:var(--soft)">Delete</button></div></div>`}).join('')
   :'<p class="empty">Nothing yet. After you read, write one line each and save it.</p>';
  let a2=0;$('bkList').innerHTML=BOOKS.map(([b,c])=>{let k=0;for(let i=1;i<=c;i++)if(set.has(a2+i))k++;a2+=c;return `<li class="${k===c?'done':''}"><b>${esc(b)}</b><span>${k}/${c}</span></li>`}).join('');
+ $('bkList2').innerHTML=$('bkList').innerHTML;
 }
 function resetForm(){editing=0;['rJ','rS','rQ'].forEach(i=>$(i).value='');$('rDate').value=ymd(new Date());$('rCancel').hidden=true;$('rSave').textContent='Save chapter';renderReading()}
 $('rForm').addEventListener('submit',e=>{e.preventDefault();
@@ -429,14 +486,24 @@ $('rForm').addEventListener('submit',e=>{e.preventDefault();
 });
 $('rCancel').addEventListener('click',resetForm);
 $('notes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.edit){const i=+b.dataset.edit,x=S.readings[i]||{};editing=i;$('rJ').value=x.j||'';$('rS').value=x.s||'';$('rQ').value=x.q||'';$('rDate').value=x.date||ymd(new Date());$('rNextLab').textContent='Editing';$('rNext').textContent=CH[i-1].name;$('rSave').textContent='Save changes';$('rSave').disabled=false;$('rCancel').hidden=false;$('rNext').scrollIntoView({block:'start'});return}
+ if(b.dataset.edit){const i=+b.dataset.edit,x=S.readings[i]||{};editing=i;$('rJ').value=x.j||'';$('rS').value=x.s||'';$('rQ').value=x.q||'';$('rDate').value=x.date||ymd(new Date());$('rNextLab').textContent='Editing';$('rNext').textContent=CH[i-1].name;$('rSave').textContent='Save changes';$('rSave').disabled=false;$('rCancel').hidden=false;history.replaceState(null,'','#reading');showSeg('today');scrollTo(0,0);return}
  if(b.dataset.del){const i=+b.dataset.del,old=S.readings[i];delete S.readings[i];save();renderReading();renderToday();toast('Deleted '+CH[i-1].name,()=>{S.readings[i]=old;save();renderReading();renderToday()})}
 });
 const SKEY='sacrament-journal-entries';
 const getSac=()=>{try{return JSON.parse(localStorage.getItem(SKEY)||'{}')||{}}catch(e){return{}}};
 $('bkCopy').addEventListener('click',async()=>{const t=JSON.stringify({...S,sacrament:getSac()});try{await navigator.clipboard.writeText(t);toast('Backup copied')}catch(e){$('bkBox').hidden=false;$('bkText').value=t;$('bkText').select();toast('Select and copy the text')}});
 $('bkLoad').addEventListener('click',()=>{$('bkBox').hidden=!$('bkBox').hidden;$('bkText').value=''});
-$('bkGo').addEventListener('click',()=>{try{const o=JSON.parse($('bkText').value);if(!o||typeof o!=='object'||!o.readings)throw 0;const old=S;S={readings:o.readings||{},known:o.known||{}};save();if(o.sacrament&&typeof o.sacrament==='object'){try{localStorage.setItem(SKEY,JSON.stringify(o.sacrament))}catch(e){}const f=$('sacFrame');if(f.src)f.src='sacrament.html?r='+Date.now()}renderAll();$('bkBox').hidden=true;toast('Restored',()=>{S=old;save();renderAll()})}catch(e){toast('That text is not a backup')}});
+$('bkGo').addEventListener('click',()=>{try{const o=JSON.parse($('bkText').value);if(!o||typeof o!=='object'||!o.readings)throw 0;const old=S;S={readings:o.readings||{},known:o.known||{},dm:o.dm||{}};save();if(o.sacrament&&typeof o.sacrament==='object'){try{localStorage.setItem(SKEY,JSON.stringify(o.sacrament))}catch(e){}const f=$('sacFrame');if(f.src)f.src='sacrament.html?r='+Date.now()}renderAll();$('bkBox').hidden=true;toast('Restored',()=>{S=old;save();renderAll()})}catch(e){toast('That text is not a backup')}});
+
+/* ---- doctrinal mastery ---- */
+const DMS=window.DM||[];
+function renderDM(){
+ $('dmList').innerHTML=DMS.length?DMS.map((g,gi)=>{const k=g.p.filter((_,i)=>S.dm[gi+'-'+i]).length;
+  return `<div class="dmhead"><h3>${esc(g.b)}</h3><span>${k} of ${g.p.length} known</span></div><ul class="dm">${g.p.map((x,i)=>{const on=!!S.dm[gi+'-'+i];
+   return `<li><button type="button" data-dm="${gi}-${i}" aria-pressed="${on}"><b>${esc(x.r)}</b><span>${esc(x.ks||x.k)}</span><i>${on?'✓':''}</i></button></li>`}).join('')}</ul>`}).join('')
+  :'<p class="empty">List not loaded.</p>';
+}
+$('dmList').addEventListener('click',e=>{const b=e.target.closest('[data-dm]');if(!b)return;const k=b.dataset.dm;if(S.dm[k])delete S.dm[k];else S.dm[k]=Date.now();save();renderDM();renderToday()});
 
 /* ---- render: lessons ---- */
 function renderTiles(){
@@ -465,15 +532,49 @@ function renderSection(l,i){
 /* ---- sacrament frame (load once) ---- */
 function loadSac(){const f=$('sacFrame');if(!f.src)f.src='sacrament.html'}
 
+/* ---- study pages (copies of my artifacts, in library/<id>/) ---- */
+const LIB=[
+ {g:'Scriptures',items:[
+  {id:'bom',h:'Book of Mormon',t:'Book of Mormon Made Simple',s:'Maps, family trees, the wars step by step',cov:'BoM',c:'#2f5f8a'},
+  {id:'ot',h:'Old Testament',t:'Old Testament: Israel Through Time',s:'17 maps: who ruled Israel\'s land, Abraham on',cov:'OT',c:'#8a5a2b'},
+  {id:'nt',h:'New Testament',t:'New Testament Made Simple',s:'Maps, timeline, Paul\'s journeys, who\'s who',cov:'NT',c:'#9c3b3b'}]},
+ {g:'Acts and Paul',items:[
+  {id:'acts-steps',t:'Acts Step by Step',s:'12 scenes, map plus what happened'},
+  {id:'acts-follow',t:'Acts Follow-Along',s:'Who\'s who and scriptures to tick off'},
+  {id:'acts-map',t:'Acts Map',s:'The 12 scenes on real maps'},
+  {id:'apostles',t:'The Twelve Apostles',s:'Who each was, his stories, how he died'},
+  {id:'paul',t:'Paul\'s 13 Letters',s:'To who, why, main idea'}]},
+ {g:'Religion 250 class',items:[
+  {id:'r250-guide',t:'Study Guide',s:'Midterm 2'},
+  {id:'r250-cheat',t:'Final Cheat Sheet',s:'Religion 250'},
+  {id:'r250-final',t:'Practice Final',s:'Religion 250'},
+  {id:'r250-mid2',t:'Midterm 2 Practice Test',s:'Religion 250'},
+  {id:'paul-test',t:'Paul\'s Letters Practice Test',s:'Religion 250'}]},
+ {g:'Sunday and lessons',items:[
+  {id:'sac-focus',t:'Sacrament Focus',s:'Before, during the bread, during the water'},
+  {id:'lecciones',t:'Mis Lecciones',s:'Working on now, got it down'}]}];
+const LIBBY={};LIB.forEach(g=>g.items.forEach(x=>LIBBY[x.id]=x));
+const DOC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6" stroke-linecap="round"/></svg>';
+function renderLib(){
+ const chev='<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></span>';
+ $('libList').innerHTML=LIB.map(g=>`<p class="lab" style="margin-top:22px">${esc(g.g)}</p><ul class="lib">${g.items.map(x=>
+  `<li><a href="#lib-${x.id}">${x.cov?`<span class="cov" style="--c:${x.c}">${x.cov}</span>`:`<span class="ic">${DOC}</span>`}<span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span>${chev}</a></li>`).join('')}</ul>`).join('');
+}
+function openLib(x){const f=$('libFrame'),u='library/'+x.id+'/index.html';if(f.dataset.u!==u){f.dataset.u=u;f.src=u}}
+
 /* ---- router ---- */
 const TITLES={today:'Today',reading:'Reading',lessons:'Lessons',sacrament:'Sacrament',book:'Book'};
+const SEG={reading:'today','reading-all':'all','reading-dm':'dm'};
+function showSeg(sg){all('[data-pane]').forEach(x=>x.classList.toggle('on',x.dataset.pane===sg));all('.seg a').forEach(a=>a.setAttribute('aria-selected',a.dataset.seg===sg))}
 let lastLessonHash='#lessons';
 function route(){
  const h=(location.hash||'#today').slice(1);
- let view=TITLES[h]?h:'today',sub=false;
- const lm=h.match(/^(l1|l2|l3|fe|es)(?:-(\d+))?$/);
+ let view=TITLES[h]?h:SEG[h]?'reading':'today',sub=false;
+ if(SEG[h])showSeg(SEG[h]);
+ const lm=h.match(/^(l1|l2|l3|fe|es)(?:-(\d+))?$/),bm=h.match(/^lib-([a-z0-9-]+)$/);
  $('lessonsHome').hidden=true;$('lessonPage').hidden=true;$('sectionPage').hidden=true;
- if(lm){view='lessons';sub=true;const l=L.find(x=>x.id===lm[1]);
+ if(bm&&LIBBY[bm[1]]){const x=LIBBY[bm[1]];view='libview';sub=true;openLib(x);$('ttl').textContent=x.h||x.t}
+ else if(lm){view='lessons';sub=true;const l=L.find(x=>x.id===lm[1]);
   if(l&&lm[2]&&+lm[2]>=1&&+lm[2]<=l.s.length){if(lastLessonHash!=='#'+h)shown=false;renderSection(l,+lm[2]-1);$('sectionPage').hidden=false;$('ttl').textContent=l.s[+lm[2]-1].t}
   else if(l){renderLesson(l);$('lessonPage').hidden=false;$('ttl').textContent=l.n}
   lastLessonHash='#'+h;
@@ -482,13 +583,17 @@ function route(){
  if(view==='reading'&&!editing)$('rDate').value=$('rDate').value||ymd(new Date());
  document.body.classList.toggle('sub',sub);
  all('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===view));
- all('nav.tabs a').forEach(a=>{if(a.dataset.tab===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- scrollTo(0,0);
+ const tab=view==='libview'?'book':view;
+ all('nav.tabs a').forEach(a=>{if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(view==='book'&&backToLib){backToLib=false;$('libTop').scrollIntoView({block:'start'})}else scrollTo(0,0);
 }
-$('back').addEventListener('click',()=>{const h=location.hash.slice(1),m=h.match(/^(l1|l2|l3|fe|es)-\d+$/);location.hash=m?m[1]:'lessons'});
+let backToLib=false;
+$('back').addEventListener('click',()=>{const h=location.hash.slice(1),m=h.match(/^(l1|l2|l3|fe|es)-\d+$/);
+ if(/^lib-/.test(h)){backToLib=true;location.hash='book';return}
+ location.hash=m?m[1]:'lessons'});
 addEventListener('hashchange',route);
 
-function renderAll(){renderToday();renderReading();renderTiles()}
+function renderAll(){renderToday();renderReading();renderTiles();renderLib();renderDM()}
 $('date').textContent=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
 $('rDate').value=ymd(new Date());
 renderAll();route();

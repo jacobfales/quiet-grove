@@ -1,0 +1,209 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Acts Step by Step</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#f6f2ea;--ink:#1f2430;--soft:#4a4f5c;--card:#fbf9f4;--line:#e4ddd0;--z0:#7a5a1d;--z1:#1f5fa8;--z2:#6b4fa0;--z3:#0e6e76;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171c;--ink:#ece7dd;--soft:#b9b4aa;--card:#1d2027;--line:#30343d;--z0:#d1a75a;--z1:#4f8fd8;--z2:#9d83d4;--z3:#3fa6ae;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15171c;--ink:#ece7dd;--soft:#b9b4aa;--card:#1d2027;--line:#30343d;--z0:#d1a75a;--z1:#4f8fd8;--z2:#9d83d4;--z3:#3fa6ae;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Nunito Sans',system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1400px;margin:0 auto;padding:20px max(16px,3vw) 60px}
+h1{font-family:'EB Garamond',Georgia,serif;font-weight:600;font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 4px}
+.top p{margin:0 0 14px;color:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px}
+.dot{--c:var(--z0);min-width:38px;height:38px;padding:0 10px;border-radius:19px;border:2px solid var(--c);color:var(--c);font:800 15px 'Nunito Sans',sans-serif;display:grid;place-items:center;text-decoration:none}
+.dot[data-z=z1]{--c:var(--z1)}.dot[data-z=z2]{--c:var(--z2)}.dot[data-z=z3]{--c:var(--z3)}
+.dot.on{background:var(--c);color:#fff}
+.scene{--c:var(--z0);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start;padding:28px 0 36px;border-bottom:3px solid var(--line)}
+.scene[data-z=z0]{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.scene[data-z=z1]{--c:var(--z1)}.scene[data-z=z2]{--c:var(--z2)}.scene[data-z=z3]{--c:var(--z3)}
+.map{margin:0;position:sticky;top:76px;border-radius:14px;overflow:hidden;border:2px solid var(--c);background:#fff}
+.map img{display:block;width:100%;height:auto}
+.kicker{margin:0 0 4px;font-weight:800;color:var(--c);font-size:14px}
+.pill{display:inline-block;background:var(--c);color:#fff;border-radius:12px;padding:2px 10px;margin-right:6px}
+h2{font-family:'EB Garamond',Georgia,serif;font-weight:600;font-size:clamp(30px,3.4vw,40px);line-height:1.05;margin:0 0 10px;display:flex;align-items:center;gap:12px}
+h2 .n{width:42px;height:42px;border-radius:50%;background:var(--c);color:#fff;font:800 20px 'Nunito Sans',sans-serif;display:grid;place-items:center;flex:none}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--c);margin:20px 0 6px}
+h3 small{font-size:11px;color:var(--soft);letter-spacing:.04em}
+.where{margin:0;background:var(--card);border-left:4px solid var(--c);border-radius:8px;padding:8px 14px}
+.where b{color:var(--c)}
+.b{margin:0;padding-left:22px;display:grid;gap:6px}
+.b li::marker{color:var(--c);font-weight:800}
+.why{background:color-mix(in srgb,var(--c) 13%,transparent);border-radius:10px;padding:10px 14px 10px 32px}
+.ppl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ppl li{background:var(--card);border-radius:8px;padding:7px 12px}
+.ppl b{display:block}.ppl span{color:var(--soft);font-size:15px}
+.ver{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ver li{background:var(--card);border-radius:10px;padding:10px 14px;border:1px solid var(--line)}
+.ref{font-weight:800;color:var(--c);font-size:14px}
+.ver .q{font-family:'EB Garamond',Georgia,serif;font-size:19px;line-height:1.35;margin:2px 0 4px}
+.ver .m{margin:0;color:var(--soft);font-size:15px}
+.zones{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.zones li{--c:var(--z1);border-left:5px solid var(--c);background:var(--card);border-radius:8px;padding:8px 12px}
+.zones li[data-z=z2]{--c:var(--z2)}.zones li[data-z=z3]{--c:var(--z3)}
+.zones b{display:block;color:var(--c)}.zones span{color:var(--soft);font-size:15px}
+.hint{margin:18px 0 0;font-weight:700;color:var(--soft)}
+@media (max-width:860px){.scene,.scene[data-z=z0]{grid-template-columns:1fr}.map{position:static}}
+.map.two{position:static}.map figcaption{font:800 13px 'Nunito Sans',sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#fff;background:var(--c);padding:5px 12px}
+</style>
+<div class="wrap">
+<header class="top"><h1>Acts, scene by scene</h1><p>Map on the left. Context, what happened, and why it matters on the right. Just scroll.</p></header>
+<nav aria-label="Jump to a scene"><a class="dot" href="#scene-0" data-z="z0">Map</a><a class="dot" href="#scene-1" data-z="z1" title="Jesus goes up">1</a><a class="dot" href="#scene-2" data-z="z1" title="Pentecost">2</a><a class="dot" href="#scene-3" data-z="z1" title="Healed and jailed">3</a><a class="dot" href="#scene-4" data-z="z1" title="Stephen">4</a><a class="dot" href="#scene-5" data-z="z2" title="Philip">5</a><a class="dot" href="#scene-6" data-z="z2" title="Saul sees Jesus">6</a><a class="dot" href="#scene-7" data-z="z2" title="Cornelius">7</a><a class="dot" href="#scene-8" data-z="z1" title="Peter freed">8</a><a class="dot" href="#scene-9" data-z="z3" title="Trip 1">9</a><a class="dot" href="#scene-10" data-z="z3" title="The big decision">10</a><a class="dot" href="#scene-11" data-z="z3" title="Trips 2 and 3">11</a><a class="dot" href="#scene-12" data-z="z3" title="To Rome">12</a></nav>
+<main><section class="scene" id="scene-0" data-z="z0">
+<figure class="map wide"><img src="scene0.jpg" alt="Full map of Acts: Jerusalem out to Samaria, Antioch, Paul's trips and Rome, numbered 1 to 12" width="1300" height="900"></figure>
+<div class="info">
+<p class="kicker">Start here</p><h2>The whole book on one map</h2>
+<h3>Context</h3><ul class="b">
+<li>Acts = what the apostles did after Jesus went back to heaven. Full name: “The Acts of the Apostles.”</li>
+<li>Written by Luke, a doctor and Paul’s friend. It is part 2 of the Gospel of Luke.</li>
+<li>Covers about AD 30 to 62, around 30 years.</li></ul>
+<h3>The 3 parts</h3>
+<ul class="zones"><li data-z="z1"><b>Scenes 1 to 4, 8 · Jerusalem</b><span>Main person: Peter.</span></li>
+<li data-z="z2"><b>Scenes 5 to 7 · Judea and Samaria</b><span>Philip, Saul, Peter.</span></li>
+<li data-z="z3"><b>Scenes 9 to 12 · The whole world</b><span>Main person: Paul.</span></li></ul>
+<h3>Scripture <small>NRSV</small></h3>
+<ul class="ver"><li><div class="ref">Acts 1:8 · the table of contents</div><p class="q">But you will receive power when the Holy Spirit has come upon you, and you will be my witnesses in Jerusalem, in all Judea and Samaria, and to the ends of the earth.</p><p class="m">The whole book in one verse.</p></li></ul>
+<p class="hint">Scroll down. Each scene keeps its map on the left while you read.</p>
+</div></section><section class="scene" id="scene-1" data-z="z1">
+<figure class="map two"><figcaption>Where in the world</figcaption><img src="locator.jpg" alt="Where Jerusalem is: the east end of the Mediterranean, south of Antioch, east of Egypt" width="1000" height="520" loading="lazy"><figcaption>Zoomed in: the city of Jerusalem</figcaption><img src="scene1.jpg" alt="Map for scene 1, Jesus goes up: Mount of Olives, a hill just outside Jerusalem" width="1000" height="900" loading="lazy"></figure>
+<div class="info">
+<p class="kicker"><span class="pill">Part 1 · Jerusalem</span> Acts 1</p>
+<h2><span class="n">1</span>Jesus goes up</h2>
+<p class="where"><b>Where:</b> Mount of Olives, a hill just outside Jerusalem</p>
+<h3>Context</h3><ul class="b"><li>Before this: at Passover (a big Jewish holiday), Jesus ate the Last Supper, was crucified the next day, and rose from the dead on Sunday (Easter). That is the end of the Gospels.</li><li>For 40 days after He rose, Jesus kept appearing to the apostles and teaching them.</li><li>Luke wrote the Gospel of Luke first. Acts is his part 2, and it starts right where Luke ends.</li></ul>
+<h3>What happened</h3><ol class="b"><li>Jesus tells the apostles: stay in Jerusalem and wait. The Holy Spirit is coming, and it will give you power.</li><li>Then a cloud takes Him up into heaven while they watch. This is called the Ascension.</li><li>Two angels say He will come back the same way. That is the Second Coming.</li><li>Back in Jerusalem, the apostles pick Matthias to replace Judas (who betrayed Jesus and died). Now there are 12 again.</li></ol>
+<h3>Why it’s important</h3><ul class="b why"><li>Jesus leaves, but He leaves a plan (Acts 1:8), a promise (the Holy Spirit), and 12 apostles to lead.</li><li>Acts 1:8 is the outline of the whole book: Jerusalem → Judea and Samaria → the whole world.</li></ul>
+<h3>People</h3><ul class="ppl"><li><b>Jesus</b><span>Risen from the dead. Gives His last instructions, then goes up.</span></li><li><b>The 11 apostles</b><span>His chosen leaders. Judas is dead, so one spot is open.</span></li><li><b>Matthias</b><span>Picked as the new 12th apostle.</span></li></ul>
+<h3>Scriptures <small>NRSV</small></h3><ul class="ver"><li><div class="ref">Acts 1:8</div><p class="q">But you will receive power when the Holy Spirit has come upon you, and you will be my witnesses in Jerusalem, in all Judea and Samaria, and to the ends of the earth.</p><p class="m">The plan for the whole book.</p></li><li><div class="ref">Acts 1:11</div><p class="q">They said, “Men of Galilee, why do you stand looking up toward heaven? This Jesus, who has been taken up from you into heaven, will come in the same way as you saw him go into heaven.”</p><p class="m">Jesus will come back. This is the Second Coming.</p></li></ul>
+</div></section><section class="scene" id="scene-2" data-z="z1">
+<figure class="map"><img src="scene2.jpg" alt="Map for scene 2, Pentecost: A house in Jerusalem, then out in the streets with the crowd" width="1000" height="900" loading="lazy"></figure>
+<div class="info">
+<p class="kicker"><span class="pill">Part 1 · Jerusalem</span> Acts 2</p>
+<h2><span class="n">2</span>Pentecost</h2>
+<p class="where"><b>Where:</b> A house in Jerusalem, then out in the streets with the crowd</p>
+<h3>Context</h3><ul class="b"><li>Passover = a Jewish holiday remembering when God freed Israel from slavery in Egypt (the story of Moses).</li><li>Jesus’s last week was Passover week. The Last Supper was a Passover dinner (Thursday night). He was crucified the next day (Friday) and rose on Sunday (Easter).</li><li>Pentecost = another Jewish holiday, 50 days after Passover (“pente” = 50). So it lands about 50 days after Jesus rose.</li><li>Timeline: Last Supper → cross → rises (Easter) → teaches 40 days → goes up to heaven (scene 1) → apostles wait 10 days → Pentecost.</li><li>Before He left, Jesus told them: “Wait here in Jerusalem. The Holy Spirit is coming.” So they are waiting and praying together. About 120 believers, including Jesus’s mother Mary (1:14–15).</li><li>Pentecost was also a thank-you to God for the wheat harvest.</li><li>Jewish men were supposed to travel to Jerusalem for it. So the city is packed with Jews from all over the world, speaking many languages (see the map).</li><li>Remember: a few weeks earlier, these same apostles were scared and hiding. Peter had denied knowing Jesus 3 times.</li></ul>
+<h3>What happened</h3><ol class="b"><li>Suddenly there is a sound like a strong wind. Something like small flames of fire rests on each of them. The Holy Spirit fills them.</li><li>They start speaking in languages they never learned. The crowd runs over, and every visitor hears them in his own language.</li><li>Some are amazed. Others joke: “They’re drunk.”</li><li>Peter stands up and preaches: “They’re not drunk, it’s 9 in the morning. This is what the prophets promised. The Jesus you crucified, God raised from the dead.”</li><li>The crowd feels terrible and asks, “What should we do?” Peter says: repent, be baptized, and you will get the Holy Spirit too. 3,000 people are baptized that day.</li></ol>
+<h3>Why it’s important</h3><ul class="b why"><li>The Holy Spirit that Jesus promised finally comes. This is the birthday of the Church.</li><li>Peter goes from scared (denied Jesus) to bold (preaches to thousands). The Holy Spirit made the difference.</li><li>A harvest festival becomes the first big harvest of people for Jesus.</li></ul>
+<h3>People</h3><ul class="ppl"><li><b>Peter</b><span>Head apostle. Once denied Jesus 3 times. Now preaches to thousands.</span></li><li><b>The crowd</b><span>Jews from about 15 lands, in town for the holiday.</span></li><li><b>The 120 believers</b><span>The apostles, Mary, and others who had been waiting and praying.</span></li></ul>
+<h3>Scriptures <small>NRSV</small></h3><ul class="ver"><li><div class="ref">Acts 2:4</div><p class="q">All of them were filled with the Holy Spirit and began to speak in other languages, as the Spirit gave them ability.</p><p class="m">The Holy Spirit comes, and they speak languages they never learned.</p></li><li><div class="ref">Acts 2:38</div><p class="q">Peter said to them, “Repent and be baptized every one of you in the name of Jesus Christ so that your sins may be forgiven, and you will receive the gift of the Holy Spirit.”</p><p class="m">What to do: repent, be baptized, and get the gift of the Holy Spirit.</p></li></ul>
+</div></section><section class="scene" id="scene-3" data-z="z1">
+<figure class="map two"><figcaption>Where in the world</figcaption><img src="locator.jpg" alt="Where Jerusalem is: the east end of the Mediterranean, south of Antioch, east of Egypt" width="1000" height="520" loading="lazy"><figcaption>Zoomed in: the city of Jerusalem</figcaption><img src="scene3.jpg" alt="Map for scene 3, Healed and jailed: The temple in Jerusalem" width="1000" height="900" loading="lazy"></figure>
+<div class="info">
+<p class="kicker"><span class="pill">Part 1 · Jerusalem</span> Acts 3 to 5</p>
+<h2><span class="n">3</span>Healed and jailed</h2>
+<p class="where"><b>Where:</b> The temple in Jerusalem</p>
+<h3>Context</h3><ul class="b"><li>Right after Pentecost, the new believers go to the temple together every day (2:46). They are still Jews, and the temple is the center of Jewish worship.</li><li>The council (called the Sanhedrin) = the top Jewish leaders. This is the same group that handed Jesus over to be crucified just weeks earlier.</li></ul>
+<h3>What happened</h3><ol class="b"><li>Peter and John heal a man who was born unable to walk. He has been begging at the temple gate for years.</li><li>A crowd gathers, and Peter preaches again. The council arrests Peter and John and orders them to stop teaching about Jesus. They say no.</li><li>A couple, Ananias and Sapphira, lie about money they gave to the Church. Both fall dead.</li><li>The apostles are jailed again. An angel opens the doors at night, and they go right back to the temple. They are beaten, and they leave happy.</li></ol>
+<h3>Why it’s important</h3><ul class="b why"><li>The same leaders who killed Jesus can’t stop His apostles.</li><li>Obey God first, even when people in power say no.</li></ul>
+<h3>People</h3><ul class="ppl"><li><b>Peter and John</b><span>Apostles. Heal the man, get arrested together.</span></li><li><b>The lame man</b><span>Over 40, never walked. Jumps up praising God.</span></li><li><b>Ananias and Sapphira</b><span>Lie about their gift. Both die.</span></li><li><b>Gamaliel</b><span>Famous Jewish teacher. Says leave them alone: if this is from God, you can’t stop it.</span></li></ul>
+<h3>Scriptures <small>NRSV</small></h3><ul class="ver"><li><div class="ref">Acts 3:6</div><p class="q">Peter said, “I have no silver or gold, but what I have I give you; in the name of Jesus Christ of Nazareth, stand up and walk.”</p><p class="m">No money to give, so Peter gives healing in Jesus’s name.</p></li><li><div class="ref">Acts 5:29</div><p class="q">But Peter and the apostles answered, “We must obey God rather than any human authority.”</p><p class="m">When people and God disagree, obey God.</p></li></ul>
+</div></section><section class="scene" id="scene-4" data-z="z1">
+<figure class="map"><img src="scene4.jpg" alt="Map for scene 4, Stephen: Jerusalem. He is stoned just outside the city." width="1000" height="900" loading="lazy"></figure>
+<div class="info">
+<p class="kicker"><span class="pill">Part 1 · Jerusalem</span> Acts 6 to 7</p>
+<h2><span class="n">4</span>Stephen</h2>
+<p class="where"><b>Where:</b> Jerusalem. He is stoned just outside the city.</p>
+<h3>Context</h3><ul class="b"><li>The Church now has thousands of members, and it shares food with the poor every day.</li><li>Widows (women whose husbands died) had no income, so they depended on this food. The Greek-speaking widows complain they are being left out (6:1).</li><li>The apostles don’t have time to run it all, so they pick 7 good men to take care of it.</li></ul>
+<h3>What happened</h3><ol class="b"><li>Stephen is one of the 7. He is full of faith and does miracles.</li><li>Some men falsely accuse him of speaking against God and the temple. He is dragged before the council.</li><li>He gives a long speech: Israel has always rejected the prophets God sent, and now you killed Jesus too.</li><li>He looks up and sees Jesus standing next to God. The crowd drags him out and stones him. A young man named Saul watches and approves.</li><li>Then a big persecution starts, and believers run out of Jerusalem.</li></ol>
+<h3>Why it’s important</h3><ul class="b why"><li>Stephen is the first Christian killed for his faith (a “martyr”).</li><li>His death pushes the gospel out of Jerusalem into Judea and Samaria, just like Acts 1:8 said.</li><li>We meet Saul, who will become Paul.</li></ul>
+<h3>People</h3><ul class="ppl"><li><b>Stephen</b><span>One of the 7 helpers picked to give food to widows. Full of faith, does miracles, preaches boldly. Stoned to death: the first Christian killed for his faith.</span></li><li><b>The 7 helpers</b><span>Picked to care for the poor. Philip is another one.</span></li><li><b>Saul</b><span>Young Pharisee (strict Jewish teacher). Holds the coats. Later becomes Paul.</span></li></ul>
+<h3>Scriptures <small>NRSV</small></h3><ul class="ver"><li><div class="ref">Acts 7:60</div><p class="q">Then he knelt down and cried out in a loud voice, “Lord, do not hold this sin against them.” When he had said this, he died.</p><p class="m">Like Jesus on the cross, Stephen forgives the people killing him.</p></li><li><div class="ref">Acts 8:1</div><p class="q">And Saul approved of their killing him. That day a severe persecution began against the church in Jerusalem, and all except the apostles were scattered throughout the countryside of Judea and Samaria.</p><p class="m">Persecution pushes believers out of Jerusalem.</p></li></ul>
+</div></section><section class="scene" id="scene-5" data-z="z2">
+<figure class="map"><img src="scene5.jpg" alt="Map for scene 5, Philip: Samaria, then the desert road to Gaza" width="1000" height="900" loading="lazy"></figure>
+<div class="info">
+<p class="kicker"><span class="pill">Part 2 · Judea and Samaria</span> Acts 8</p>
+<h2><span class="n">5</span>Philip</h2>
+<p class="where"><b>Where:</b> Samaria, then the desert road to Gaza</p>
+<h3>Context</h3><ul class="b"><li>After Stephen dies, believers run from Jerusalem and preach wherever they go (8:4).</li><li>Samaritans lived between Judea and Galilee. They were part Jewish, part foreign, and Jews and Samaritans had hated each other for hundreds of years. (That is why the “Good Samaritan” story shocked people.)</li><li>This Philip is one of the 7 helpers, not Philip the apostle.</li></ul>
+<h3>What happened</h3><ol class="b"><li>Philip preaches in Samaria. Many believe and are baptized.</li><li>Peter and John come and lay their hands on them to give the Holy Spirit (8:14–17). Philip could baptize, but giving the Holy Spirit took the apostles.</li><li>A magician named Simon tries to buy that power with money. Peter says no.</li><li>An angel sends Philip to a desert road. An official from Ethiopia (in Africa) is reading Isaiah in his chariot. Philip explains it is about Jesus and baptizes him by the road.</li></ol>
+<h3>Why it’s important</h3><ul class="b why"><li>The gospel crosses its first big wall: Samaritans, the Jews’ old enemies.</li><li>Then it heads to Africa with the Ethiopian.</li></ul>
+<h3>People</h3><ul class="ppl"><li><b>Philip</b><span>One of the 7 helpers, like Stephen (NOT Philip the apostle). After Stephen dies, he is the first to preach outside Jerusalem: Samaria, then the Ethiopian.</span></li><li><b>Simon the magician</b><span>Tries to buy the power to give the Holy Spirit.</span></li><li><b>The Ethiopian official</b><span>Treasurer for the queen of Ethiopia. Baptized on the road.</span></li></ul>
+<h3>Scriptures <small>NRSV</small></h3><ul class="ver"><li><div class="ref">Acts 8:35</div><p class="q">Then Philip began to speak, and starting with this scripture he proclaimed to him the good news about Jesus.</p><p class="m">Philip shows him that Isaiah was talking about Jesus.</p></li><li><div class="ref">Acts 8:38</div><p class="q">He commanded the chariot to stop, and both of them, Philip and the eunuch, went down into the water, and Philip baptized him.</p><p class="m">He is baptized right there on the road.</p></li></ul>
+</div></section><section class="scene" id="scene-6" data-z="z2">
+<figure class="map"><img src="scene6.jpg" alt="Map for scene 6, Saul sees Jesus: The road to Damascus, a big city in Syria" width="1000" height="900" loading="lazy"></figure>
+<div class="info">
+<p class="kicker"><span class="pill">Part 2 · Judea and Samaria</span> Acts 9</p>
+<h2><span class="n">6</span>Saul sees Jesus</h2>
+<p class="where"><b>Where:</b> The road to Damascus, a big city in Syria</p>
+<h3>Context</h3><ul class="b"><li>Saul is a strict Jewish Pharisee from Tarsus. He watched Stephen die and approved.</li><li>Since then, he has been going house to house, dragging believers off to prison (8:3).</li><li>Some believers fled to Damascus, about 150 miles north. Saul gets letters from the high priest to arrest them there too.</li></ul>
+<h3>What happened</h3><ol class="b"><li>Near Damascus, a bright light flashes around him. He falls down and hears: “Saul, Saul, why do you persecute me?” It is Jesus.</li><li>Saul is blind for 3 days and doesn’t eat or drink.</li><li>Jesus sends a disciple named Ananias to him. Ananias heals his eyes, and Saul is baptized.</li><li>Saul starts preaching Jesus right away. Now the Jews want to kill HIM, so friends lower him over the city wall in a basket. Barnabas vouches for him with the apostles, and he is sent home to Tarsus.</li></ol>
+<h3>Why it’s important</h3><ul class="b why"><li>Jesus can change anyone, even His worst enemy.</li><li>This is the start of Paul, who will write about half the New Testament.</li></ul>
+<h3>People</h3><ul class="ppl"><li><b>Saul (later Paul)</b><span>Hunted Christians. Now becomes one.</span></li><li><b>Ananias</b><span>Disciple in Damascus. Scared, but obeys and heals Saul. (Not the liar in ch. 5.)</span></li><li><b>Barnabas</b><span>Trusts Saul when the apostles are afraid of him.</span></li></ul>
+<h3>Scriptures <small>NRSV</small></h3><ul class="ver"><li><div class="ref">Acts 9:4–5</div><p class="q">He fell to the ground and heard a voice saying to him, “Saul, Saul, why do you persecute me?” He asked, “Who are you, Lord?” The reply came, “I am Jesus, whom you are persecuting.”</p><p class="m">Hurting Christians = hurting Jesus.</p></li><li><div class="ref">Acts 9:15</div><p class="q">But the Lord said to him, “Go, for he is an instrument whom I have chosen to bring my name before gentiles and kings and before the people of Israel”</p><p class="m">Jesus picked Saul to teach the Gentiles (non-Jews), kings and Israel.</p></li></ul>
+</div></section><section class="scene" id="scene-7" data-z="z2">
+<figure class="map"><img src="scene7.jpg" alt="Map for scene 7, Cornelius: Joppa (Peter) and Caesarea (Cornelius), on the coast" width="1000" height="900" loading="lazy"></figure>
+<div class="info">
+<p class="kicker"><span class="pill">Part 2 · Judea and Samaria</span> Acts 10 to 11</p>
+<h2><span class="n">7</span>Cornelius</h2>
+<p class="where"><b>Where:</b> Joppa (Peter) and Caesarea (Cornelius), on the coast</p>
+<h3>Context</h3><ul class="b"><li>So far, almost every believer is Jewish (or Samaritan).</li><li>Jews kept the law of Moses: no “unclean” foods like pork, and they did not eat with or go into the homes of Gentiles (non-Jews).</li><li>The big question no one has answered yet: can a Gentile follow Jesus without becoming Jewish first?</li></ul>
+<h3>What happened</h3><ol class="b"><li>Cornelius is a Roman army officer in Caesarea, a Gentile who prays and helps the poor. An angel tells him to send for Peter.</li><li>In Joppa, Peter has a vision: a sheet full of “unclean” animals, and God says eat. Peter says no. God says: don’t call unclean what I have made clean. Peter realizes it is about PEOPLE, not food.</li><li>Peter goes to Cornelius’s house. While he is still talking, the Holy Spirit falls on Cornelius’s family. Peter baptizes them.</li><li>Back in Jerusalem, Peter explains, and the others agree. Soon, in Antioch, believers are first called “Christians.”</li></ol>
+<h3>Why it’s important</h3><ul class="b why"><li>The door opens to everyone, not just Jews.</li><li>God doesn’t pick favorites by race or background.</li></ul>
+<h3>People</h3><ul class="ppl"><li><b>Peter</b><span>The head apostle. A Jew who had never eaten with or entered the home of a Gentile. A vision teaches him God accepts everyone, so he baptizes Cornelius.</span></li><li><b>Cornelius</b><span>A Roman centurion = an army officer over about 100 soldiers, based in Caesarea. Not Jewish, but he believed in Israel’s God, prayed every day and gave to the poor. He becomes the first Gentile (non-Jew) baptized, with his whole family.</span></li><li><b>Barnabas and Saul</b><span>Teach the new church in Antioch for a year.</span></li></ul>
+<h3>Scriptures <small>NRSV</small></h3><ul class="ver"><li><div class="ref">Acts 10:15</div><p class="q">The voice said to him again, a second time, “What God has made clean, you must not call profane.”</p><p class="m">God tells Peter: what I made clean, don’t call unclean.</p></li><li><div class="ref">Acts 10:34–35</div><p class="q">Then Peter began to speak to them: “I truly understand that God shows no partiality, but in every people anyone who fears him and practices righteousness is acceptable to him.”</p><p class="m">God doesn’t pick favorites. Anyone who fears Him and does right is welcome.</p></li></ul>
+</div></section><section class="scene" id="scene-8" data-z="z1">
+<figure class="map"><img src="scene8.jpg" alt="Map for scene 8, Peter freed: Jerusalem, in prison" width="1000" height="900" loading="lazy"></figure>
+<div class="info">
+<p class="kicker"><span class="pill">Part 1 · Jerusalem</span> Acts 12</p>
+<h2><span class="n">8</span>Peter freed</h2>
+<p class="where"><b>Where:</b> Jerusalem, in prison</p>
+<h3>Context</h3><ul class="b"><li>About AD 44. Herod Agrippa I is king over Judea. He is the grandson of Herod the Great, the king who killed the babies in Bethlehem.</li><li>He wants to please the Jewish leaders who hate the Church.</li><li>It is Passover again, the same holiday when Jesus was killed.</li></ul>
+<h3>What happened</h3><ol class="b"><li>Herod kills the apostle James (John’s brother) with a sword.</li><li>He sees that it makes the leaders happy, so he jails Peter too, with 16 soldiers guarding him. The church prays hard for Peter.</li><li>The night before his trial, an angel wakes Peter. His chains fall off, the gates open, and he walks out.</li><li>He knocks at a house where believers are praying. A servant girl, Rhoda, is so excited she forgets to open the door. Later Herod dies in Caesarea (12:23).</li></ol>
+<h3>Why it’s important</h3><ul class="b why"><li>God protects His work, even when a king attacks it.</li><li>Prayer matters: the church prays, and Peter is freed.</li></ul>
+<h3>People</h3><ul class="ppl"><li><b>Herod Agrippa I</b><span>King of Judea. Kills James, jails Peter.</span></li><li><b>James</b><span>Brother of John. The first apostle killed.</span></li><li><b>Rhoda</b><span>Servant girl. Leaves Peter knocking at the door.</span></li></ul>
+<h3>Scriptures <small>NRSV</small></h3><ul class="ver"><li><div class="ref">Acts 12:5</div><p class="q">While Peter was kept in prison, the church prayed fervently to God for him.</p><p class="m">The church prays for Peter.</p></li><li><div class="ref">Acts 12:7</div><p class="q">Suddenly an angel of the Lord appeared, and a light shone in the cell. He tapped Peter on the side and woke him, saying, “Get up quickly.” And the chains fell off his wrists.</p><p class="m">An angel sets him free.</p></li></ul>
+</div></section><section class="scene" id="scene-9" data-z="z3">
+<figure class="map"><img src="scene9.jpg" alt="Map for scene 9, Trip 1: Antioch → Cyprus → the middle of Turkey" width="1000" height="900" loading="lazy"></figure>
+<div class="info">
+<p class="kicker"><span class="pill">Part 3 · The whole world</span> Acts 13 to 14</p>
+<h2><span class="n">9</span>Trip 1</h2>
+<p class="where"><b>Where:</b> Antioch → Cyprus → the middle of Turkey</p>
+<h3>Context</h3><ul class="b"><li>Antioch (in Syria) now has a big church with Jews and Gentiles together. It becomes the home base.</li><li>Barnabas went and got Saul from Tarsus to help teach there (11:25–26).</li><li>Until now the gospel spread because believers were running away. Now it is a planned mission. About AD 46 to 48.</li></ul>
+<h3>What happened</h3><ol class="b"><li>The Holy Spirit tells the church to send out Barnabas and Saul. From here on, Saul goes by his Roman name, Paul.</li><li>In each town, Paul preaches first in the synagogue (Jewish meeting house). When the Jews there reject him, he turns to the Gentiles.</li><li>John Mark quits partway and goes home.</li><li>In Lystra, Paul heals a man. The crowd thinks they are Greek gods. Then enemies turn the crowd, and they stone Paul and leave him for dead. He gets up and keeps going.</li></ol>
+<h3>Why it’s important</h3><ul class="b why"><li>The first missionary trip. The Church starts sending people out on purpose.</li><li>Lots of Gentiles join, which sets up the big question in the next scene.</li></ul>
+<h3>People</h3><ul class="ppl"><li><b>Paul</b><span>Leads the trip.</span></li><li><b>Barnabas</b><span>His partner. From Cyprus.</span></li><li><b>John Mark</b><span>Barnabas’s cousin. Quits halfway. Later writes the Gospel of Mark.</span></li></ul>
+<h3>Scriptures <small>NRSV</small></h3><ul class="ver"><li><div class="ref">Acts 13:2</div><p class="q">While they were worshiping the Lord and fasting, the Holy Spirit said, “Set apart for me Barnabas and Saul for the work to which I have called them.”</p><p class="m">The Holy Spirit calls them on the mission.</p></li><li><div class="ref">Acts 14:19–20</div><p class="q">But Jews came there from Antioch and Iconium and won over the crowds. Then they stoned Paul and dragged him out of the city, supposing that he was dead. But when the disciples surrounded him, he got up and went into the city. The next day he went on with Barnabas to Derbe.</p><p class="m">Stoned and left for dead, Paul gets up and goes on.</p></li></ul>
+</div></section><section class="scene" id="scene-10" data-z="z3">
+<figure class="map"><img src="scene10.jpg" alt="Map for scene 10, The big decision: Jerusalem, with the apostles and elders" width="1000" height="900" loading="lazy"></figure>
+<div class="info">
+<p class="kicker"><span class="pill">Part 3 · The whole world</span> Acts 15</p>
+<h2><span class="n">10</span>The big decision</h2>
+<p class="where"><b>Where:</b> Jerusalem, with the apostles and elders</p>
+<h3>Context</h3><ul class="b"><li>After Trip 1, lots of Gentiles have joined the Church.</li><li>Some Jewish Christians from Judea say: Gentiles must be circumcised and keep the law of Moses, or they can’t be saved.</li><li>Circumcision = a cut on a man’s body, the old sign of God’s covenant (promise) with Abraham. The law of Moses = the old Jewish rules about food, the Sabbath and sacrifices.</li><li>Paul and Barnabas argue hard against it. The church sends them to Jerusalem to ask the apostles. About AD 49.</li></ul>
+<h3>What happened</h3><ol class="b"><li>The apostles and elders meet. There is a lot of debate.</li><li>Peter reminds them of Cornelius: God already gave Gentiles the Holy Spirit. We are all saved by the grace (free gift) of Jesus.</li><li>Paul and Barnabas tell about the miracles God did among the Gentiles.</li><li>James decides: Gentiles don’t have to keep the law of Moses, just a few basic rules. They send a letter to the churches.</li></ol>
+<h3>Why it’s important</h3><ul class="b why"><li>You don’t have to become Jewish to follow Jesus.</li><li>Jesus saves you, not rule-keeping. Paul will teach this over and over in his letters.</li></ul>
+<h3>People</h3><ul class="ppl"><li><b>James</b><span>Jesus’s brother. Leads the church in Jerusalem.</span></li><li><b>Peter</b><span>Remembers Cornelius.</span></li><li><b>Paul and Barnabas</b><span>Report what God did among the Gentiles.</span></li><li><b>Silas</b><span>Carries the letter. Later Paul’s Trip 2 partner.</span></li></ul>
+<h3>Scriptures <small>NRSV</small></h3><ul class="ver"><li><div class="ref">Acts 15:1</div><p class="q">Then certain individuals came down from Judea and were teaching the brothers, “Unless you are circumcised according to the custom of Moses, you cannot be saved.”</p><p class="m">The problem: “get circumcised or you can’t be saved.”</p></li><li><div class="ref">Acts 15:11</div><p class="q">On the contrary, we believe that we will be saved through the grace of the Lord Jesus, just as they will.</p><p class="m">The answer: everyone is saved by Jesus’s grace.</p></li></ul>
+</div></section><section class="scene" id="scene-11" data-z="z3">
+<figure class="map"><img src="scene11.jpg" alt="Map for scene 11, Trips 2 and 3: Turkey → Greece (Philippi, Athens, Corinth) → Ephesus" width="1000" height="900" loading="lazy"></figure>
+<div class="info">
+<p class="kicker"><span class="pill">Part 3 · The whole world</span> Acts 16 to 21</p>
+<h2><span class="n">11</span>Trips 2 and 3</h2>
+<p class="where"><b>Where:</b> Turkey → Greece (Philippi, Athens, Corinth) → Ephesus</p>
+<h3>Context</h3><ul class="b"><li>After the council, Paul wants to visit the churches from Trip 1 again. He and Barnabas split up over John Mark, so Paul takes Silas (15:36–40).</li><li>About AD 50 to 57.</li><li>During these trips Paul writes many of his letters, like 1 and 2 Thessalonians, 1 and 2 Corinthians, and Romans.</li></ul>
+<h3>What happened</h3><ol class="b"><li>Trip 2: Timothy joins. A dream of a man saying “come over to Macedonia and help us” sends Paul into Europe.</li><li>In Philippi, Lydia is baptized. Paul and Silas are beaten and jailed. At midnight they sing, an earthquake opens the doors, and the jailer and his family are baptized.</li><li>In Athens, Paul preaches on Mars Hill about their altar “to an unknown god.” He stays 18 months in Corinth.</li><li>Trip 3: 3 years in Ephesus. Then he heads to Jerusalem, even though prophets warn he’ll be arrested. A mob attacks him at the temple, and Roman soldiers take him (ch. 21).</li></ol>
+<h3>Why it’s important</h3><ul class="b why"><li>The gospel crosses into Europe.</li><li>Paul starts the churches he later writes letters to, which are much of the New Testament.</li></ul>
+<h3>People</h3><ul class="ppl"><li><b>Silas</b><span>Paul’s Trip 2 partner. Sings with him in jail.</span></li><li><b>Timothy</b><span>Young helper from Lystra.</span></li><li><b>Lydia</b><span>Sells purple cloth. First convert in Europe.</span></li><li><b>The jailer</b><span>Asks “what must I do to be saved?” Baptized that night.</span></li><li><b>Aquila and Priscilla</b><span>Tent-making couple. Work and teach with Paul.</span></li></ul>
+<h3>Scriptures <small>NRSV</small></h3><ul class="ver"><li><div class="ref">Acts 16:9</div><p class="q">During the night Paul had a vision: there stood a man of Macedonia pleading with him and saying, “Come over to Macedonia and help us.”</p><p class="m">A dream sends Paul to Europe.</p></li><li><div class="ref">Acts 16:31</div><p class="q">They answered, “Believe in the Lord Jesus, and you will be saved, you and your household.”</p><p class="m">How to be saved: believe in Jesus.</p></li></ul>
+</div></section><section class="scene" id="scene-12" data-z="z3">
+<figure class="map"><img src="scene12.jpg" alt="Map for scene 12, To Rome: Jerusalem → Caesarea prison → a ship → Malta → Rome" width="1000" height="900" loading="lazy"></figure>
+<div class="info">
+<p class="kicker"><span class="pill">Part 3 · The whole world</span> Acts 22 to 28</p>
+<h2><span class="n">12</span>To Rome</h2>
+<p class="where"><b>Where:</b> Jerusalem → Caesarea prison → a ship → Malta → Rome</p>
+<h3>Context</h3><ul class="b"><li>Paul was arrested in Jerusalem after a mob attacked him (end of scene 11).</li><li>Paul is a Roman citizen. That gives him rights: a fair trial, and the right to ask for his case to go to the emperor (Caesar) himself.</li><li>About AD 57 to 62.</li></ul>
+<h3>What happened</h3><ol class="b"><li>Paul tells the story of seeing Jesus to the mob, to the Roman governors Felix and Festus, and to King Agrippa II. He sits 2 years in prison in Caesarea.</li><li>He appeals to the emperor, so he is sent to Rome by ship.</li><li>A storm lasts 2 weeks. An angel tells Paul everyone will live. The ship wrecks on the island of Malta, and nobody dies.</li><li>In Rome he lives 2 years under house arrest (a guard in his rented house), still teaching everyone who comes. Acts ends there.</li></ol>
+<h3>Why it’s important</h3><ul class="b why"><li>The gospel reaches Rome, the capital of the world. Acts 1:8 is done: Jerusalem → Judea and Samaria → the ends of the earth.</li><li>Even in chains, Paul keeps teaching. Nothing stops the gospel.</li></ul>
+<h3>People</h3><ul class="ppl"><li><b>Felix and Festus</b><span>Roman governors. Keep Paul locked up.</span></li><li><b>King Agrippa II</b><span>“Are you so quickly persuading me to become a Christian?”</span></li><li><b>Luke</b><span>The doctor who wrote Acts. On the ship with Paul (he says “we”).</span></li></ul>
+<h3>Scriptures <small>NRSV</small></h3><ul class="ver"><li><div class="ref">Acts 26:28</div><p class="q">Agrippa said to Paul, “Are you so quickly persuading me to become a Christian?”</p><p class="m">The king almost believes.</p></li><li><div class="ref">Acts 28:31</div><p class="q">…proclaiming the kingdom of God and teaching about the Lord Jesus Christ with all boldness and without hindrance.</p><p class="m">The last verse: teaching boldly, and nobody can stop him.</p></li></ul>
+</div></section></main>
+</div>
+<script>
+(function(){const dots=[...document.querySelectorAll('.dot')];
+const io=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting){const id=x.target.id;dots.forEach(d=>d.classList.toggle('on',d.getAttribute('href')==='#'+id));}})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('.scene').forEach(s=>io.observe(s));})();
+</script>
+
+<script id="outlinks">document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&a.origin&&a.origin!==location.origin)a.target="_blank"},true)</script></body></html>

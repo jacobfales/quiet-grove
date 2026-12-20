@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paul's letters practice test</title>
+<meta name="claude:search" content="A short summary with mini maps and a clickable practice test on the New Testament letters covered in a religion class: Galatians, Corinthians, Thessalonians and Hebrews. Each letter gets a card with what it is, why it was written and its main points, then multiple choice and true/false questions that mark right or wrong and explain why. A score bar tracks progress, with buttons to retry missed questions or start over.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16101c);--ink:light-dark(#1c1424,#f1ecf4);--mute:light-dark(#5d5367,#b9aec2);
+--band:light-dark(#3b1f4a,#2a1636);--bandink:#fff;--card:light-dark(#f6f2f8,#21182a);--line:light-dark(#e2d9e8,#3a2e45);
+--acc:#ff7a1a;--sea:light-dark(#d9e9f5,#14263a);--land:light-dark(#efe5d1,#3b3327);--coast:light-dark(#c9b994,#5a4e3c);--ok:light-dark(#1d7a46,#5fd08f);--okbg:light-dark(#e6f5ec,#183326);--bad:light-dark(#b8322c,#ff8a80);--badbg:light-dark(#fbe9e8,#3a1d1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:var(--bandink);padding:28px 16px 22px}
+.w{max-width:820px;margin:0 auto;padding:0 16px}
+header .w{padding:0}
+h1{font:700 clamp(30px,5vw,44px)/1.05 Outfit,sans-serif;margin:0 0 8px}
+header p{margin:0;opacity:.85;max-width:60ch}
+.bar{position:sticky;top:0;z-index:5;background:var(--band);color:#fff;border-top:1px solid rgba(255,255,255,.15)}
+.bar .w{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 16px}
+.score{font:600 18px Outfit,sans-serif;flex:1 1 180px}
+.track{height:6px;background:rgba(255,255,255,.2);border-radius:3px;margin-top:6px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--acc);transition:width .3s}
+button{font:inherit;cursor:pointer}
+.bar button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:600}
+.bar button.on{background:var(--acc);border-color:var(--acc);color:#1c1424}
+.big{font:700 28px/1.1 Outfit,sans-serif;margin:34px 0 4px}
+.sec{font:700 22px/1.2 Outfit,sans-serif;margin:34px 0 10px;padding-top:6px}
+.q,.sum{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.sum h3{font:700 20px/1.2 Outfit,sans-serif;margin:0 0 8px}
+.sum .row{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:14px;align-items:start}
+.map{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block}
+.map text{font:600 11px Inter,sans-serif}
+@media(max-width:560px){.sum .row{grid-template-columns:minmax(0,1fr)}.map{max-width:300px}}
+.sum ol{margin:4px 0 0;padding-inline-start:20px}
+.sum li{margin:2px 0}
+.sum .k{font-weight:600}
+.q.hide{display:none}
+.meta{font-size:13px;color:var(--mute);display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.tag{font-weight:600;color:var(--acc)}
+.qt{font-weight:600;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;min-height:44px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+.opt.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.why{display:none;margin-top:10px;padding:10px 12px;border-left:3px solid var(--acc);background:var(--bg);border-radius:0 8px 8px 0}
+.q.done .why{display:block}
+.why b{display:block}
+footer{color:var(--mute);font-size:13px;padding:30px 16px 60px;text-align:center}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Paul's letters practice test</h1>
+<p>The 4 letters from class. Read the summary, then take the test.</p>
+</div></header>
+<div class="bar"><div class="w">
+<div class="score"><span id="sc">0 right of 0 answered</span><div class="track"><div class="fill" id="fl"></div></div></div>
+<button id="miss" type="button">Only show missed</button>
+<button id="reset" type="button">Start over</button>
+</div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="land" d="M94.7,153.2L95.9,153.4L97.5,153.3L98.9,151.9L100.2,151.9L100.8,153.2L99.5,153.8L100.4,154.9L101.8,154.7L101.8,155.7L102.1,156.5L102.8,157L105.2,156.9L106.7,156.6L108.3,156L110,155.6L115,156L116.8,157.4L120.2,157.5L123.4,158.3L125,157.8L127.9,157.3L128.3,157.8L127.9,160.9L128.1,161.9L129,162.3L129.7,162.1L130.7,161.1L133.1,160.3L135.6,160.3L137.7,158.2L137.9,159.1L137.6,161.5L137.2,162.9L137,164L135.6,164.6L133.5,164.7L129.6,164.5L125.8,164.8L118.6,165.9L111.4,166.4L110.4,166.1L110.4,164.7L110.2,163.7L109.8,163L107.6,162.5L105.5,161.5L97.2,160.1L95.2,159.6L92,159.9L90.9,159.8L90.1,159.3L89.5,158.5L89.2,155.9L89.7,153.2L90.3,152.5L90.6,153.3L91.5,153.7L92.2,152.9L92.2,151.7L92.6,150.6L93.2,151.1L93.6,152.8L94.7,153.2ZM86.9,77.9L87.9,80.3L88.9,81.1L90.8,82L91.8,82.2L95.1,83.9L99,84.2L99.6,84.7L100,86.1L100.8,87.1L101,87.9L100.6,88.8L101.1,91.6L102.2,94.1L103.6,95.4L105.5,95.8L107.3,95.8L107.7,96.3L107.5,98.5L106.7,99.5L105.6,99.4L105.2,98.9L104.6,98.6L103.6,98.6L102.9,97.7L101,96.4L100.7,95.7L100.6,94.5L99.8,93.7L99.1,92L98.4,91.6L98,90.8L95.2,90.2L93,90.2L91.1,89.3L90.5,86.9L89.4,86.2L88.5,85.5L87.8,84.6L86,82.8L84,81.4L82.1,80.4L80.1,79.8L78.4,80.5L77.5,80.4L79.4,78.8L82.2,76.9L84.1,76.3L85.1,76.2L86.9,77.9ZM282.3,151.9L273.1,158.6L272.5,160.6L272.9,161.9L274.2,163.6L275,165.3L273,165.6L271,165.8L269.9,165.6L268.8,165.6L265.5,169.3L263.7,170.5L261.6,171.2L259.5,171.6L258.5,171.7L257.5,172.1L256.9,173L256.9,173.8L256.6,174.5L255.4,174.3L254.9,173L254.1,172.4L252,172.7L251,172.7L247.7,171.5L246.7,171L246,169.9L244.3,166L244.1,163.2L245.7,163.9L247.1,163L248.6,161.6L250.3,161L251.3,161.3L252.4,161.5L254.3,161L255.2,158.9L255.4,156.4L258.6,157.1L261.9,157.5L264.6,157.6L267.2,157.2L275.2,154.6L277.5,153L279,152.5L281.4,151.2L283.9,150.4L282.3,151.9ZM344.9,-11L344.9,275L-8.8,275L-8.8,256.6L-5.5,257.9L3,265.9L7.7,268.6L11.1,269.1L14,268.6L19.3,265.9L21.4,264.3L26.8,257.4L28.5,253.8L29.2,251.3L29,248.7L28.4,246.4L26.9,244L25.8,240.8L25.3,235L26.1,231L27.1,228.6L28.7,226.2L33.1,221.5L37.5,218.2L45.3,213.9L49.8,213.9L51.7,213.4L55.4,210.4L57,210.3L59.1,211L65.2,210.8L67.9,211.6L71.2,213.5L75.2,214.7L78.1,215.9L81.2,217.4L81.9,221.1L81.5,222.2L81.5,223.7L84.7,226.3L93.7,227.5L95.5,228.2L98,230.2L99.6,230.8L105.7,231.1L109.4,230.6L112.8,231.3L114.1,232L115.4,233.6L117,237.3L117.6,238.6L119,241.3L121.7,241.7L130.7,239.4L140.7,241.7L146.2,242.6L154.7,244.7L159.8,248.3L161.3,248.8L165,248.7L167.4,250.9L177.1,251.9L182.3,254.3L185.2,256.2L187,256.7L188.5,256.7L190.6,255.9L193.3,254.6L196.1,252.8L202.1,248L204.2,247.1L205.6,247.4L207.3,247.3L208,246L208.9,245.2L209.4,244.1L210.4,242.9L213.5,242.6L219.7,240.5L219,241.5L213.3,243.8L215.7,244.1L218.2,243.3L221.1,242.8L221.6,241.8L222,240L222.6,239.7L224.5,240.1L230.3,242.9L231.8,243L235.9,241.4L236.8,241.1L238.1,242L241.1,245.5L240.1,245.4L236.8,242.4L236.6,243.9L234.7,246.6L237,247.7L238.9,248.1L239.9,249.6L240.6,251L242.4,250.4L243.8,248.6L243.1,247.6L242.5,246.5L244.5,247.4L248.1,250.8L249.4,251.5L250.8,251.4L253.9,250.4L254.7,250.5L258.7,249.3L259.2,250.2L259.9,251.2L263.1,250.1L268.2,250.1L272.4,249L277.2,246.3L277.6,245.9L280.9,242.4L282.5,240.1L286.1,233.3L288.3,226.7L290.4,217.5L291.9,212.8L293.2,209.7L293.7,207.2L294.6,205.5L295.4,203.3L296.2,200.4L297.7,197.9L300.9,189.6L302.6,186.3L303.3,181.5L306,177.4L308.1,176.1L309.1,175L309.1,173.2L307.7,168.2L307.5,166.1L307.5,163.7L308.5,160.1L308.1,158.4L308,157.3L307.7,155.8L305.3,152.4L306.7,146.3L307.6,144.8L308.7,143L307.5,139.5L306.1,136.2L307.4,134.1L310,131.5L312.8,128.5L312.8,126.7L312.6,125.2L311.9,124.3L310.4,123L307.8,124.4L306,125.9L304.8,126.2L303.5,127.1L302.8,128.6L301.3,129.9L298.8,130.4L294.9,129L290.8,127L288.4,125.4L286.5,125L284.8,125.7L279.4,129.7L274.5,135.5L273.3,136.5L268.7,139L265.7,139.8L264.3,139.6L258.2,140.7L255.2,140.9L252.8,142.2L248.2,140.8L245.4,138.9L243.8,137.1L241.1,133.1L239.1,131.2L234.8,129.5L227.3,125.4L225.3,124.9L220.2,124.3L214.8,123.9L213.6,125.5L213.3,131.4L212.3,133.1L211.9,136.2L211.3,137.1L210.2,137.7L208.6,136.7L207.5,136.2L204.9,137.5L199.6,139.3L197.9,139.6L191.9,137.3L189.6,135.9L188.2,134.3L187.7,131.5L186.8,130L186.7,128.9L186.4,127.8L185.2,127.3L183.8,128.2L182.4,128.1L180.7,127.6L176.6,125.3L173.4,125.1L171.5,127.9L170,128.8L168.4,129.1L168.2,128.3L169.5,126.5L164.6,126.8L161.9,128.1L159.9,127.9L158.4,127.3L158.6,126.6L160.2,126.3L161.5,125.7L166.8,125.2L168.1,124.7L169.5,122.8L172,121.1L172.3,120.3L170.3,120.3L162.1,120.8L156.5,120.6L155.8,121.4L154.9,121.5L154.8,119.2L155.6,118.2L156.9,118.3L159.8,117.4L159.5,115.5L157.4,114.2L157,113.5L155.5,113.3L154.2,112.4L153.9,110.2L153,107.7L151.5,106.5L154.3,105L154.8,101.6L154.4,99.5L153.2,99.3L149.3,97.6L148.2,97.8L146.9,95.9L144.7,94.6L143.6,95.1L142.9,95.7L141.9,95.4L140.2,94.3L138.5,93.7L137.8,92.9L138.7,90.9L140,90.9L140.2,89.3L139.2,86.6L139.3,85.3L140.4,84.9L141.7,85.1L143,86.7L143.4,88.3L143.2,89.8L144,91.2L144.6,91.6L144.9,90.1L145.5,89.8L146.3,90.4L147.9,90.8L152.1,89.9L152.8,89.1L149.8,89.1L148.7,88.4L147.4,86.7L146.7,85.2L146.5,84.5L146.2,83.4L146.6,82.8L148.7,81.9L150.5,79.5L149.8,78.8L148.9,78.5L147.9,78.7L147,77.8L146.9,76.7L147.7,75.7L147.7,74.4L145.3,71.3L144.7,70.6L145.2,69.5L147,67.8L148.8,65.6L148.5,64.9L147.2,64.6L141.2,65.5L138.8,66.3L134.6,66.7L134.3,65.5L134.4,64.5L135.4,62.6L135.3,57.8L135.8,55.2L138.2,54.5L141.1,50.6L145.7,46.2L150.5,46.3L152.5,45L155.3,45L155.9,45.9L156.2,46.7L158.8,48L163.2,47.8L164.3,47.3L165.3,46.6L163.3,44.4L163.9,43.8L165.8,43.7L167.8,44.2L167.4,45.4L166.7,46.6L167.4,46.9L173.1,46.1L179.1,46.7L181,46.4L185.8,46.4L186.6,45.7L185.2,44.7L183.8,44.4L182.9,43.9L181.9,43.2L184.9,41.1L186.6,40.7L194.7,39.4L200.7,38.8L199.8,38.3L192.1,37.2L190.3,36.4L187.7,34.4L187.2,33.8L186.5,32.9L186.9,30.8L187.3,29.1L188.3,28.2L191.4,28L201.9,29.7L209.5,28.7L217.7,31.1L225.5,30.6L227.2,29.5L229.2,26L240.3,20L244.1,17L248.3,15.2L255.5,13.4L261.5,10.9L263.2,10.6L277.5,11.8L287.4,12L291.9,9.6L294.6,10.4L294.3,11.2L293.8,12L294,13.4L295.5,15.5L297,17L301.7,19.1L308.1,17.3L309.1,17.5L310.4,18L312.6,23.6L314.4,25.6L316.7,27L318.5,27.2L319.8,25.8L320.9,25.3L323.2,25L327,26.9L328.4,29L334.8,30.5L340.7,31.2L343.3,33L344.9,33.3L344.9,-11L166.1,-11L166,-5.5L164.8,-4.8L163.7,-4.5L158.9,0.7L161.6,2.2L162.8,3.3L164.9,6.4L167.7,10L168.2,11.7L167.8,14.2L168.9,17L171.5,20.8L174.1,22.7L184.7,27.5L186.7,28L186.3,29.9L185.6,31.7L184.9,32.8L181.8,33.6L173.2,31.4L171,31.2L169.5,31.7L166.7,33.2L163.5,32.7L159.1,33.6L157.9,36.5L154.9,39.9L149.8,42.6L146.3,44L140.9,49.2L138.5,52.3L137.4,52.9L136.2,53.4L136.6,51.9L137.2,50.5L137.1,49.5L137.1,48.1L138.9,46.4L140.6,45.2L145.4,43L146.7,41.2L142.8,41.3L139,41.7L136.6,41.4L134.5,41.6L133.8,40L133.3,39L132.8,38.1L130.1,36.4L123.7,35.5L120.7,34.3L119.4,34.5L116.8,33.1L115,33.7L111.3,36.1L109.3,35.9L107.1,34.4L105.7,34.1L104.1,34.9L101.4,37.7L98.7,39.1L96.3,38.5L93.1,38.5L92.7,40.1L93.4,41.2L95.1,43L94.3,44.4L94.9,45.8L96.1,46.1L97.8,46L101,47.8L102.4,49.7L103.3,51.8L101.4,50.3L100.1,48.9L98.3,48.3L95.7,47.1L94.1,46.9L92.5,47.7L92.3,48.7L94.1,50.5L95.8,51.6L96.7,52.5L97.3,54.5L96.9,55.1L96.3,55.8L94.3,54.5L91.3,50.1L87.1,49.2L86.4,50.1L87.3,52.4L87.8,53.4L91.5,55.9L91.2,56.5L86.6,55.2L85.4,53L85.1,50.2L81.3,48.3L77.8,46.2L77,44.2L77.7,43.5L78.2,42L76.3,42.3L75,43.2L73,44.1L72.9,45.6L73.3,46.9L72.6,48.9L72,52.4L72.4,54.2L76.7,59.4L78.2,63.2L79.2,64.6L81.4,66.2L83.7,69.1L84.7,70.7L85.4,73.1L83.4,74.7L82.3,74.8L81.7,74.1L82.6,72.4L82.4,71.3L79.4,69.7L78.2,70.3L76.8,71.3L77.6,73.3L78.5,74.6L79,76.3L80.8,76.2L78.4,78.1L76.1,79.2L73.9,79.2L72.4,79.4L72,79.9L73.1,80.3L74.1,80.3L75.6,81.4L79.9,82.7L82,84.3L84.1,84.4L86.1,87.4L89.7,88.2L91.7,91.2L94.4,91.9L96.7,93L97.4,94L97.7,95.9L97.8,100L98.3,103L98.3,104L98.2,105.4L97.6,106.1L95.1,103.9L92.5,101.6L89.9,98.8L89.1,98.3L87,99.2L83,99.9L81.2,100.9L80.5,101.1L80.2,101.7L81.1,102.2L82.2,103.5L82.2,105.2L83.1,107.4L84.2,107.9L85.7,107.9L86.6,108.2L86.8,109.1L87.7,110.1L88.3,110.8L84,112.7L83.2,113.3L82.4,113.7L81.3,113L81.3,111.3L79.9,110.4L78.5,109.6L77,109.3L75.6,108.1L74.7,109.1L75.4,112.3L77,114.6L79.5,120.7L80.6,124.2L80.9,126L80.3,128.8L81.5,131L82.4,133.1L81.5,133.1L80.6,132.3L79.3,131.4L76.6,127.9L75.7,125.7L74.6,125.5L72.7,125.8L70.5,130.5L70.6,133.2L69.4,132.5L68.5,131.7L68.6,128.8L68.5,127.6L66,123.6L64.8,123.1L64.3,121.8L63.3,120.3L62.1,120.7L61.1,121.2L60.8,123.4L60.7,125.3L60,126.8L57.3,124L54.5,119.2L54.5,116.6L56.5,114.2L56.2,112.5L54.3,109.1L51.5,106.9L50,106.3L49.3,104L47.9,102.8L46.6,102.2L46.4,101.4L46.8,100.8L49.6,98.4L51.4,94.7L52.2,94.5L53.9,95.4L55.9,95.1L57.5,93L58.8,91.8L61.1,91.9L66.2,94.8L71.7,96.5L74.5,98L76.1,99.4L76.9,99.7L78.2,99.9L78.1,98.8L77.7,97.9L78.8,97.4L81.7,97.4L82.3,96.9L82.8,96.1L82.2,95.1L81.2,94.7L80.2,94.6L79.5,94.3L78.4,94.6L76.6,93.8L75.7,93.2L75.2,92.6L72.2,91.4L69.4,89.3L68.7,90.5L67.5,91.1L65.9,91.2L61.3,89.9L58.4,90.9L56.9,91.2L55.7,91.2L54.2,91.7L52.6,91.9L51.1,90L50.5,88.5L50,89.7L49.6,90.8L47.5,91.4L46.2,90.5L45.2,87.9L44.1,84.6L42,81.9L40.3,81.2L40.1,79.8L40.3,78.6L42.3,78.3L45.5,79.5L46.2,79.3L46.9,78.7L46.8,77.5L46.3,76.4L45.4,76.3L42.8,76.2L40.3,76.8L39.1,76.2L38.8,75.5L36.7,73.8L34.8,71.4L31.9,69.8L29.9,65L28.3,62.9L26.5,61.4L26.5,59.4L25.9,57.8L23.9,54L17.4,50.4L15.9,48.7L15.2,47.4L14.6,46L15.8,46.3L16.7,46.8L17,46.1L16.6,44.7L14.9,41.3L14.8,40.4L15.6,37.6L17,34.5L16.9,30.7L17.4,27.8L16.9,25.9L16.7,23.6L17.6,20.6L18.5,19.9L19,18.9L19.1,15.7L17.1,14.2L14.9,13.9L12.1,12.1L11,9.7L7,5.5L2.3,2.7L2.3,1.7L1.6,1.2L0.9,1.6L-3,-0.6L-6,-2.9L-8.8,-4.7L-8.8,41.7L-8.2,42.6L-3,46.8L-0.7,50.2L-0.3,52.7L-1.4,55.3L-1.9,57.1L-2.8,58.9L-5,58.2L-7.5,56.4L-8.8,53.6L-8.8,-11ZM165.3,144.6L163.9,145L163,144L163.7,141.5L163,139.9L164,138.3L164.7,136.9L166.5,135.4L171,133.6L172.1,133.4L172.1,134.9L170.5,138.4L169.2,140.1L169.6,141.5L167.4,142L165.3,144.6ZM153.4,154.8L152.8,156L152.1,155L152.4,153.8L151.6,151.9L153.1,149L153.1,147.7L154.2,146.9L154,149.3L153.1,151.2L154,152.7L154.4,154.5L153.4,154.8ZM165.5,130.8L164.2,130.2L165.1,129L165.7,129.3L165.7,130.2L165.5,130.8ZM150.7,121.9L148.9,122.2L149.2,120.5L148.4,119.1L149.7,119.9L150.6,120.8L150.9,121.5ZM149.4,127L149.5,126L151.4,124.5L154.1,123.2L155,123.1L156.5,123.9L153.7,125.2L153,125.9L150.9,126L149.4,127ZM124.6,121.7L123,122.6L122,121.3L121.3,119.4L124.3,116.7L125,116.9L125.3,117.6L125.3,120.1L124.6,121.7ZM119.9,119.5L118.5,121.2L117.3,121L116.8,120.2L117.6,118.6L119.1,117.7L119.8,118L119.7,119.2ZM123.5,134.4L122.7,135.5L121.5,135.1L122,134.7L122.3,134.1L122,132.8L123.2,133.4L123.5,134.4ZM121.7,128.2L120.1,127.1L119.5,126.3L120.2,125.6L122.2,127.2L121.7,128.2ZM147.2,103.2L149.4,103.9L151,104L151.3,105.4L149.9,105.6L147.6,106.8L146.6,106.6L145.4,105.5L143.5,105.4L142.9,105.1L143.9,103.8L145.8,103.2L147.2,103.2ZM133.2,109.3L132.3,109.4L132.6,108.5L134.2,107L136.4,106.9L138.4,106.2L137.9,107.4L136.3,108.5L133.2,109.3ZM130.2,125.6L128.6,125.8L129,125.2L129.7,124.9L130,124.4L131.6,123.5L132.7,122.4L133.8,123.1L132.3,123.6L130.2,125.6ZM140.8,130.1L139.4,130.7L138.5,131.8L137.4,131L137.4,129.9L138.6,130.2L139.4,129.6L139.2,128.9L140.1,129.3L140.8,130.1ZM103.6,108.3L102.4,109.4L102.2,107.8L102.9,106.1L103.9,106L104.3,106.7L103.6,108.3ZM105,113.4L103.9,114.1L104.3,112.6L103.8,111.8L104.3,111.1L104.9,110.5L105.2,111.1L105.8,112L105,113.4ZM106.7,126.2L106.7,127.5L103.1,128.6L103.4,127.1L104.8,127.3L105.4,126.6L106.7,126.2ZM113.9,110.2L113.9,112.4L113.1,112.1L113.1,111.2L113.3,109.8L113.9,110.2ZM114.8,104.3L114.3,105.8L112.9,104L111.4,102.9L110.8,101.8L109.9,101.2L109.7,99.8L110.8,99.3L112.4,100.9L114.2,101.1L114.1,102.1L114.6,103.5L114.8,104.3ZM119.5,107.8L118.8,109.2L117.7,109L115.9,107.5L115.2,106.8L114.9,106.1L115.7,106L116.6,106.8L118.9,107.1L119.5,107.8ZM110,122.7L109.2,121.9L109.1,121L109.9,120.5L110.8,122.1L110,122.7ZM134.3,94.2L132.6,95.4L130.7,93.7L130.4,93.1L131.8,92.4L132.5,91.2L132,89.8L130,87.8L129.9,86.4L132.8,85.7L134.6,87L135.5,87.1L135.1,88.3L135.4,92.4L134.6,92.9L134.4,93.8ZM139.9,69.7L139.6,71L142,73.2L142.8,74.6L143.2,75.9L142,75.6L141.3,75.4L141.5,76.3L142.3,77.1L140.9,77.6L139.5,77.6L135.5,76.4L134.6,75.2L137,73.4L137.5,72.6L135.8,72.7L133.9,74.9L131,73.9L130.1,73.1L131.1,70.7L133.1,70.7L134.2,70.3L135.5,69.7L135.6,68.8L138.8,68.6L139.9,69.7ZM93.4,74.5L92.6,75.2L91.3,74.9L90.1,72.4L93.4,74.5ZM95.3,73.5L94.5,73.8L95.3,72L96.8,71.1L96.2,72.6L95.3,73.5ZM109.2,81.2L107.3,81.7L107.3,80.7L105.4,79.4L105.7,77.8L107.3,78.3L107.6,79.7L109.2,81.2ZM127.1,45.6L125.1,46.2L122.9,44.4L125,43.7L126,44.2L126.7,44.8L127.1,45.6ZM122.7,55.4L122,56.1L121.5,57.4L121.3,59.2L120.2,59.3L119.6,58.9L119.4,58.2L119.4,57.3L118.5,58.3L117.2,58.8L116,58.2L116.1,57L115.9,55.5L119.1,54.9L120,56L121.1,55.3L121.6,54.7L122.9,54.2L122.7,55.4ZM110.9,41.5L108.7,42.2L106.4,40.8L106.4,39.9L107.6,38.1L108.3,37.5L110,37.7L110.9,38.9L111.2,39.5L110.9,40.5L110.9,41.5ZM132.1,52L128,52.7L126.8,52L128.1,50.7L130.4,49.8L132.2,51.1L132.1,52ZM37.4,90.6L37.6,93.1L38.8,93.6L40.5,95.9L40.3,97.1L37.2,96.4L36.6,96.9L35.8,96.7L35.3,95.4L34.9,94.2L34.5,93.8L33.5,94.8L32.8,95L32.8,94.1L33.8,91.6L35.1,92L35.7,91.7L36.2,90.3L36.3,89L37.4,90.6ZM42.3,103.3L44.1,105.4L42.6,104.9L41,106.4L39,104.7L37.7,102.9L37.5,102.2L38.8,100.6L40,102.2L41.4,102.5L42.3,103.3ZM38.7,85.6L38,85.8L36.8,85.7L36.3,86.2L36.4,84.4L37,82.3L37.7,81L38.8,80.4L39.3,81.4L39.2,84.9L38.7,85.6ZM40,91.7L39.1,92L38,89.9L37.5,88.4L38.4,88.5L38.9,89.1L39.1,90.2L39.6,90.9L40,91.7ZM27.9,67.5L28.3,68.7L26.1,67.9L24.5,66.8L23.2,64.1L20.3,61L20.3,60.1L21.4,59.4L23.7,59L24.6,59.5L25.2,60L25.4,60.6L24.1,61.8L23.8,62.3L24.8,63.4L25.3,65.9L25.8,66.7L27,67.3L27.9,67.5ZM89.3,100.6L88.6,101.2L87.8,101.1L87,100.5L87.8,99.4L88.7,99.3L89.3,100.6ZM80.5,138.8L80.3,139.8L78.5,139.1L78,138.1L77.9,136L78.4,134.9L79.6,135.8L81.3,137.6L80.5,138.8ZM122.1,111.8L120.4,111.9L120.5,110.2L121.1,109.8L123.1,110.6L122.1,111.8ZM106.6,118.2L105.9,118.6L104.8,118.1L105.1,116.9L105.8,116.4L106.6,116.8L106.6,118.2Z"/></defs></svg>
+<main class="w">
+<h2 class="big">Summary</h2>
+<div id="s"></div>
+<h2 class="big">Practice test</h2>
+<div id="m"></div>
+</main>
+<footer>The 3 things come from his slides and the 12/1 class. Journeys come from Acts.</footer>
+<script>
+{
+const S=[
+["Galatians","Galatia","Written by Paul to the Galatians (in Turkey), who he met on his <b>1st</b> mission journey.","Do Gentiles have to keep the law of Moses?",
+ ["You're saved by loyalty to Jesus, not the law of Moses (Gal 2:16)","Justification = covenant membership","Grace = Jesus's gift. Faith = loyalty back to him"]],
+["1 Corinthians","Corinth","Written by Paul on his <b>3rd</b> journey to the members in Corinth (Greece), who he met on his <b>2nd</b> journey.","Can we eat meat offered to idols? (ch 8)",
+ ["Christian liberty = live by principles, not 613 rules","Fence law = your own extra rule around a principle","2 checks: OK with the Spirit? Not a stumbling block to others?"]],
+["2 Corinthians","Corinth","Written by Paul on his <b>3rd</b> journey to the same members in Corinth.","People there were attacking Paul.",
+ ["Jesus knew no sin, but took ours (ch 5)","So we can become new creatures in Christ","He understands sin by resisting it, not by doing it"]],
+["1 Thessalonians","Thessalonica","Written by Paul on his <b>2nd</b> journey to the members in Thessalonica (Greece), who he met on that same journey.","What happens to members who die before Jesus comes back?",
+ ["Jesus comes first","The dead rise next","Then the living get snatched up (ch 4)"]],
+["2 Thessalonians","Thessalonica","Written by Paul on his <b>2nd</b> journey to the same members in Thessalonica.","Did the Second Coming already happen?",
+ ["Not yet","First comes a mutiny (the apostasy)","Then the man of sin shows up (like Daniel's abomination)"]],
+["Hebrews","Jerusalem","Written to Jewish Christians (Latter-day Saints say by Paul). Not tied to a journey.","Why Jesus instead of the old temple ways?",
+ ["Jesus = the Great High Priest, fully human and fully God","Like the High Priest in the Holy of Holies, he takes our sins away","He was tempted like us, but never sinned (Heb 4:15)"]]
+];
+const Q=[
+["Galatians","Gal 2:16: we're NOT saved by...",["Faith in Jesus","The works of the law of Moses","Grace"],1,"Works of the law of Moses."],
+["Galatians","Justification = covenant...",["Punishment","Membership (relationship)","Ordinance"],1,"Membership. His email says relationship. Same thing."],
+["Galatians","Faith (pistis) means...",["Just believing","Loyalty to Jesus","Hoping"],1,"Loyalty to Jesus."],
+["Corinthians","1 Cor 8 was about...",["Circumcision","Meat offered to idols","Taxes"],1,"Meat offered to idols."],
+["Corinthians","A fence law is...",["A law of Moses","Your own extra rule around a principle","A Church rule"],1,"Your own extra rule."],
+["Corinthians","Paul's 2 checks:",["Knowledge and charity","OK with the Spirit + not a stumbling block","Cost and time"],1,"Spirit + don't trip up others."],
+["Thessalonians","Order at the Second Coming:",["Living, dead, Jesus","Jesus, dead rise, living snatched up","All at once"],1,"Jesus, dead, living."],
+["Thessalonians","Apostasia means...",["Slow falling away","Mutiny","Mistake"],1,"Mutiny (rebellion)."],
+["Thessalonians","2 Thess 2:4 points to...",["Isaiah 53","Daniel's abomination of desolation","Zechariah 9:9"],1,"Daniel."],
+["Hebrews","Hebrews calls Jesus the...",["Great High Priest","Good Shepherd","Lamb of God"],0,"Great High Priest."],
+["Hebrews","Which was NOT in the Ark?",["Aaron's rod","Stone tablets","Brass serpent"],2,"Rod, tablets, manna. No serpent."],
+["Hebrews","Heb 4:15: Jesus was...",["Never tempted","Tempted like us, but never sinned","Only tempted once"],1,"Tempted, never sinned."]
+];
+const P={"Galatia": [247.6, 85.8], "Corinth": [78.3, 100.3], "Thessalonica": [78.5, 40.9], "Jerusalem": [295.9, 235.8]};
+const MAP=pl=>{const [x,y]=P[pl];const j=P.Jerusalem;const tx=x>200?x-8:x+8,an=x>200?"end":"start";
+return `<svg class="map" viewBox="0 0 336 264" role="img" aria-label="Map showing ${pl}"><rect width="336" height="264" fill="var(--sea)"/><use href="#land" fill="var(--land)" stroke="var(--coast)" stroke-width=".6"/>`+
+`<text x="29.5" y="63.8" fill="var(--mute)" opacity=".7">Greece</text><text x="245.3" y="48.4" fill="var(--mute)" opacity=".7">Turkey</text><text x="78.5" y="195.8" fill="var(--mute)" opacity=".6" font-style="italic">Mediterranean Sea</text>`+
+(pl!=="Jerusalem"?`<circle cx="${j[0]}" cy="${j[1]}" r="3" fill="var(--mute)"/><text x="${j[0]-6}" y="${j[1]+4}" text-anchor="end" fill="var(--mute)">Jerusalem</text>`:"")+
+`<circle cx="${x}" cy="${y}" r="9" fill="var(--acc)" opacity=".25"/><circle cx="${x}" cy="${y}" r="4.5" fill="var(--acc)" stroke="#fff" stroke-width="1.5"/><text x="${tx}" y="${y-8}" text-anchor="${an}" fill="var(--ink)" style="font-size:13px;font-weight:700">${pl}</text></svg>`};
+document.getElementById('s').innerHTML=S.map(x=>`<div class="sum"><h3>${x[0]}</h3><div class="row"><div><div>${x[2]}</div><div style="margin-top:6px"><span class="k">Their question:</span> ${x[3]}</div><div class="k" style="margin-top:6px">He taught them 3 things:</div><ol>${x[4].map(p=>`<li>${p}</li>`).join('')}</ol></div>${MAP(x[1])}</div></div>`).join('');
+const m=document.getElementById('m'),sc=document.getElementById('sc'),fl=document.getElementById('fl');
+let sec='',html='';
+Q.forEach((q,i)=>{
+  if(q[0]!==sec){sec=q[0];html+=`<h2 class="sec">${sec}</h2>`}
+  html+=`<div class="q" id="q${i}"><p class="qt">${i+1}. ${q[1]}</p><div class="opts">${q[2].map((o,j)=>`<button type="button" class="opt" data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><div class="why"><b></b>${q[4]}</div></div>`;
+});
+m.innerHTML=html;
+const st={};let only=false;
+function upd(){const a=Object.keys(st).length,r=Object.values(st).filter(Boolean).length;sc.textContent=`${r} right of ${a} answered · ${Q.length} total`;fl.style.width=(a/Q.length*100)+'%';
+ document.querySelectorAll('.q').forEach((el,i)=>el.classList.toggle('hide',only&&st[i]!==false))}
+m.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const i=+b.dataset.q,o=+b.dataset.o,q=Q[i];if(i in st)return;
+ st[i]=o===q[3];const box=document.getElementById('q'+i);
+ box.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===q[3])x.classList.add('right');else if(j===o)x.classList.add('wrong')});
+ box.querySelector('.why b').textContent=st[i]?'Right.':'Not quite.';box.classList.add('done');upd()});
+document.getElementById('miss').onclick=e=>{only=!only;e.currentTarget.classList.toggle('on',only);e.currentTarget.textContent=only?'Show all':'Only show missed';upd()};
+document.getElementById('reset').onclick=()=>{for(const k in st)delete st[k];only=false;const b=document.getElementById('miss');b.classList.remove('on');b.textContent='Only show missed';
+ document.querySelectorAll('.q').forEach(el=>{el.classList.remove('done','hide');el.querySelectorAll('.opt').forEach(x=>{x.disabled=false;x.classList.remove('right','wrong')})});upd()};
+upd();
+}
+</script>
+<script id="outlinks">document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&a.origin&&a.origin!==location.origin)a.target="_blank"},true)</script></body>
+</html>

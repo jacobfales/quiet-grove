@@ -1,0 +1,340 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Book of Mormon Made Simple</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: one big calm reading column (~62ch); pictures break wider than the text on white cards; sticky single-row jump bar that tracks the section in view. */
+:root{--gold:#a8750b;--blue:#1d5fb0;--red:#b3362a;--green:#2b7a3f;--purple:#6a1b9a;--teal:#1f7f80;--brown:#7a5236;--bg:#f7f4ec;--fg:#1d2026;--muted:#5d6470;--line:#e0dace;--accent:#94690f;--accentsoft:#efe2bf;--card:#ffffff;
+ --serif:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gold:#e0b04f;--blue:#79aef0;--red:#f08a7a;--green:#74c98c;--purple:#c39af0;--teal:#5fc4c4;--brown:#d29a6f;--bg:#17181b;--fg:#ebe7df;--muted:#a6a9b0;--line:#2f3137;--accent:#dcae4e;--accentsoft:#3a3020;--card:#ffffff;color-scheme:dark}}
+:root[data-theme="dark"]{--gold:#e0b04f;--blue:#79aef0;--red:#f08a7a;--green:#74c98c;--purple:#c39af0;--teal:#5fc4c4;--brown:#d29a6f;--bg:#17181b;--fg:#ebe7df;--muted:#a6a9b0;--line:#2f3137;--accent:#dcae4e;--accentsoft:#3a3020;--card:#ffffff;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:20px;line-height:1.72}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:16px;padding-block:28px 120px}
+header{max-width:62ch;margin:0 auto}
+header h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+header p{color:var(--muted);margin:.6rem 0 0;font-size:1.05rem;font-style:italic}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;background:var(--bg);border-bottom:1px solid var(--line);margin:26px -16px 0;padding:10px 16px 8px;font-family:var(--sans)}
+.bandrow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.bandrow a{flex:1;text-align:center;text-decoration:none;font-weight:700;font-size:16px;color:var(--muted);padding:8px 12px;border-radius:10px;border:1px solid var(--line);white-space:nowrap}
+.bandrow a.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.subrow{display:none;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:8px}
+.subrow.on{display:flex}
+.subrow a{flex:none;text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.subrow a.on{color:var(--fg);background:var(--accentsoft)}
+nav a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.contents{max-width:62ch;margin:26px auto 0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (max-width:620px){.contents{grid-template-columns:1fr}}
+.cband{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--fg);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:12px 14px;font-family:var(--sans)}
+.cband b{font-size:17px}.cband span{font-size:14px;color:var(--muted);line-height:1.4}
+.bandhead{max-width:62ch;margin:120px auto 0;padding:22px 0 0;border-top:3px double var(--accent);scroll-margin-top:110px}
+.bandnum{font-family:var(--sans);font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.bandtitle{font-size:clamp(2.4rem,6vw,3.2rem);font-weight:700;line-height:1.1;color:var(--accent)}
+.bandhead p{margin:.3rem 0 0;color:var(--muted);font-style:italic}
+details.war{border:1px solid var(--line);border-left:6px solid var(--red);border-radius:10px;margin:14px 0;background:color-mix(in srgb,var(--bg) 92%,var(--red))}
+details.war summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:flex-start;padding:14px 16px}
+details.war summary::-webkit-details-marker{display:none}
+details.war summary::after{content:"Open ▾";margin-left:auto;font-family:var(--sans);font-size:14px;font-weight:700;color:var(--red);white-space:nowrap;padding-top:4px}
+details.war[open] summary::after{content:"Close ▴"}
+.wn{flex:none;width:38px;height:38px;border-radius:50%;background:var(--red);color:var(--bg);font-family:var(--sans);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:18px}
+.wt{display:flex;flex-direction:column;min-width:0}
+.wt b{font-size:1.2rem;line-height:1.25}.wt i{font-family:var(--sans);font-style:normal;font-size:.9rem;color:var(--muted)}
+.wt span{font-size:1rem;margin-top:2px}
+.wbody{padding:0 16px 10px}
+.wbody figure.wide{width:100%;margin-left:0;transform:none}
+section{max-width:62ch;margin:0 auto;padding-top:80px;scroll-margin-top:110px}
+.num{font-family:var(--sans);font-weight:700;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h2{font-size:clamp(2rem,5vw,2.6rem);line-height:1.15;margin:.2rem 0 .5rem;padding-bottom:.45rem;border-bottom:3px solid var(--accent);text-wrap:balance}
+.intro{font-style:italic;color:var(--muted);font-size:1.08rem;margin:0 0 1.6rem}
+h3{font-size:1.32rem;font-weight:700;margin:2.4rem 0 .6rem;text-wrap:balance}
+ol.steps{padding-left:1.6rem;margin:.6rem 0}
+ol.steps li{margin:0 0 .9rem;padding-left:.3rem}
+ol.steps li::marker{color:var(--accent);font-weight:700;font-family:var(--sans)}
+dl{margin:.4rem 0}
+dt{font-size:1.2rem;font-weight:700;margin-top:1.5rem;line-height:1.3}
+dd{margin:.25rem 0 0 0;padding-left:1rem;border-left:2px solid var(--line)}
+dd em{color:var(--muted)}
+figure{margin:2.2rem 0}
+figure.wide{width:min(960px,calc(100vw - 32px));margin-left:50%;transform:translateX(-50%)}
+figcaption{display:flex;flex-direction:column;margin-bottom:.6rem;max-width:62ch}
+figure.wide figcaption{margin-left:auto;margin-right:auto;width:100%}
+figcaption b{font-size:1.25rem;line-height:1.3}
+figcaption span{font-size:.98rem;color:var(--muted);font-style:italic}
+figure img{display:block;width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 14px rgba(0,0,0,.06)}
+.story{display:flex;flex-direction:column;gap:22px;margin:1rem 0 1.4rem}
+.sg{border-left:6px solid var(--c);padding:2px 0 2px 18px}
+.g-gold{--c:var(--gold)}.g-blue{--c:var(--blue)}.g-red{--c:var(--red)}.g-green{--c:var(--green)}.g-purple{--c:var(--purple)}.g-teal{--c:var(--teal)}.g-brown{--c:var(--brown)}
+.sgt{font-family:var(--sans);font-weight:700;font-size:1.15rem;color:var(--c);margin-bottom:.35rem;letter-spacing:.01em}
+.sgr .row{display:grid;grid-template-columns:9.4rem 1fr;gap:12px;padding:.45rem 0;border-top:1px solid var(--line)}
+.sgr .row:first-child{border-top:0}
+.sgr .row b{font-family:var(--sans);font-size:1.02rem;padding-top:.1rem;color:var(--c);font-variant-numeric:tabular-nums}
+@media (max-width:520px){.sgr .row{grid-template-columns:1fr;gap:0}}
+.sgr .row.nr{grid-template-columns:1fr}
+.pair{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:start;width:min(1100px,calc(100vw - 32px));margin:2rem 0 2rem 50%;transform:translateX(-50%)}
+.pair figure{margin:0}
+.pair .pr{position:sticky;top:70px}
+@media (max-width:760px){.pair{grid-template-columns:1fr}.pair .pr{position:static}}
+.wg{border-left:6px solid var(--c);padding:2px 0 14px 18px;margin:2rem 0 0;border-radius:2px}
+.wg h3{color:var(--c);margin-top:.2rem}
+.wg dd{border-left-color:var(--c)}
+.wg dt{margin-top:1.1rem}
+footer{max-width:62ch;margin:96px auto 0;color:var(--muted);font-size:.95rem;font-style:italic;border-top:1px solid var(--line);padding-top:1rem}
+.chap{display:flex;flex-direction:column;gap:26px;margin:1rem 0}
+.chap h3{margin:0}
+a.listen{align-self:flex-start;font-family:var(--sans);font-weight:700;font-size:1rem;text-decoration:none;color:var(--bg);background:var(--accent);padding:10px 16px;border-radius:10px}
+.cp{border-left:6px solid var(--c);padding:2px 0 2px 18px;display:flex;flex-direction:column;gap:8px}
+.cp .sgt{margin-bottom:0}
+.hap{margin:0}
+.cq{margin:6px 0 0;background:color-mix(in srgb,var(--bg) 88%,var(--c));border-radius:10px;padding:10px 14px;font-style:italic;font-size:.95rem;line-height:1.55}
+.cq a{display:block;font-style:normal;font-family:var(--sans);font-weight:700;font-size:.85rem;color:var(--c);text-decoration:none;margin-top:4px}
+a.lec{display:flex;justify-content:space-between;gap:12px;font-family:var(--sans);font-size:1rem;text-decoration:none;color:var(--fg);padding:9px 12px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;margin-top:-18px}
+a.lec i{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+.chap h3+a.lec{margin-top:0}
+.note2{margin:-10px 0 0;font-family:var(--sans);font-size:.95rem;color:var(--muted)}
+details.leclist{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px;font-family:var(--sans)}
+details.leclist summary{cursor:pointer;font-weight:700;font-size:1rem}
+details.leclist a.lec{margin-top:8px}
+</style>
+<div class="wrap">
+<header><h1>Book of Mormon Made Simple</h1><p>Maps, timeline, family trees + who&#x27;s who. Read it next to the scriptures, not instead of them.</p></header>
+
+<nav id="nav"><div class="bandrow"><a class="band" href="#band-0" data-b="0">Read along</a><a class="band" href="#band-1" data-b="1">Start here</a><a class="band" href="#band-2" data-b="2">The story</a><a class="band" href="#band-3" data-b="3">Look it up</a></div><div class="subrow" data-b="0"><a href="#chapter-by-chapter" data-s="chapter-by-chapter">Chapters</a></div><div class="subrow" data-b="1"><a href="#the-whole-book-in-8-lines" data-s="the-whole-book-in-8-lines">Overview</a><a href="#maps" data-s="maps">The land</a><a href="#timeline" data-s="timeline">Timeline</a><a href="#who-is-writing-each-part" data-s="who-is-writing-each-part">Writers</a></div><div class="subrow" data-b="2"><a href="#the-mosiah-flashback" data-s="the-mosiah-flashback">Flashback</a><a href="#the-sons-of-mosiah-s-mission" data-s="the-sons-of-mosiah-s-mission">Mission</a><a href="#the-wars" data-s="the-wars">Wars</a></div><div class="subrow" data-b="3"><a href="#who-s-who" data-s="who-s-who">People</a><a href="#same-name-different-person" data-s="same-name-different-person">Same names</a><a href="#family-trees" data-s="family-trees">Families</a></div></nav>
+<div class="bandhead" id="band-0" data-b="0"><div class="bandnum">1 of 4</div><div class="bandtitle">Read along</div><p>Where you are tonight: each chapter in simple parts.</p></div>
+<section id="chapter-by-chapter" data-b="0"><div class="num">Part 1</div><h2>Chapter by chapter</h2><p class="intro">Read the chapter in Spanish, then read the part here. One part at a time.</p>
+<div class="chap"><details class="leclist"><summary>Hank Smith&#x27;s BYU class lectures (RELA 121 + 122)</summary><a class="lec" href="https://www.youtube.com/watch?v=ImzPoULswfY" target="_blank" rel="noopener"><span>▶ 1 Nephi 15–22 · Jan 25 2022</span><i>1:09</i></a><a class="lec" href="https://www.youtube.com/watch?v=oPiwwzBBYDg" target="_blank" rel="noopener"><span>▶ Isaiah in 1 + 2 Nephi, chapter walkthrough</span><i>2:16</i></a><a class="lec" href="https://www.youtube.com/watch?v=taMALacpVJc" target="_blank" rel="noopener"><span>▶ 2 Nephi lecture, part 1 (starts at ch 2)</span><i>1:20</i></a><a class="lec" href="https://www.youtube.com/watch?v=87wSIz0mZpg" target="_blank" rel="noopener"><span>▶ 2 Nephi lecture, part 2</span><i>0:27</i></a><a class="lec" href="https://www.youtube.com/watch?v=tmL-5tNLEss" target="_blank" rel="noopener"><span>▶ 2 Nephi 11–27 · Feb 20 2024</span><i>1:41</i></a><a class="lec" href="https://www.youtube.com/watch?v=ssFqbORefhM" target="_blank" rel="noopener"><span>▶ Book of Mosiah storyline</span><i>0:21</i></a><a class="lec" href="https://www.youtube.com/watch?v=aFFgg1WHYuc" target="_blank" rel="noopener"><span>▶ Doctrines of the Book of Mosiah</span><i>1:16</i></a><a class="lec" href="https://www.youtube.com/watch?v=CVMbn3iTCcg" target="_blank" rel="noopener"><span>▶ Mosiah 5–17</span><i>1:26</i></a><a class="lec" href="https://www.youtube.com/watch?v=YSzBME7LYEA" target="_blank" rel="noopener"><span>▶ Mosiah 8–22 · Mar 17 2022</span><i>1:25</i></a><a class="lec" href="https://www.youtube.com/watch?v=h-bl3oQ4DPU" target="_blank" rel="noopener"><span>▶ Mosiah 23 – Alma 11</span><i>2:17</i></a><a class="lec" href="https://www.youtube.com/watch?v=E87n5XmrwM0" target="_blank" rel="noopener"><span>▶ 3 Nephi 15–25, part 1</span><i>2:04</i></a><a class="lec" href="https://www.youtube.com/watch?v=Ar66ndBn920" target="_blank" rel="noopener"><span>▶ 3 Nephi 15–25, part 2</span><i>0:41</i></a><a class="lec" href="https://www.youtube.com/watch?v=Mlm30qjlt3Y" target="_blank" rel="noopener"><span>▶ Ether 4–15</span><i>0:48</i></a><a class="lec" href="https://www.youtube.com/@hankrsmith/videos" target="_blank" rel="noopener"><span>▶ All his videos: youtube.com/@hankrsmith</span><i></i></a></details></div>
+<div class="chap"><h3>2 Nephi 1 · Lehi&#x27;s last talk</h3><p class="note2">📍 You stopped at 2 Nephi 1:9 (Oct 16). Start tomorrow at verse 10, in Part 2.</p><p class="note2">Hank&#x27;s class lecture skips chapter 1 and starts at chapter 2, so this chapter uses his followHIM episode.</p><a class="listen" href="https://www.youtube.com/watch?v=iBIXTdBLQME" target="_blank" rel="noopener">▶ Watch: Hank Smith + John Bytheway, followHIM 2 Nephi 1–2 Part 1</a><div class="cp g-gold"><div class="sgt">Part 1 · verses 1–5 · God saved us</div><p class="hap">Lehi is old and dying. He talks to his family one last time.</p><p class="hap">God got them out of Jerusalem just before it was destroyed.</p><p class="hap">This new land is their promised land.</p><blockquote class="cq">Lehi&#x27;s last message is about 4 things: liberty, obedience, redemption, and joy.<a href="https://followhim.co/show-note/book-of-mormon-episode-06-2-nephi-1-2-part-1/" target="_blank" rel="noopener">Hank Smith on followHIM ↗</a></blockquote><blockquote class="cq">A dying prophet&#x27;s last words matter most. Lehi&#x27;s sound like Moses&#x27; goodbye to Israel.<a href="https://taylorhalverson.com/2020/02/02/the-covenantal-last-words-of-lehi-2-nephi-1-5/" target="_blank" rel="noopener">Taylor Halverson, BYU ↗</a></blockquote><blockquote class="cq">Moses led Israel by a cloud. Lehi led his family by the Liahona. Same pattern.<a href="https://rsc.byu.edu/book-mormon-second-nephi-doctrinal-structure/lehi-covenant-promised-land-modern-appraisal" target="_blank" rel="noopener">Alan Parrish, BYU Religious Studies Center ↗</a></blockquote></div><div class="cp g-blue"><div class="sgt">Part 2 · verses 6–12 · The deal with the land</div><p class="hap">Keep the commandments, and you are blessed and safe.</p><p class="hap">Turn away from Christ, and other nations take the land.</p><blockquote class="cq">The blessing has a condition: &quot;unto the righteous it shall be blessed forever&quot; (v. 7).<a href="https://followhim.co/show-note/book-of-mormon-episode-06-2-nephi-1-2-part-1/" target="_blank" rel="noopener">Lili Anderson on followHIM ↗</a></blockquote><blockquote class="cq">The land is a covenant. Its freedom and protection only last while the people keep the commandments.<a href="https://rsc.byu.edu/book-mormon-second-nephi-doctrinal-structure/lehi-covenant-promised-land-modern-appraisal" target="_blank" rel="noopener">Alan Parrish, BYU Religious Studies Center ↗</a></blockquote></div><div class="cp g-red"><div class="sgt">Part 3 · verses 13–23 · Wake up!</div><p class="hap">Lehi begs Laman and Lemuel to wake up and shake off their sins, like chains.</p><p class="hap">&quot;Arise from the dust&quot; = stand up and be men.</p><blockquote class="cq">A dad&#x27;s job is to wake his family up spiritually, like F. Melvin Hammond&#x27;s talk &quot;Dad, Are You Awake?&quot;<a href="https://followhim.co/show-note/book-of-mormon-episode-06-2-nephi-1-2-part-1/" target="_blank" rel="noopener">Hank Smith on followHIM ↗</a></blockquote><blockquote class="cq">Only Christ can truly cover our sins. Covering them ourselves keeps us asleep.<a href="https://followhim.co/show-note/book-of-mormon-episode-06-2-nephi-1-2-part-1/" target="_blank" rel="noopener">John Bytheway on followHIM ↗</a></blockquote><blockquote class="cq">Rising from the dust meant being raised to honor. Falling into the dust meant losing it. Lehi is saying: keep your covenants.<a href="https://scripturecentral.org/knowhy/why-does-lehi-tell-his-sons-to-arise-from-the-dust" target="_blank" rel="noopener">KnoWhy #715, Scripture Central ↗</a></blockquote></div><div class="cp g-green"><div class="sgt">Part 4 · verses 24–29 · Stop fighting Nephi</div><p class="hap">Laman and Lemuel think Nephi wants to rule them. Lehi says no, he told the truth.</p><p class="hap">Listen to Nephi and keep my blessing. If you don&#x27;t, you lose it.</p><blockquote class="cq">Sharp words can feel like anger, but they may be the truth from the Spirit. Listen humbly.<a href="https://followhim.co/show-note/book-of-mormon-episode-06-2-nephi-1-2-part-1/" target="_blank" rel="noopener">Lili Anderson on followHIM ↗</a></blockquote><blockquote class="cq">Laman and Lemuel kept rebelling, so they lost the right to lead. Nephi stayed faithful.<a href="https://scripturecentral.org/knowhy/why-does-lehi-tell-his-sons-to-arise-from-the-dust" target="_blank" rel="noopener">KnoWhy #715, Scripture Central ↗</a></blockquote></div><div class="cp g-purple"><div class="sgt">Part 5 · verses 30–32 · Zoram</div><p class="hap">Zoram, Laban&#x27;s old servant, is a true friend to Nephi.</p><p class="hap">Lehi blesses him, and his family stays tied to Nephi&#x27;s.</p><blockquote class="cq">Zoram&#x27;s blessing has a condition too: it holds as long as he stays Nephi&#x27;s true friend.<a href="https://bookofmormon.online/commentary/1064717101" target="_blank" rel="noopener">John W. Welch, BYU ↗</a></blockquote></div></div>
+</section>
+<div class="bandhead" id="band-1" data-b="1"><div class="bandnum">2 of 4</div><div class="bandtitle">Start here</div><p>The big picture first: what happens, where, and when.</p></div>
+<section id="the-whole-book-in-8-lines" data-b="1"><div class="num">Part 2</div><h2>The whole book in 8 lines</h2><p class="intro">Start here. If you only read one part, read this.</p>
+<ol class="steps"><li><b>600 BC</b>: a prophet named Lehi takes his family out of Jerusalem right before Babylon destroys it.</li><li>They walk across Arabia for 8 years, build a ship, and sail to a new land (the promised land).</li><li>The family splits in two: the Nephites (follow Nephi) and the Lamanites (follow Laman). They fight on and off for about 1,000 years.</li><li>The Nephites go in circles: righteous → rich → proud → wicked → humbled → righteous again. This is the pride cycle.</li><li>Prophets keep warning them, and missionaries convert thousands of Lamanites.</li><li><b>AD 34</b>: the resurrected Jesus Christ visits them. Everyone is united for about 200 years.</li><li>Pride comes back, and the Nephites are wiped out at the hill Cumorah around AD 385.</li><li>Mormon (the editor) and his son Moroni put it all on gold plates. Joseph Smith translates them in 1829.</li></ol>
+<h3>The 4 groups of people</h3>
+<div class="story"><div class="sg g-blue"><div class="sgt">Nephites</div><div class="sgr"><div class="row nr"><span>Followers of Nephi. They keep the records and the church, so most of the book is about them.</span></div></div></div><div class="sg g-red"><div class="sgt">Lamanites</div><div class="sgr"><div class="row nr"><span>Followers of Laman and Lemuel. Usually the enemy, but many convert, and some end up more righteous than the Nephites.</span></div></div></div><div class="sg g-gold"><div class="sgt">Mulekites</div><div class="sgr"><div class="row"><b>Omni 1</b><span>A second group that left Jerusalem with Mulek, a son of King Zedekiah. They built Zarahemla and later joined the Nephites.</span></div></div></div><div class="sg g-purple"><div class="sgt">Jaredites</div><div class="sgr"><div class="row"><b>Ether</b><span>A much older group from the Tower of Babel. Their whole story is the Book of Ether, near the end, told out of order.</span></div></div></div></div>
+</section>
+<section id="maps" data-b="1"><div class="num">Part 3</div><h2>The land</h2><p class="intro">Where everything happened: first the trip across Arabia, then the promised land.</p>
+<figure class="wide"><a href="img/oldworld.jpg" target="_blank" rel="noopener"><img src="img/oldworld.jpg" width="1000" height="892" alt="Map 1: Jerusalem to the ocean" loading="lazy"></a></figure>
+<h3>Map 1 in plain words</h3>
+<ol class="steps"><li>Jerusalem → south along the Red Sea → the Valley of Lemuel (base camp for the trips back for the plates and wives).</li><li>Keep going south southeast (Shazer, the broken bow) → Nahom, where Ishmael is buried.</li><li>At Nahom they turn east → Bountiful on the coast, where Nephi builds the ship → sail to the promised land.</li><li>The Jaredites leave from Babel much earlier and go north first. Nobody knows their exact route.</li></ol>
+<figure class=""><a href="img/newworld.jpg" target="_blank" rel="noopener"><img src="img/newworld.jpg" width="1920" height="2133" alt="Map 2: The promised land" loading="lazy"></a></figure>
+<h3>Map 2 in plain words</h3>
+<ol class="steps"><li>South = Land of Nephi = Lamanites. Middle = Zarahemla = Nephites. North = the land northward, where the Jaredites lived and both peoples died.</li><li>A strip of wilderness is the border between Nephites and Lamanites. A thin &quot;narrow neck&quot; of land connects the south to the north.</li><li>The river Sidon runs north through Nephite land. Zarahemla is on its west side.</li><li>Most of the Mosiah flashback and Ammon&#x27;s mission happen DOWN SOUTH in Lamanite land.</li><li>Most of the war in Alma is the Lamanites trying to push NORTH past Zarahemla toward the narrow neck.</li><li>Hill Cumorah is where the Jaredites AND the Nephites both have their final battle.</li></ol>
+</section>
+<section id="timeline" data-b="1"><div class="num">Part 4</div><h2>Timeline</h2><p class="intro">Everything in order, from Lehi leaving Jerusalem to Moroni burying the plates.</p>
+<div class="pair"><div class="pl"><figure><figcaption><b>The whole timeline</b><span>Top to bottom, one color per part of the story. Red ⚔ = a war. Tap any picture to open it full size.</span></figcaption><a href="img/timeline.jpg" target="_blank" rel="noopener"><img src="img/timeline.jpg" width="1632" height="3286" alt="The whole timeline" loading="lazy"></a></figure></div><div class="pr"><figure><figcaption><b>Where it all happened</b><span>Lamanites south, Nephites in the middle, the last battles up north. This map stays put while you scroll.</span></figcaption><a href="img/newworld.jpg" target="_blank" rel="noopener"><img src="img/newworld.jpg" width="1920" height="2133" alt="Where it all happened" loading="lazy"></a></figure></div></div>
+</section>
+<section id="who-is-writing-each-part" data-b="1"><div class="num">Part 5</div><h2>Who is writing each part</h2><p class="intro">The book keeps changing who is talking. This tells you who and when.</p>
+<h3>This is the main reason it feels confusing</h3>
+<ol class="steps"><li>1 Nephi to Omni: the writers tell their own story in first person, like a diary (the small plates).</li><li>Words of Mormon: Mormon jumps in around AD 385 to explain he is switching to his summary.</li><li>Mosiah to Mormon 7: Mormon is summarizing a huge pile of records (the large plates), so he says things like &quot;and thus we see.&quot;</li><li>Mormon 8 to the end: Moroni, alone after the last battle, finishes the book.</li><li>Ether: Moroni summarizing the Jaredite record. It is older than everything else but goes at the end.</li></ol>
+<h3>Every book in a sentence or two</h3>
+<div class="story"><div class="sg g-gold"><div class="sgt">Written in first person (the small plates)</div><div class="sgr"><div class="row"><b>1 Nephi · 22</b><span>Lehi&#x27;s family leaves Jerusalem, gets the brass plates, and crosses the desert and ocean. The tree of life (8, 11). &quot;I will go and do&quot; (3:7).</span></div><div class="row"><b>2 Nephi · 33</b><span>Lehi&#x27;s last blessings and &quot;opposition in all things&quot; (2). Nephi&#x27;s psalm (4). The family splits (5). Many Isaiah chapters. The doctrine of Christ (31–32).</span></div><div class="row"><b>Jacob · 7</b><span>Sermons against pride and immorality (2–3). The allegory of the olive tree (5). Sherem the anti Christ (7).</span></div><div class="row"><b>Enos · 1</b><span>Prays all day and night and is forgiven, then prays for the Lamanites.</span></div><div class="row"><b>Jarom · 1</b><span>When the Nephites keep the commandments, they prosper.</span></div><div class="row"><b>Omni · 1</b><span>Five short writers. The Nephites move to Zarahemla and meet the Mulekites.</span></div></div></div><div class="sg g-brown"><div class="sgt">The bridge</div><div class="sgr"><div class="row"><b>Words of Mormon · 1</b><span>Mormon explains why he included the small plates.</span></div></div></div><div class="sg g-blue"><div class="sgt">Mormon&#x27;s summary</div><div class="sgr"><div class="row"><b>Mosiah · 29</b><span>King Benjamin&#x27;s speech (2–5), the flashback to King Noah and Abinadi (11–17), Alma at the Waters of Mormon (18), Alma the Younger converted (27).</span></div><div class="row"><b>Alma · 63</b><span>Alma and Amulek (8–16), the sons of Mosiah&#x27;s mission (17–27), Korihor (30), faith like a seed (32), Alma&#x27;s counsel to his sons (36–42), the big war (43–62).</span></div><div class="row"><b>Helaman · 16</b><span>Gadianton robbers, Nephi and Lehi in the fire (5), Christ is our sure foundation (5:12), Samuel the Lamanite (13–15).</span></div><div class="row"><b>3 Nephi · 30</b><span>The sign of Christ&#x27;s birth (1), the destruction (8), and Jesus visits: teaches, heals, blesses the children, gives the sacrament (11–28).</span></div><div class="row"><b>4 Nephi · 1</b><span>About 200 years of peace with all things in common, then pride returns.</span></div><div class="row"><b>Mormon · 9</b><span>Mormon leads the armies and the Nephites are destroyed. Moroni writes to us in our day (8–9).</span></div></div></div><div class="sg g-purple"><div class="sgt">Moroni finishes alone</div><div class="sgr"><div class="row"><b>Ether · 15</b><span>The brother of Jared sees the Lord (3), the barges, faith and weakness (12), and the Jaredites destroy themselves.</span></div><div class="row"><b>Moroni · 10</b><span>The sacrament prayers (4–5), faith, hope and charity (7), and the promise: ask God if it is true (10:3–5).</span></div></div></div></div>
+</section>
+<div class="bandhead" id="band-2" data-b="2"><div class="bandnum">3 of 4</div><div class="bandtitle">The story</div><p>The parts that jump around, untangled step by step.</p></div>
+<section id="the-mosiah-flashback" data-b="2"><div class="num">Part 6</div><h2>The Mosiah flashback</h2><p class="intro">Mosiah tells two stories at the same time. This untangles them.</p>
+<figure class=""><a href="img/mosiah.jpg" target="_blank" rel="noopener"><img src="img/mosiah.jpg" width="1730" height="2761" alt="Two stories at once" loading="lazy"></a></figure>
+</section>
+<section id="the-sons-of-mosiah-s-mission" data-b="2"><div class="num">Part 7</div><h2>The sons of Mosiah&#x27;s mission</h2><p class="intro">Ammon, Aaron and their brothers spend 14 years converting the Lamanites.</p>
+<h3>Why it&#x27;s confusing</h3>
+<ol class="steps"><li>It&#x27;s ANOTHER flashback. Alma 17 opens in 77 BC with Alma bumping into the brothers on their way home, then jumps back 14 years to tell the story.</li><li>The brothers split up, so the story follows Ammon first (Alma 17–20), then backs up to tell what happened to Aaron (Alma 21–22).</li><li>The converts change names: Lamanites → Anti-Nephi-Lehies → the people of Ammon. Same people.</li></ol>
+<figure class=""><a href="img/missions.jpg" target="_blank" rel="noopener"><img src="img/missions.jpg" width="1730" height="3212" alt="The mission, step by step" loading="lazy"></a></figure>
+<figure class=""><a href="img/missionmap.jpg" target="_blank" rel="noopener"><img src="img/missionmap.jpg" width="2000" height="1906" alt="Map: who went where" loading="lazy"></a></figure>
+<h3>The story in order</h3>
+<div class="story"><div class="sg g-gold"><div class="sgt">Setting out · 91 BC</div><div class="sgr"><div class="row"><b>Mosiah 28</b><span>Ammon, Aaron, Omner and Himni turn down being king to go preach to the Lamanites, their enemies.</span></div><div class="row"><b>Alma 17</b><span>They split up at the border. Ammon heads to the land of Ishmael. Aaron heads to a Lamanite city called Jerusalem.</span></div></div></div><div class="sg g-blue"><div class="sgt">Ammon&#x27;s path</div><div class="sgr"><div class="row"><b>Alma 17</b><span>Becomes King Lamoni&#x27;s servant. Robbers scatter the king&#x27;s sheep, and Ammon cuts off their arms.</span></div><div class="row"><b>Alma 18–19</b><span>Lamoni, the queen and their servants fall down as if dead and wake up converted. Abish gathers the people.</span></div><div class="row"><b>Alma 20</b><span>On the way to free Aaron, Ammon meets Lamoni&#x27;s dad, the great king, and wins a sword fight with him.</span></div></div></div><div class="sg g-red"><div class="sgt">Aaron&#x27;s path</div><div class="sgr"><div class="row"><b>Alma 21</b><span>Rejected in Jerusalem, then in Ani-Anti. Thrown in prison in Middoni until Ammon gets him out.</span></div><div class="row"><b>Alma 22</b><span>Teaches the great king, who prays: &quot;I will give away all my sins to know thee.&quot;</span></div></div></div><div class="sg g-green"><div class="sgt">Together</div><div class="sgr"><div class="row"><b>Alma 23</b><span>The king lets them preach everywhere. 7 Lamanite lands convert and call themselves Anti-Nephi-Lehies.</span></div><div class="row"><b>Alma 24–25</b><span>Other Lamanites attack. The converts bury their swords and won&#x27;t fight. 1,005 die, and more attackers convert.</span></div><div class="row"><b>Alma 26</b><span>Ammon rejoices: &quot;I will not boast of myself, but I will boast of my God.&quot;</span></div><div class="row"><b>Alma 27</b><span>Ammon leads the converts north. The Nephites give them Jershon. 14 years later the brothers are home.</span></div></div></div></div>
+</section>
+<section id="the-wars" data-b="2"><div class="num">Part 8</div><h2>The wars</h2><p class="intro">Tap a war to open its map and steps. The numbers on each map match the list under it.</p>
+<h3>The easy rule</h3>
+<ol class="steps"><li>Almost every war starts the same way: a Nephite gets angry, joins the Lamanites, and stirs them up to attack.</li><li>When the Nephites are righteous, God helps them win. When they are proud, they lose.</li><li>The biggest one by far is the war in Alma 43–62, often called the Amalickiah war, with Captain Moroni.</li></ol>
+<details class="war"><summary><span class="wn">1</span><span class="wt"><b>Amlici&#x27;s war</b><i>87 BC</i><span>Amlici wants to be king, joins the Lamanites, and Alma kills him at the river Sidon.</span></span></summary><div class="wbody">
+<figure class=""><a href="img/war1.jpg" target="_blank" rel="noopener"><img src="img/war1.jpg" width="1920" height="2185" alt="Amlici&#x27;s war" loading="lazy"></a></figure>
+<div class="story"><div class="sg g-red"><div class="sgt">What happened</div><div class="sgr"><div class="row"><b>Alma 2</b><span>1. Amlici, a follower of Nehor, loses the vote to be king, but his followers crown him anyway.</span></div><div class="row"><b>Alma 2</b><span>2. The Nephites beat the Amlicites at the hill Amnihu.</span></div><div class="row"><b>Alma 2</b><span>3. The Amlicites run south to Minon and join a Lamanite army.</span></div><div class="row"><b>Alma 2–3</b><span>4. They attack as the Nephites cross the Sidon. Alma kills Amlici.</span></div></div></div></div>
+</div></details>
+<details class="war"><summary><span class="wn">2</span><span class="wt"><b>Ammonihah destroyed</b><i>81 BC</i><span>The Lamanites wipe out the wicked city in one day, just like Alma warned.</span></span></summary><div class="wbody">
+<figure class=""><a href="img/war2.jpg" target="_blank" rel="noopener"><img src="img/war2.jpg" width="1920" height="2185" alt="Ammonihah destroyed" loading="lazy"></a></figure>
+<div class="story"><div class="sg g-red"><div class="sgt">What happened</div><div class="sgr"><div class="row"><b>Alma 9–14</b><span>1. Alma warns Ammonihah to repent. They burn the believers instead.</span></div><div class="row"><b>Alma 16</b><span>2. Lamanites wipe out Ammonihah in one day.</span></div><div class="row"><b>Alma 16</b><span>3. They also carry off people from the land of Noah.</span></div><div class="row"><b>Alma 16</b><span>4. Zoram asks Alma where to go and cuts the Lamanites off by the Sidon.</span></div><div class="row"><b>Alma 16</b><span>5. Every captive is freed.</span></div></div></div></div>
+</div></details>
+<details class="war"><summary><span class="wn">3</span><span class="wt"><b>The big war</b><i>74 to 61 BC</i><span>Amalickiah becomes Lamanite king and attacks. Captain Moroni, Teancum and the 2,000 hold them off.</span></span></summary><div class="wbody">
+<figure class=""><a href="img/big0.jpg" target="_blank" rel="noopener"><img src="img/big0.jpg" width="1920" height="2186" alt="The whole big war on one map" loading="lazy"></a></figure>
+<figure class="wide"><a href="img/wars.jpg" target="_blank" rel="noopener"><img src="img/wars.jpg" width="1930" height="1548" alt="The 5 stages at a glance" loading="lazy"></a></figure>
+<h3>Stage 1: Warm up · 74 BC</h3>
+<figure class=""><a href="img/big1.jpg" target="_blank" rel="noopener"><img src="img/big1.jpg" width="1920" height="2185" alt="" loading="lazy"></a></figure>
+<div class="story"><div class="sg g-brown"><div class="sgt">What happened</div><div class="sgr"><div class="row"><b>Alma 43</b><span>1. Zerahemnah&#x27;s army of Lamanites and angry Nephite dissenters invades.</span></div><div class="row"><b>Alma 43</b><span>2. Captain Moroni, age 25, marches his armored army from Zarahemla to Manti.</span></div><div class="row"><b>Alma 43–44</b><span>3. He traps them at the Sidon. They promise peace and go home.</span></div></div></div></div>
+<h3>Stage 2: The bad guy · 73 to 72 BC</h3>
+<figure class=""><a href="img/big2.jpg" target="_blank" rel="noopener"><img src="img/big2.jpg" width="1920" height="2185" alt="" loading="lazy"></a></figure>
+<div class="story"><div class="sg g-red"><div class="sgt">What happened</div><div class="sgr"><div class="row"><b>Alma 46</b><span>1. In Zarahemla, Amalickiah tries to become king. Moroni raises the title of liberty.</span></div><div class="row"><b>Alma 47</b><span>2. Amalickiah flees south and murders his way to the Lamanite throne.</span></div><div class="row"><b>Alma 49</b><span>3. His army attacks Ammonihah and Noah, but Moroni&#x27;s new forts are too strong.</span></div></div></div></div>
+<h3>Stage 3: East front · 67 to 63 BC</h3>
+<figure class=""><a href="img/big3.jpg" target="_blank" rel="noopener"><img src="img/big3.jpg" width="1920" height="2185" alt="" loading="lazy"></a></figure>
+<div class="story"><div class="sg g-blue"><div class="sgt">What happened</div><div class="sgr"><div class="row"><b>Alma 51</b><span>1. Amalickiah takes the east coast cities one by one while king-men rebel at home.</span></div><div class="row"><b>Alma 51</b><span>2. Near Bountiful, Teancum sneaks into his tent at night and kills him.</span></div><div class="row"><b>Alma 52, 55</b><span>3. Moroni wins Mulek back with a decoy and Gid by getting the guards drunk.</span></div></div></div></div>
+<h3>Stage 4: West front · 66 to 62 BC</h3>
+<figure class=""><a href="img/big4.jpg" target="_blank" rel="noopener"><img src="img/big4.jpg" width="1920" height="2185" alt="" loading="lazy"></a></figure>
+<div class="story"><div class="sg g-green"><div class="sgt">What happened</div><div class="sgr"><div class="row"><b>Alma 53, 56</b><span>1. The 2,000 sons of the converts join Helaman at Judea.</span></div><div class="row"><b>Alma 56–57</b><span>2. At Antiparah and Cumeni every one is wounded, but not one dies.</span></div><div class="row"><b>Alma 58</b><span>3. Helaman lures the Lamanites out of Manti and walks right in.</span></div></div></div></div>
+<h3>Stage 5: Trouble at home + the end · 62 to 61 BC</h3>
+<figure class=""><a href="img/big5.jpg" target="_blank" rel="noopener"><img src="img/big5.jpg" width="1920" height="2185" alt="" loading="lazy"></a></figure>
+<div class="story"><div class="sg g-purple"><div class="sgt">What happened</div><div class="sgr"><div class="row"><b>Alma 60</b><span>1. No supplies are coming, so Moroni sends Pahoran an angry letter.</span></div><div class="row"><b>Alma 61–62</b><span>2. King-men had taken Zarahemla. Pahoran was hiding in Gideon. Together they win it back.</span></div><div class="row"><b>Alma 62</b><span>3. Moroni retakes Nephihah and the last cities. Teancum kills Ammoron but dies. Peace.</span></div></div></div></div>
+</div></details>
+<details class="war"><summary><span class="wn">4</span><span class="wt"><b>Coriantumr takes Zarahemla</b><i>51 BC</i><span>A Nephite traitor leads Lamanites into the capital, then gets surrounded and killed.</span></span></summary><div class="wbody">
+<figure class=""><a href="img/war4.jpg" target="_blank" rel="noopener"><img src="img/war4.jpg" width="1920" height="2185" alt="Coriantumr takes Zarahemla" loading="lazy"></a></figure>
+<div class="story"><div class="sg g-red"><div class="sgt">What happened</div><div class="sgr"><div class="row"><b>Helaman 1</b><span>1. The Nephites are busy fighting each other over who should be chief judge.</span></div><div class="row"><b>Helaman 1</b><span>2. Coriantumr, a Nephite traitor leading Lamanites, marches in and takes Zarahemla. The chief judge is killed.</span></div><div class="row"><b>Helaman 1</b><span>3. He pushes on toward Bountiful.</span></div><div class="row"><b>Helaman 1</b><span>4. Moronihah and Lehi surround him. Coriantumr is killed and the Lamanites give up.</span></div></div></div></div>
+</div></details>
+<details class="war"><summary><span class="wn">5</span><span class="wt"><b>Half the land lost</b><i>35 to 30 BC</i><span>Proud Nephites lose most of their land, and Moronihah wins back about half.</span></span></summary><div class="wbody">
+<figure class=""><a href="img/war5.jpg" target="_blank" rel="noopener"><img src="img/war5.jpg" width="1920" height="2185" alt="Half the land lost" loading="lazy"></a></figure>
+<div class="story"><div class="sg g-red"><div class="sgt">What happened</div><div class="sgr"><div class="row"><b>Helaman 4</b><span>1. Nephite dissenters lead the Lamanites north.</span></div><div class="row"><b>Helaman 4</b><span>2. Because the Nephites are proud, they lose Zarahemla and almost all their land.</span></div><div class="row"><b>Helaman 4</b><span>3. The Nephites hold a defense line near Bountiful.</span></div><div class="row"><b>Helaman 4</b><span>4. Moronihah preaches repentance and wins back about half.</span></div></div></div></div>
+</div></details>
+<details class="war"><summary><span class="wn">6</span><span class="wt"><b>The Gadianton war</b><i>AD 16 to 22</i><span>The Nephites gather in one place with 7 years of food, and the robbers starve and lose.</span></span></summary><div class="wbody">
+<figure class=""><a href="img/war6.jpg" target="_blank" rel="noopener"><img src="img/war6.jpg" width="1920" height="2185" alt="The Gadianton war" loading="lazy"></a></figure>
+<div class="story"><div class="sg g-red"><div class="sgt">What happened</div><div class="sgr"><div class="row"><b>3 Nephi 3</b><span>1. Giddianhi, the robbers&#x27; leader, sends a letter demanding the Nephites surrender.</span></div><div class="row"><b>3 Nephi 3</b><span>2. Lachoneus gathers every Nephite into one place with 7 years of food.</span></div><div class="row"><b>3 Nephi 4</b><span>3. The robbers find empty land with nothing to eat.</span></div><div class="row"><b>3 Nephi 4</b><span>4. They attack and lose. Giddianhi is killed, and later Zemnarihah is hanged.</span></div></div></div></div>
+</div></details>
+<details class="war"><summary><span class="wn">7</span><span class="wt"><b>The final wars</b><i>AD 322 to 385</i><span>The Nephites are pushed north for 60 years until they are destroyed at Cumorah.</span></span></summary><div class="wbody">
+<figure class=""><a href="img/war7.jpg" target="_blank" rel="noopener"><img src="img/war7.jpg" width="1920" height="2184" alt="The final wars" loading="lazy"></a></figure>
+<div class="story"><div class="sg g-red"><div class="sgt">What happened</div><div class="sgr"><div class="row"><b>Mormon 1–2</b><span>1. War starts near Zarahemla. Mormon leads the army at 16.</span></div><div class="row"><b>Mormon 2</b><span>2. The Nephites won&#x27;t repent, so they keep getting pushed north.</span></div><div class="row"><b>Mormon 2</b><span>3. AD 350: a treaty splits the land at the narrow neck.</span></div><div class="row"><b>Mormon 3–5</b><span>4. The Nephites attack anyway and lose city after city.</span></div><div class="row"><b>Mormon 6</b><span>5. AD 385: the last battle at Cumorah. About 230,000 die. Only 24 survive, including Mormon and Moroni.</span></div></div></div></div>
+</div></details>
+<details class="war"><summary><span class="wn">8</span><span class="wt"><b>The Jaredite wars</b><i>before Lehi (Ether 13–15)</i><span>Kings fight for the throne until about 2 million die and only Coriantumr is left.</span></span></summary><div class="wbody">
+<figure class=""><a href="img/war8.jpg" target="_blank" rel="noopener"><img src="img/war8.jpg" width="1920" height="2184" alt="The Jaredite wars" loading="lazy"></a></figure>
+<div class="story"><div class="sg g-purple"><div class="sgt">What happened</div><div class="sgr"><div class="row"><b>Ether 13</b><span>1. Ether warns King Coriantumr he will see everyone die unless he repents.</span></div><div class="row"><b>Ether 14</b><span>2. War after war. Shiz chases Coriantumr all over the land northward.</span></div><div class="row"><b>Ether 15</b><span>3. About 2 million die. At the hill Ramah only Coriantumr is left, and he kills Shiz.</span></div><div class="row"><b>Omni 1:21</b><span>4. Coriantumr wanders south and is found by the Mulekites in Zarahemla.</span></div></div></div></div>
+</div></details>
+</section>
+<div class="bandhead" id="band-3" data-b="3"><div class="bandnum">4 of 4</div><div class="bandtitle">Look it up</div><p>Every person and family, ready when you need them.</p></div>
+<section id="who-s-who" data-b="3"><div class="num">Part 9</div><h2>Who&#x27;s who</h2><p class="intro">Every person worth knowing, grouped by storyline.</p>
+<div class="wg g-gold">
+<h3>1. Lehi&#x27;s family</h3>
+<dl>
+<dt>Lehi</dt><dd>The dad and a prophet. Leads the family out of Jerusalem and has the tree of life dream.</dd>
+<dt>Sariah</dt><dd>The mom. Worries when her sons go back to Jerusalem, rejoices when they come home.</dd>
+<dt>Laman + Lemuel</dt><dd>The two oldest sons. Complain and try to kill Nephi.</dd><dd><em><b>Why:</b> the Lamanites come from them.</em></dd>
+<dt>Sam</dt><dd>Third son. Quietly good, always sides with Nephi.</dd>
+<dt>Nephi</dt><dd>Fourth son. Gets the brass plates, builds the ship, leads the Nephites.</dd><dd><em><b>Why:</b> the Nephites are named after him.</em></dd>
+<dt>Jacob + Joseph</dt><dd>Little brothers born in the desert. Jacob becomes the prophet after Nephi.</dd>
+<dt>Zoram</dt><dd>Laban&#x27;s servant who comes with them and becomes a loyal friend.</dd>
+<dt>Ishmael</dt><dd>Family friend whose daughters marry Lehi&#x27;s sons. Dies at Nahom.</dd>
+<dt>Laban</dt><dd>Rich man in Jerusalem who had the brass plates and tried to kill the brothers.</dd>
+</dl>
+</div>
+<div class="wg g-blue">
+<h3>2. The record keepers (small plates)</h3>
+<dl>
+<dt>Enos</dt><dd>Jacob&#x27;s son. Prays all day and night and is forgiven.</dd>
+<dt>Jarom, Omni, Amaron, Chemish, Abinadom, Amaleki</dt><dd>Each writes a few verses and passes the plates on. Amaleki gives them to King Benjamin.</dd>
+</dl>
+</div>
+<div class="wg g-green">
+<h3>3. The Nephite kings</h3>
+<dl>
+<dt>Mosiah I</dt><dd>Leads the righteous Nephites north to Zarahemla and becomes king over both groups.</dd>
+<dt>King Benjamin</dt><dd>Gives the tower speech: when you serve others you serve God.</dd>
+<dt>Mosiah II</dt><dd>Benjamin&#x27;s son. Translates the Jaredite plates and ends the kings. Father of Ammon and Aaron.</dd>
+</dl>
+</div>
+<div class="wg g-red">
+<h3>4. Zeniff&#x27;s group down south (the Mosiah flashback)</h3>
+<dl>
+<dt>Zeniff</dt><dd>Takes a group back south to live among the Lamanites. Gets tricked by their king.</dd>
+<dt>King Noah</dt><dd>Zeniff&#x27;s son. Wicked and lazy. Burns Abinadi, later dies by fire himself.</dd>
+<dt>Abinadi</dt><dd>Prophet who warns Noah, teaches about Christ, and is burned.</dd><dd><em><b>Why:</b> his one convert, Alma, starts the church.</em></dd>
+<dt>Alma the Elder</dt><dd>Noah&#x27;s priest who believes Abinadi. Baptizes at the Waters of Mormon.</dd>
+<dt>Amulon</dt><dd>Leader of Noah&#x27;s wicked priests. Later makes Alma&#x27;s people slaves.</dd>
+<dt>Limhi</dt><dd>Noah&#x27;s son and a better king. His people escape with Ammon the explorer&#x27;s help.</dd>
+<dt>Gideon</dt><dd>Strong man who plans Limhi&#x27;s escape. Later killed by Nehor.</dd>
+<dt>Ammon (the explorer)</dt><dd>Finds Limhi&#x27;s lost group in 121 BC. NOT the missionary Ammon.</dd>
+</dl>
+</div>
+<div class="wg g-purple">
+<h3>5. Alma the Younger and his companions</h3>
+<dl>
+<dt>Alma the Younger</dt><dd>Fights the church until an angel stops him. Chief judge, then a full time preacher.</dd>
+<dt>Amulek</dt><dd>Rich man in Ammonihah who becomes Alma&#x27;s companion and loses everything.</dd>
+<dt>Zeezrom</dt><dd>Lawyer who tries to trap them, feels guilty, is healed and converts.</dd>
+<dt>Shiblon + Corianton</dt><dd>Alma&#x27;s other sons. Shiblon is faithful. Corianton messes up on his mission and repents.</dd>
+</dl>
+</div>
+<div class="wg g-teal">
+<h3>6. The mission to the Lamanites</h3>
+<dl>
+<dt>Ammon, Aaron, Omner, Himni</dt><dd>The sons of Mosiah. 14 years as missionaries to their enemies. See part 6.</dd>
+<dt>King Lamoni</dt><dd>Lamanite king who falls down as if dead and wakes up converted.</dd>
+<dt>Abish</dt><dd>Lamanite servant who was secretly converted.</dd>
+<dt>Lamoni&#x27;s father</dt><dd>The great king over all the Lamanites. Prays to give away all his sins.</dd>
+<dt>Anti-Nephi-Lehies</dt><dd>The converts. Bury their swords. Later called the people of Ammon.</dd>
+</dl>
+</div>
+<div class="wg g-brown">
+<h3>7. Anti-Christs and troublemakers</h3>
+<dl>
+<dt>Sherem</dt><dd>First anti Christ. Demands a sign from Jacob, is struck down.</dd>
+<dt>Nehor</dt><dd>Says priests should be paid and everyone is saved. Kills Gideon.</dd>
+<dt>Amlici</dt><dd>Nehor follower who tries to become king and starts a war.</dd>
+<dt>Korihor</dt><dd>Says there is no God. Struck dumb, later trampled.</dd>
+<dt>Zoramites</dt><dd>Proud group who pray once a week on the Rameumptom.</dd>
+</dl>
+</div>
+<div class="wg g-gold">
+<h3>8. The big war: the good side</h3>
+<dl>
+<dt>Captain Moroni</dt><dd>Nephite general at 25. Title of liberty, armor, forts.</dd><dd><em><b>Why:</b> &quot;If all men were like Moroni, the devil would have no power&quot; (Alma 48:17).</em></dd>
+<dt>Helaman</dt><dd>Alma&#x27;s son. Leads the 2,000 young warriors.</dd>
+<dt>The 2,000 stripling warriors</dt><dd>Sons of the converts. Taught by their mothers. None die.</dd>
+<dt>Teancum</dt><dd>Sneaks into enemy camps and kills Amalickiah, then Ammoron, and dies.</dd>
+<dt>Pahoran</dt><dd>Chief judge. Forgives Moroni&#x27;s angry letter.</dd>
+<dt>Moronihah</dt><dd>Moroni&#x27;s son. Takes over the army afterward.</dd>
+</dl>
+</div>
+<div class="wg g-blue">
+<h3>9. The big war: the enemy side</h3>
+<dl>
+<dt>Zerahemnah</dt><dd>Leads the first attack. Gives up after Moroni traps him.</dd>
+<dt>Amalickiah</dt><dd>Nephite traitor who murders his way to the Lamanite throne.</dd>
+<dt>Ammoron</dt><dd>Amalickiah&#x27;s brother. Keeps the war going.</dd>
+<dt>King-men</dt><dd>Nephites who want a king. Refuse to fight, then take over Zarahemla.</dd>
+</dl>
+</div>
+<div class="wg g-green">
+<h3>10. Robbers and prophets (Helaman)</h3>
+<dl>
+<dt>Kishkumen + Gadianton</dt><dd>Start the secret murdering band, the Gadianton robbers.</dd>
+<dt>Nephi + Lehi (sons of Helaman)</dt><dd>Fire surrounds them in prison and 300 Lamanites convert.</dd>
+<dt>Samuel the Lamanite</dt><dd>Preaches from a wall. Arrows miss him. Predicts Christ&#x27;s birth and death.</dd>
+</dl>
+</div>
+<div class="wg g-red">
+<h3>11. Christ&#x27;s visit (3–4 Nephi)</h3>
+<dl>
+<dt>Jesus Christ</dt><dd>After His resurrection He visits them at the temple in Bountiful. Teaches, heals, blesses the children.</dd><dd><em><b>Why:</b> the whole book points to this.</em></dd>
+<dt>Lachoneus + Gidgiddoni</dt><dd>Governor and general who beat the Gadianton robbers right before Christ comes.</dd>
+<dt>Nephi (the disciple)</dt><dd>Prophet when Jesus is born. The first of the 12 disciples.</dd>
+<dt>The Three Nephites</dt><dd>Three disciples who stay on earth until Jesus comes again.</dd>
+</dl>
+</div>
+<div class="wg g-purple">
+<h3>12. The end (Mormon, Moroni)</h3>
+<dl>
+<dt>Ammaron</dt><dd>Hides the records and tells 10 year old Mormon where they are.</dd>
+<dt>Mormon</dt><dd>Leads the army at 16. Summarizes 1,000 years of records.</dd><dd><em><b>Why:</b> the book is named after him.</em></dd>
+<dt>Moroni (son of Mormon)</dt><dd>Last Nephite. Finishes and buries the plates. Later the angel who visits Joseph Smith.</dd>
+</dl>
+</div>
+<div class="wg g-teal">
+<h3>13. The Jaredites (Ether)</h3>
+<dl>
+<dt>Brother of Jared</dt><dd>Prophet who sees the finger of the Lord touch 16 stones.</dd>
+<dt>Ether</dt><dd>Last Jaredite prophet. Writes down the final war.</dd>
+<dt>Coriantumr</dt><dd>Last Jaredite king, the only one left. Found later by the Mulekites.</dd>
+</dl>
+</div>
+</section>
+<section id="same-name-different-person" data-b="3"><div class="num">Part 10</div><h2>Same name, different person</h2><p class="intro">The number one reason the book gets confusing.</p>
+<div class="story"><div class="sg g-gold"><div class="sgt">Nephi (4)</div><div class="sgr"><div class="row"><b>1</b><span>Lehi&#x27;s son, 600 BC. Writes 1 and 2 Nephi.</span></div><div class="row"><b>2</b><span>Son of Helaman. Fire in the prison, ~30 BC.</span></div><div class="row"><b>3</b><span>His son. Prophet at Jesus&#x27; birth, first disciple.</span></div><div class="row"><b>4</b><span>His son. Keeps the records in 4 Nephi.</span></div></div></div><div class="sg g-blue"><div class="sgt">Alma (2)</div><div class="sgr"><div class="row"><b>1</b><span>Alma the Elder. Noah&#x27;s priest who believes Abinadi.</span></div><div class="row"><b>2</b><span>Alma the Younger. His son, the one the angel stops.</span></div></div></div><div class="sg g-green"><div class="sgt">Moroni (2)</div><div class="sgr"><div class="row"><b>1</b><span>Captain Moroni. The general in the big war.</span></div><div class="row"><b>2</b><span>Moroni, son of Mormon. The last writer.</span></div></div></div><div class="sg g-red"><div class="sgt">Helaman (3)</div><div class="sgr"><div class="row"><b>1</b><span>Son of King Benjamin. Barely mentioned.</span></div><div class="row"><b>2</b><span>Son of Alma. Leads the 2,000.</span></div><div class="row"><b>3</b><span>His son. Chief judge in the Book of Helaman.</span></div></div></div><div class="sg g-purple"><div class="sgt">Lehi (3)</div><div class="sgr"><div class="row"><b>1</b><span>The original dad, 600 BC.</span></div><div class="row"><b>2</b><span>A captain in Moroni&#x27;s army.</span></div><div class="row"><b>3</b><span>Son of Helaman, brother of Nephi.</span></div></div></div><div class="sg g-teal"><div class="sgt">Mosiah (2)</div><div class="sgr"><div class="row"><b>1</b><span>Mosiah I. Leads the Nephites to Zarahemla.</span></div><div class="row"><b>2</b><span>Mosiah II. His grandson, ends the kings.</span></div></div></div><div class="sg g-brown"><div class="sgt">Ammon (2)</div><div class="sgr"><div class="row"><b>1</b><span>The explorer who finds Limhi, 121 BC.</span></div><div class="row"><b>2</b><span>The missionary son of Mosiah, 91 BC.</span></div></div></div><div class="sg g-gold"><div class="sgt">Zoram (2+)</div><div class="sgr"><div class="row"><b>1</b><span>Laban&#x27;s servant who joins Nephi.</span></div><div class="row"><b>2</b><span>Leader of the proud Zoramites. There is also a captain named Zoram.</span></div></div></div><div class="sg g-blue"><div class="sgt">Pahoran (2)</div><div class="sgr"><div class="row"><b>1</b><span>Chief judge in the big war.</span></div><div class="row"><b>2</b><span>His son, murdered by Kishkumen, 52 BC.</span></div></div></div><div class="sg g-green"><div class="sgt">Coriantumr (2)</div><div class="sgr"><div class="row"><b>1</b><span>The last Jaredite king.</span></div><div class="row"><b>2</b><span>A Nephite traitor who takes Zarahemla in 51 BC.</span></div></div></div><div class="sg g-red"><div class="sgt">Bountiful (2 places)</div><div class="sgr"><div class="row"><b>1</b><span>The coast in Arabia where the ship was built.</span></div><div class="row"><b>2</b><span>The land in the Americas where Jesus appears.</span></div></div></div></div>
+</section>
+<section id="family-trees" data-b="3"><div class="num">Part 11</div><h2>Family trees</h2><p class="intro">Who is related to who, so the names stop blurring together.</p>
+<figure class="wide"><a href="img/tree_lehi.jpg" target="_blank" rel="noopener"><img src="img/tree_lehi.jpg" width="1420" height="592" alt="Lehi&#x27;s family" loading="lazy"></a></figure>
+<figure class=""><a href="img/tree_kings.jpg" target="_blank" rel="noopener"><img src="img/tree_kings.jpg" width="1104" height="385" alt="The kings" loading="lazy"></a></figure>
+<figure class=""><a href="img/tree_alma.jpg" target="_blank" rel="noopener"><img src="img/tree_alma.jpg" width="1120" height="821" alt="The Alma family, the record keepers" loading="lazy"></a></figure>
+<figure class="wide"><a href="img/tree_end.jpg" target="_blank" rel="noopener"><img src="img/tree_end.jpg" width="1257" height="476" alt="Other families you need" loading="lazy"></a></figure>
+</section>
+<footer>Dates follow the chapter headings in the Church's edition. Map locations after Jerusalem are scholars' best guesses, and the Church has no official map of the promised land.</footer>
+</div>
+<script>
+(()=>{const bands=[...document.querySelectorAll('.bandrow a')],subs=[...document.querySelectorAll('.subrow')],secs=[...document.querySelectorAll('section[data-b]')];
+function upd(){let cur=secs[0];for(const s of secs){if(s.getBoundingClientRect().top<180)cur=s}
+ const b=cur.dataset.b;bands.forEach(a=>a.classList.toggle('on',a.dataset.b===b));subs.forEach(r=>r.classList.toggle('on',r.dataset.b===b));
+ document.querySelectorAll('.subrow a').forEach(a=>a.classList.toggle('on',a.dataset.s===cur.id))}
+addEventListener('scroll',upd,{passive:true});upd();})();
+</script>
+
+<script id="outlinks">document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&a.origin&&a.origin!==location.origin)a.target="_blank"},true)</script></body></html>

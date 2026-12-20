@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Religion 250 practice final</title>
+<meta name="claude:search" content="A clickable practice test for a New Testament religion class final. Each question shows choices; tapping one marks it right or wrong and explains why. A score bar at the top tracks progress, with buttons to retry missed questions or start over.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16101c);--ink:light-dark(#1c1424,#f1ecf4);--mute:light-dark(#5d5367,#b9aec2);
+--band:light-dark(#3b1f4a,#2a1636);--bandink:#fff;--card:light-dark(#f6f2f8,#21182a);--line:light-dark(#e2d9e8,#3a2e45);
+--acc:#ff7a1a;--ok:light-dark(#1d7a46,#5fd08f);--okbg:light-dark(#e6f5ec,#183326);--bad:light-dark(#b8322c,#ff8a80);--badbg:light-dark(#fbe9e8,#3a1d1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:var(--bandink);padding:28px 16px 22px}
+.w{max-width:820px;margin:0 auto;padding:0 16px}
+header .w{padding:0}
+h1{font:700 clamp(30px,5vw,44px)/1.05 Outfit,sans-serif;margin:0 0 8px}
+header p{margin:0;opacity:.85;max-width:60ch}
+.bar{position:sticky;top:0;z-index:5;background:var(--band);color:#fff;border-top:1px solid rgba(255,255,255,.15)}
+.bar .w{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 16px}
+.score{font:600 18px Outfit,sans-serif;flex:1 1 180px}
+.track{height:6px;background:rgba(255,255,255,.2);border-radius:3px;margin-top:6px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--acc);transition:width .3s}
+button{font:inherit;cursor:pointer}
+.bar button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:600}
+.bar button.on{background:var(--acc);border-color:var(--acc);color:#1c1424}
+.sec{font:700 22px/1.2 Outfit,sans-serif;margin:34px 0 10px;padding-top:6px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.q.hide{display:none}
+.meta{font-size:13px;color:var(--mute);display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.tag{font-weight:600}.tag.syd{color:var(--acc)}
+.qt{font-weight:600;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;min-height:44px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+.opt.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.why{display:none;margin-top:10px;padding:10px 12px;border-left:3px solid var(--acc);background:var(--bg);border-radius:0 8px 8px 0}
+.q.done .why{display:block}
+.why b{display:block}
+.again{display:none;margin-top:10px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:#1c1424;font-weight:600}
+.q.missed .again{display:inline-block}
+.bar button:disabled{opacity:.4;cursor:default}
+footer{color:var(--mute);font-size:13px;padding:30px 16px 60px;text-align:center}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Religion 250 practice final</h1>
+<p>Same 24 topics as the study guide, multiple choice and true/false. Tap an answer to see if you got it and why. Orange tag = one of the two Sydney missed.</p>
+</div></header>
+<div class="bar"><div class="w">
+<div class="score"><span id="sc">0 right of 0 answered</span><div class="track"><div class="fill" id="fl"></div></div></div>
+<button id="redo" type="button">Redo missed</button>
+<button id="miss" type="button">Only show missed</button>
+<button id="reset" type="button">Start over</button>
+</div></div>
+<main class="w" id="m"></main>
+<footer>Built from your final study guide (24 questions). ★ = from the prof's "Help for Final" email. "Book" = not confirmed in class.</footer>
+<script>
+{
+const Q=[
+["Passion Week",1,"On which day did Judas make his deal and a woman anoint Jesus (Mark 14)?",["Monday","Tuesday","Wednesday","Thursday"],2,"Wednesday. Monday = temple + fig tree. Tuesday = Pharisee and Sadducee questions. Thursday = Last Supper, Gethsemane, arrest.","★"],
+["Passion Week",1,"What happens on Monday of Passion Week?",["Triumphal Entry","Jesus cleans the temple and curses the fig tree","Last Supper","Trials before Caiaphas and Pilate"],1,"Monday = cleans the temple, curses the fig tree. Sunday = Triumphal Entry.","★"],
+["Passion Week",2,"Which one is NOT part of the background of the Triumphal Entry?",["A Roman general's victory parade (triumph)","Zechariah 9:9, the king on a donkey","Solomon's coronation","Moses crossing the Red Sea"],3,"The 3 from class: Roman triumph, Zechariah 9:9, Solomon's coronation. Moses isn't in it.","★"],
+["Passion Week",2,"Why a donkey and not a war horse?",["Donkeys were cheaper","He comes in peace","Romans banned horses in Jerusalem","To hide from the guards"],1,"Donkey = peace. The war horse is saved for the Second Coming (Rev 19).",""],
+["Passion Week",3,"Mark sandwiches the fig tree story around the temple cleansing. What's the message?",["Fig trees were sacred","Jesus is frustrated with hypocrisy: leaves but no fruit","Jesus was hungry","The temple should be torn down right away"],1,"Markan sandwich. The fig tree looks good (leaves) but has no fruit, just like the temple leaders.","★"],
+["Passion Week",4,"What did the Pharisees ask Jesus at the temple?",["Whose wife will she be in the resurrection?","Should we pay the tax to Caesar?","Which is the greatest commandment?","By what authority do you do these things?"],1,"Tax to Caesar. Trap: yes = pro-Rome, no = rebel. Answer: \"Render unto Caesar.\"","★"],
+["Passion Week",4,"The Sadducees asked about a woman married to 7 brothers. Why was it a trap?",["They thought marriage was a sin","They didn't believe in the resurrection, so it was a joke question","They wanted Jesus to break the law of Moses","They wanted him to side with Rome"],1,"Sadducees didn't believe in the resurrection. Jesus: \"neither marry nor are given in marriage.\"","★"],
+["Passion Week",5,"True or false: Peter denied that Jesus was the Messiah.",["True","False"],1,"False. He denied KNOWING him (being his friend). He never denied Jesus was the Messiah.","★"],
+["Passion Week",5,"How does John 21 make up for Peter's denial?",["Peter walks on water","Jesus asks \"Lovest thou me?\" 3 times and says \"Feed my sheep\"","Peter is made high priest","Peter writes the Gospel of Mark"],1,"3 questions for the 3 denials, by a fire of coals like the night he denied. \"Feed my sheep\" offsets it.","★"],
+["Passion Week",6,"Which is NOT one of the 3 reasons from class for why Judas betrayed Jesus?",["Greed","Disenchantment (let down)","Forcing Jesus's hand to fight Rome","Jealousy of John"],3,"The 3: greed, disenchantment, forcing his hand. Jealousy of John was never one.","★"],
+["Passion Week",7,"What were the Jewish and Roman charges against Jesus?",["Jewish: sedition. Roman: blasphemy","Jewish: blasphemy. Roman: sedition","Both: theft","Jewish: Sabbath breaking. Roman: tax fraud"],1,"Jewish = blasphemy (claiming to be God). Roman = sedition (revolt against Caesar). Easy to flip on the test.","★"],
+["Passion Week",7,"Who was Pilate?",["The High Priest","The Roman procurator (governor) of Judea","Herod's son","Leader of the Sanhedrin"],1,"Pilate = Roman procurator, the only one who could order a death. Caiaphas = the High Priest.","★"],
+["Passion Week",8,"How did a person die on a Roman cross?",["Blood loss","Suffocation","Heart attack","Starvation"],1,"Suffocation. They pushed up on nailed feet to breathe, over and over. It was meant to shame: naked, slow, public. Used on runaway slaves and rebels.",""],
+["Passion Week",9,"Who is the first witness of the risen Jesus in John 20, and when does she know him?",["Mary, his mother, when he touches her","Mary Magdalene, when he says her name","Martha, when he breaks bread","Salome, when she sees his hands"],1,"Mary Magdalene. She knows him when he says \"Mary.\" Witness 2 = Peter (John 21).","★"],
+["Passion Week",10,"Peter asks what will happen to John. Jesus says \"What is that to thee? follow thou me.\" Meaning?",["John will die first","Don't worry about others, follow me","Peter will be the next prophet","John will write Revelation"],1,"Stay in your lane. Don't worry about what happens to other people.","★"],
+["Paul",11,"What are Paul's 3 backgrounds?",["Jew by religion, Greek by culture, Roman by citizenship","Roman by religion, Jew by culture, Greek by citizenship","Egyptian, Greek, Roman","Pharisee, Sadducee, Essene"],0,"Religiously a Jew (Pharisee, tribe of Benjamin). Culturally Greek (raised in Tarsus). Politically a Roman citizen.","★"],
+["Paul",11,"True or false: God changed Saul's name to Paul when he converted.",["True","False"],1,"False. No name change. Saul = his Hebrew name. Paul = his Roman name. He just used Paul with Gentiles.","★"],
+["Paul and salvation",12,"Fill in the blank: In class, justification is best read as a covenant ____.",["punishment","relationship (membership)","ordinance","contract you can earn"],1,"Covenant relationship. Justified = you're \"in\" the covenant with God, in harmony with the law, declared not guilty.","★ Sydney's question"],
+["Paul and salvation",12,"When Paul says \"works\" in Galatians, what does he mean?",["Going to church and paying tithing","The law of Moses","Service projects","Reading scriptures"],1,"Works = the law of Moses (circumcision, food laws). NOT church, tithing or scripture reading.","★"],
+["Paul and salvation",12,"Faith (Greek pistis), as taught in class, means...",["Just believing God exists","Loyalty and allegiance to Jesus 24/7","Hoping things work out","Knowing everything for sure"],1,"Loyalty to Jesus all the time. The LDS word for it is consecration.","★"],
+["Paul and salvation",12,"True or false: Grace is mainly for people who are spiritually weak.",["True","False"],1,"False. Everyone needs grace, not just the weak. Grace = God's free gift you can't earn (\"unmerited divine favor\").","★"],
+["Paul and salvation",12,"Sanctification means...",["Being declared not guilty","Being made holy","Being baptized","Keeping the law of Moses"],1,"Made holy: free from sin AND from wanting to sin. Don't mix it up with justification (declared not guilty).","★"],
+["Paul and salvation",12,"What are the 3 promises of the Abrahamic covenant?",["Posterity, prosperity, priesthood","Faith, hope, charity","Land, temple, king","Grace, works, faith"],0,"The 3 P's: posterity (kids), prosperity (land and blessings), priesthood.","★"],
+["Christian liberty",13,"What is Christian liberty?",["Freedom from all rules","Going from living under a law to living by principles","Freedom from Rome","The right to skip church"],1,"Law of Moses had 613 rules. Now we get principles. \"Teach them correct principles and let them govern themselves.\"","★"],
+["Christian liberty",13,"What was the occasion that brought up Christian liberty (1 Cor 8)?",["Circumcision of Gentiles","Eating meat offered to idols","Working on the Sabbath","Paying taxes to Rome"],1,"Meat offered to idols in Corinth (the temple of Aphrodite was the town's social center).","★"],
+["Christian liberty",14,"What is a fence-law?",["A law of Moses about property lines","A personal rule you build around a principle to stay safe","A commandment from an apostle","A Roman law Paul broke"],1,"Principle = the real commandment (keep the Sabbath holy). Fence = your own extra rule (no Sunday football). Problem: judging others by your fence.",""],
+["Christian liberty",15,"What 2 things does Paul say to check when using Christian liberty? (the prof's version)",["Knowledge and charity","Is it OK with the Holy Spirit, and how does it affect others","What the law says and what the bishop says","Cost and time"],1,"Prof's version wins: (1) OK with the Spirit, if the Spirit leaves, stop. (2) Don't be a stumbling block to others. The book says knowledge + charity, but go with class.","★"],
+["Christian liberty",16,"What's the difference between liberty and license?",["They mean the same thing","License = thinking freedom means doing whatever we want","License = permission from a bishop","Liberty = only for apostles"],1,"Liberty = freedom used the right way: you choose in gray areas, but you check with the Spirit and think about others. License = abusing freedom: \"I'm free, so I can do anything, even sin.\" Picture getting car keys. Liberty = drive safe. License = \"I have keys, so I'll drive 100 mph.\" Paul (Gal 5:13): don't use your freedom as an excuse to sin, use it to serve each other.","★"],
+["Atonement",17,"Which was NOT inside the Ark of the Covenant?",["Aaron's rod that budded","The stone tablets","A pot of manna","The brass serpent"],3,"The Ark = a gold box kept in the Holy of Holies. Inside (Heb 9:4): the stone tablets (God's law), a pot of manna (the bread God fed them in the desert), and Aaron's rod that budded (proof God picked Aaron's family as priests). The brass serpent was the snake on a pole Moses held up. It was never in the Ark. The lid = the mercy seat: a gold cover with 2 angel statues, where God was seen as sitting on his throne. Once a year the High Priest put blood on it, and that's where Israel's sins were forgiven, so: mercy.",""],
+["Atonement",18,"Where did the High Priest go on the Day of Atonement?",["The outer courtyard","The Holy of Holies","The Mount of Olives","The Sanhedrin hall"],1,"Holy of Holies, once a year, on Yom Kippur (Lev 16).","★"],
+["Atonement",18,"What happened to the scapegoat?",["It was killed and its blood put on the mercy seat","It carried the people's sins away into the wilderness alive","It was eaten at Passover","It was kept in the temple"],1,"2 goats. Goat 1 (\"for the Lord\") is killed, its blood goes into the Holy of Holies. Goat 2 = scapegoat (\"for Azazel\"), the priest puts the sins on its head and it is sent off ALIVE.","★"],
+["Atonement",19,"What does \"Gethsemane\" mean?",["Garden of peace","Oil press","Place of the skull","House of bread"],1,"Oil press. Olives were crushed there, like Jesus was pressed by our sins. \"Place of the skull\" = Golgotha.","book"],
+["Atonement",20,"Hebrews 4:15 says Jesus was...",["Never tempted at all","In all points tempted like we are, yet without sin","Tempted only by Satan in the desert","Only tempted after the resurrection"],1,"No \"cheat code.\" He was tempted like us but never sinned, so he can help us.","★"],
+["Atonement",20,"True or false: Jesus was the only one who could do the Atonement because he was the divine Son of Heavenly Father and the human son of Mary.",["True","False"],0,"True. From Heavenly Father = power over death. From Mary = a mortal body that could die and suffer. That's what \"Only Begotten\" means.","★ Sydney's question"],
+["Atonement",20,"True or false: Jesus was the divine Son of Heavenly Father and the human son of Mary AND Joseph.",["True","False"],1,"False. Joseph raised him but was NOT his father. Watch for \"and Joseph\" sneaking in. Only Begotten = Heavenly Father + Mary.","Trap"],
+["Second Coming",21,"What's the order at the Second Coming (1 Thess 4)?",["Living snatched up, then the dead rise, then Jesus comes","Jesus comes, the dead rise, then the living are snatched up","The dead rise, Jesus comes, then the living","All at the same time"],1,"1. Jesus comes (shout, trump). 2. Dead in Christ rise first. 3. Living are \"snatched up\" (harpazo).","★"],
+["Second Coming",22,"In 2 Thess 2, the Greek word apostasia means...",["A slow falling away","Mutiny or revolt","A small mistake","Forgetting"],1,"Mutiny or revolt. Not a slow drift, an active rebellion against Jesus.","★"],
+["Second Coming",22,"What 2 things does Paul say come before the Second Coming?",["The apostasy and the \"man of sin\" revealed","Earthquakes and floods","A new temple and a new king","The gospel in Rome and Paul's death"],0,"1. The apostasy. 2. The man of sin is revealed. \"He who now letteth\" = someone holding it back for now.","★"],
+["Second Coming",23,"Which Old Testament prophecy does 2 Thess 2:4 point to?",["Isaiah 53","Daniel's abomination of desolation","Zechariah 9:9","Genesis 3:15"],1,"Abomination of desolation = something gross put in God's temple. Daniel warned about it. It came true in 167 BC when a bad king, Antiochus, put a fake god's altar inside God's temple. Paul says before Jesus comes back, a bad guy (the man of sin) will do the same: sit in God's temple and act like he's God. To remember: bad guy + God's temple = Daniel.","★"],
+["Second Coming",24,"What does Matthew 24 add about the Second Coming?",["The exact date","Signs come first, but no one knows the day or hour","It already happened","Only apostles will see it"],1,"Signs first (wars, famines, false Christs), but the day and hour are a surprise, like a thief in the night.",""]
+];
+const m=document.getElementById('m'),sc=document.getElementById('sc'),fl=document.getElementById('fl');
+let sec='',html='';
+Q.forEach((q,i)=>{
+  if(q[0]!==sec){sec=q[0];html+=`<h2 class="sec">${sec}</h2>`}
+  const t=q[6]?`<span class="tag${q[6].includes('Sydney')?' syd':''}">${q[6]}</span>`:'';
+  html+=`<div class="q" id="q${i}"><div class="meta"><span>Question ${i+1} · study guide #${q[1]}</span>${t}</div><p class="qt">${q[2]}</p><div class="opts">${q[3].map((o,j)=>`<button type="button" class="opt" data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><div class="why"><b></b>${q[5]}<br><button type="button" class="again" data-q="${i}">Try this one again</button></div></div>`;
+});
+m.innerHTML=html;
+const st={};let only=false,redo=null;
+function upd(){const a=Object.keys(st).length,r=Object.values(st).filter(Boolean).length;sc.textContent=`${r} right of ${a} answered · ${Q.length} total`;fl.style.width=(a/Q.length*100)+'%';
+ const nm=Object.values(st).filter(v=>v===false).length,rb=document.getElementById('redo');rb.disabled=!nm;rb.textContent=nm?`Redo missed (${nm})`:'Redo missed';
+ document.querySelectorAll('.q').forEach((el,i)=>el.classList.toggle('hide',redo?!redo.has(i):(only&&st[i]!==false)))}
+function clearQ(i){delete st[i];const el=document.getElementById('q'+i);el.classList.remove('done','missed');el.querySelectorAll('.opt').forEach(x=>{x.disabled=false;x.className='opt'})}
+m.addEventListener('click',e=>{const ag=e.target.closest('.again');if(ag){clearQ(+ag.dataset.q);upd();return}
+ const b=e.target.closest('.opt');if(!b)return;const i=+b.dataset.q,o=+b.dataset.o,q=Q[i];if(i in st)return;
+ st[i]=o===q[4];const box=document.getElementById('q'+i);
+ box.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===q[4])x.classList.add('right');else if(j===o)x.classList.add('wrong')});
+ box.querySelector('.why b').textContent=st[i]?'Right.':'Not quite.';box.classList.add('done');box.classList.toggle('missed',!st[i]);upd()});
+function setMiss(on){only=on;const b=document.getElementById('miss');b.classList.toggle('on',on);b.textContent=on?'Show all':'Only show missed'}
+document.getElementById('redo').onclick=()=>{const ids=Object.keys(st).filter(k=>st[k]===false).map(Number);if(!ids.length)return;
+ redo=new Set(ids);ids.forEach(clearQ);setMiss(false);const mb=document.getElementById('miss');mb.classList.add('on');mb.textContent='Show all';upd();scrollTo(0,0)};
+document.getElementById('miss').onclick=e=>{if(redo){redo=null;setMiss(false);upd();return}only=!only;e.currentTarget.classList.toggle('on',only);e.currentTarget.textContent=only?'Show all':'Only show missed';upd()};
+document.getElementById('reset').onclick=()=>{for(const k in st)delete st[k];only=false;redo=null;const b=document.getElementById('miss');b.classList.remove('on');b.textContent='Only show missed';
+ document.querySelectorAll('.q').forEach(el=>{el.classList.remove('done','missed');el.querySelectorAll('.opt').forEach(x=>{x.disabled=false;x.className='opt'})});upd();scrollTo(0,0)};
+upd();
+}
+</script>
+<script id="outlinks">document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&a.origin&&a.origin!==location.origin)a.target="_blank"},true)</script></body>
+</html>

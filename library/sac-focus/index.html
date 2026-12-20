@@ -1,0 +1,173 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sacrament Focus</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed and tender
+   IDEA a quiet card you keep in your scriptures for sacrament meeting
+   PICTURE the sacrament table: white cloth, bread tray, water tray
+   COLOUR white ground, deep ink, bread gold, water blue
+   TYPE Newsreader + Source Sans 3
+   LAYOUT title over a short picture band; steps in order left, quotes right (stack on phone) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10161d);--ink:light-dark(#18222d,#e9eef3);--soft:light-dark(#55626f,#a9b5c1);--line:light-dark(#e3e7eb,#25313c);--panel:light-dark(#f5f7f9,#17202a);--bread:light-dark(#b9843f,#d9a865);--water:light-dark(#2f6f99,#7fb6d9);--cloth:light-dark(#f2f4f6,#1d2731);--sky:light-dark(#e8eef3,#141d26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}
+.sub{color:var(--soft);margin:.5em 0 0;max-width:36em}
+.scene{position:relative;height:clamp(170px,26vw,260px);background:var(--sky)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.grid{display:grid;gap:clamp(24px,4vw,56px)}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.side{position:sticky;top:20px;align-self:start}}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding-block:22px;border-top:1px solid var(--line)}
+.step:first-child{border-top:0;padding-top:0}
+.dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.dot svg{width:26px;height:26px}
+.d-before{background:color-mix(in srgb,var(--soft) 16%,transparent);color:var(--soft)}
+.d-bread{background:color-mix(in srgb,var(--bread) 18%,transparent);color:var(--bread)}
+.d-water{background:color-mix(in srgb,var(--water) 18%,transparent);color:var(--water)}
+.d-ask{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink)}
+h2{font-size:26px;margin-bottom:6px}
+.step p{margin:0}
+.checks{list-style:none;padding:0;margin:6px 0 0}
+.checks label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;cursor:pointer;min-height:44px}
+.checks input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--water);flex:none}
+.checks input:checked+span{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--line)}
+.qs{margin:8px 0 0;padding-left:1.1em}
+.qs li{padding:4px 0}
+.qs li:last-child{font-family:Newsreader,Georgia,serif;font-size:20px;font-style:italic}
+.reset{margin-top:6px;font:inherit;font-size:15px;color:var(--soft);background:none;border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-height:40px;cursor:pointer}
+.reset:hover{color:var(--ink);border-color:var(--soft)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.panel+.panel{margin-top:18px}
+h3{font-size:22px;margin-bottom:10px}
+blockquote{margin:0;padding:14px 0;border-top:1px solid var(--line)}
+blockquote:first-of-type{border-top:0;padding-top:0}
+blockquote p{font-family:Newsreader,Georgia,serif;font-size:19px;line-height:1.4;margin:0}
+cite{display:block;font-style:normal;font-size:15px;color:var(--soft);margin-top:6px}
+.wander p{margin:0}
+.verse{font-family:Newsreader,Georgia,serif;font-size:21px;line-height:1.4;margin:0}
+.ref{font-size:15px;color:var(--water);font-weight:600;margin-top:8px}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <h1>Sacrament Focus</h1>
+    <p class="sub">Before, during the bread, during the water. Keep it light. Gently come back when your mind wanders.</p>
+  </div>
+</header>
+
+<div class="scene" aria-hidden="true"><svg id="scene"></svg></div>
+
+<main class="band">
+  <div class="wrap grid">
+    <section>
+      <div class="step">
+        <div class="dot d-before"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
+        <div>
+          <h2>Before it starts</h2>
+          <ul class="checks" id="checks">
+            <li><label><input type="checkbox" id="c0"><span>Arrive early, sit where there are fewer distractions</span></label></li>
+            <li><label><input type="checkbox" id="c1"><span>Think of one thing to repent of this week</span></label></li>
+            <li><label><input type="checkbox" id="c2"><span>Read Moroni 4 to 5, 3 Nephi 18, or Matthew 26</span></label></li>
+            <li><label><input type="checkbox" id="c3"><span>Silence your phone</span></label></li>
+          </ul>
+          <button class="reset" id="reset" type="button">Clear for next Sunday</button>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="dot d-bread"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="6" width="7" height="5" rx="1.2"/><rect x="13" y="6" width="7" height="5" rx="1.2"/><rect x="8.5" y="13" width="7" height="5" rx="1.2"/></svg></div>
+        <div>
+          <h2>During the bread</h2>
+          <p>Think about Christ's body, His suffering in Gethsemane and on the cross. Picture Him. What did He go through for me specifically?</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="dot d-water"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c3 4.2 6 7.4 6 11a6 6 0 0 1-12 0c0-3.6 3-6.8 6-11z"/></svg></div>
+        <div>
+          <h2>During the water</h2>
+          <p>Think about His blood, the Atonement covering your sins. Hand this week's wrongs to Him. Feel them lift.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="dot d-ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9.2 9a3 3 0 1 1 4.2 2.8c-.9.4-1.4 1.1-1.4 2.1"/><circle cx="12" cy="17.5" r=".6" fill="currentColor"/></svg></div>
+        <div>
+          <h2>Questions to sit with</h2>
+          <ol class="qs">
+            <li>What covenants did I make at baptism, and how did I do this week?</li>
+            <li>Who do I need to forgive?</li>
+            <li>What is one thing the Savior would have me change?</li>
+            <li>Am I willing to take His name upon me again?</li>
+            <li>Father, is there more?</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <h3>Quotes</h3>
+        <blockquote><p>"We are to remember in as personal a way as possible that Christ died from a heart broken by shouldering entirely alone the sins and sorrows of the whole human family."</p><cite>Elder Holland</cite></blockquote>
+        <blockquote><p>"Strive to think of His sacrifice as specific and unique to you."</p><cite>President Oaks</cite></blockquote>
+        <blockquote><p>"After I pray for forgiveness, I ask Heavenly Father, 'Father, is there more?'"</p><cite>Sister Marriott</cite></blockquote>
+        <blockquote><p>"You have not traveled beyond the reach of divine love."</p><cite>Elder Holland</cite></blockquote>
+      </div>
+      <div class="panel wander">
+        <h3>If your mind wanders</h3>
+        <p>Don't beat yourself up. Gently bring it back. A picture of Christ or closing your eyes helps reset.</p>
+      </div>
+      <div class="panel">
+        <p class="verse">"...remembering unto the Father my body which was laid down for you, and my blood which was shed for the remission of your sins."</p>
+        <p class="ref">D&amp;C 27:2</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script>
+{
+  const boxes=[...document.querySelectorAll('#checks input')];
+  const KEY='sacrament-checks';
+  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}};
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(boxes.map(b=>b.checked)))}catch(e){}};
+  const saved=load();
+  boxes.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener('change',save)});
+  document.getElementById('reset').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);save()});
+
+  const s=document.getElementById('scene');
+  const draw=()=>{
+    const W=s.clientWidth,H=s.clientHeight;
+    const cx=W/2,top=H*.52,tw=Math.min(W*.86,820);
+    const x0=cx-tw/2,x1=cx+tw/2;
+    const bw=Math.min(tw*.26,190),bh=bw*.16;
+    const tray=(x,kind)=>{
+      let inner='';
+      if(kind==='bread'){
+        for(let i=0;i<9;i++){const px=x-bw*.36+(i%5)*bw*.18+(i>4?bw*.09:0),py=top-bh*.95-(i>4?bh*.55:0);inner+=`<rect x="${px-bw*.06}" y="${py}" width="${bw*.12}" height="${bh*.55}" rx="3" fill="var(--bread)" opacity="${.75+(i%3)*.08}"/>`}
+      }else{
+        for(let r=0;r<2;r++)for(let i=0;i<7;i++){const px=x-bw*.36+i*bw*.12+(r?bw*.06:0),py=top-bh*.9-(r?bh*.5:0);inner+=`<path d="M${px-bw*.035} ${py} L${px+bw*.035} ${py} L${px+bw*.025} ${py+bh*.6} L${px-bw*.025} ${py+bh*.6}Z" fill="var(--water)" opacity=".55"/><rect x="${px-bw*.035}" y="${py}" width="${bw*.07}" height="2" fill="var(--water)" opacity=".85"/>`}
+      }
+      return `<ellipse cx="${x}" cy="${top+2}" rx="${bw*.55}" ry="${bh*.35}" fill="var(--ink)" opacity=".08"/>
+      <rect x="${x-bw/2}" y="${top-bh*.35}" width="${bw}" height="${bh*.5}" rx="${bh*.25}" fill="var(--soft)" opacity=".55"/>${inner}`;
+    };
+    let folds='';
+    for(let i=1;i<8;i++){const fx=x0+tw*i/8;folds+=`<path d="M${fx} ${top+8} Q${fx+6} ${H*.8} ${fx-4} ${H}" stroke="var(--line)" stroke-width="1.5" fill="none"/>`}
+    s.innerHTML=`<rect width="${W}" height="${H}" fill="var(--sky)"/>
+    <rect x="0" y="${top}" width="${W}" height="${H-top}" fill="color-mix(in srgb,var(--sky) 70%,var(--ink) 8%)"/>
+    <path d="M${x0} ${top} L${x1} ${top} L${x1+tw*.03} ${H} L${x0-tw*.03} ${H}Z" fill="var(--cloth)"/>
+    <rect x="${x0}" y="${top}" width="${tw}" height="8" fill="var(--bg)"/>
+    ${folds}
+    ${tray(cx-tw*.2,'bread')}${tray(cx+tw*.2,'water')}`;
+  };
+  const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+
+<script id="outlinks">document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&a.origin&&a.origin!==location.origin)a.target="_blank"},true)</script></body></html>
