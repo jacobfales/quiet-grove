@@ -156,17 +156,18 @@ h3.h{font-size:24px;margin-top:34px}
 .bklist li.done b{color:var(--acc)}
 .bklist span{color:var(--soft);font-size:15px}
 
-/* library */
-.lib{list-style:none;margin:4px 0 0;padding:0}
-.lib li{border-bottom:1px solid var(--line)}
-.lib a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;min-height:64px;padding:10px 0;text-decoration:none;color:inherit}
-.lib b{display:block;font:500 19px/1.25 var(--serif)}
-.lib small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
-.lib .chev{color:var(--soft)}
-.lib .chev svg{width:18px;height:18px;display:block}
-.lib .cov{width:40px;height:54px;border-radius:3px 6px 6px 3px;background:var(--c);box-shadow:inset 4px 0 0 rgba(0,0,0,.18);display:grid;place-items:center;color:rgba(255,255,255,.92);font:700 11px/1 "Source Sans 3",sans-serif;letter-spacing:.04em}
-.lib .ic{width:40px;display:grid;place-items:center;color:var(--acc)}
-.lib .ic svg{width:22px;height:22px}
+/* library (laid out like the Roman History app's "All pages") */
+.libg{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;margin-top:20px}
+@media(min-width:760px){.libg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.libg h3{font-size:20px;margin:0 0 10px;padding-bottom:6px;border-bottom:3px solid var(--c)}
+.libg h3 small{display:block;font:400 14px "Source Sans 3",sans-serif;color:var(--soft);margin-top:2px}
+.libg .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.libg a{display:flex;align-items:flex-start;gap:6px;text-decoration:none;color:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.libg a:active,.libg a:hover{border-color:var(--c)}
+.libg a span{flex:1;min-width:0}
+.libg b{display:block;font-size:16px;font-weight:600;line-height:1.25}
+.libg small{display:block;color:var(--soft);font-size:13px;line-height:1.3;margin-top:3px}
+.libg em{font-style:normal;color:var(--soft);font-size:15px}
 .libframe{display:block;width:100%;border:0;background:#fff;height:calc(100dvh - 53px - 63px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 @media(min-width:760px){.libframe{height:calc(100dvh - 53px)}}
 
@@ -203,7 +204,7 @@ h3.h{font-size:24px;margin-top:34px}
 .dmhead h3{font-size:22px}
 .dmhead span{color:var(--soft);font-size:15px;white-space:nowrap}
 </style>
-<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Religion"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){if(window.top!==window)return;const mine="1797792400";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Religion"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){if(window.top!==window)return;const mine="1797792689";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
 <body>
 <header class="top">
  <button class="back" id="back" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
@@ -319,6 +320,15 @@ h3.h{font-size:24px;margin-top:34px}
 <!-- BOOK -->
 <section data-view="book">
  <div class="wrap blk">
+  <p class="lab">Everything in one place</p>
+  <h2>Library</h2>
+  <div class="libg" id="libList"></div>
+ </div>
+</section>
+
+<!-- MY BOOK OF MORMON NOTES (opened from Library) -->
+<section data-view="bomnotes">
+ <div class="wrap blk">
   <p class="lab">Favorite book</p>
   <h2>The Book of Mormon, made simple</h2>
   <h3 class="h">The book in 8 lines</h3>
@@ -354,8 +364,6 @@ h3.h{font-size:24px;margin-top:34px}
   <h3 class="h">The 15 books</h3>
   <ul class="bklist" id="bkList"></ul>
   <p class="sub2" style="margin-top:22px">Maps, family trees and the full war steps are on the big study page: <a href="#lib-bom">open it</a>.</p>
-  <h3 class="h" id="libTop">All my study pages</h3>
-  <div id="libList"></div>
  </div>
 </section>
 </main>
@@ -365,7 +373,7 @@ h3.h{font-size:24px;margin-top:34px}
  <a href="#reading" data-tab="reading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5V18c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6zm0 0v13.5"/></svg>Reading</a>
  <a href="#lessons" data-tab="lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5" stroke-linecap="round"/></svg>Lessons</a>
  <a href="#sacrament" data-tab="sacrament"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 4h10l-1.5 7a3.5 3.5 0 01-7 0z"/><path d="M12 14.5V20M8.5 20h7" stroke-linecap="round"/></svg>Sacrament</a>
- <a href="#book" data-tab="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h11a1 1 0 011 1v16H7a2 2 0 01-2-2V5a2 2 0 011-2z"/><path d="M5 18a2 2 0 012-2h11" /></svg>Book</a>
+ <a href="#book" data-tab="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h11a1 1 0 011 1v16H7a2 2 0 01-2-2V5a2 2 0 011-2z"/><path d="M5 18a2 2 0 012-2h11" /></svg>Library</a>
 </nav>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div><div class="x"><button class="link" type="button" id="shX">Done</button></div><div id="shBody"></div></div></div>
@@ -394,8 +402,8 @@ h3.h{font-size:24px;margin-top:34px}
  <ul><li><b>En el nombre de Jesucristo, amén.</b></li></ul>
 </template>
 
-<script src="lessons.js?v=1797792400"></script>
-<script src="dm.js?v=1797792400"></script>
+<script src="lessons.js?v=1797792689"></script>
+<script src="dm.js?v=1797792689"></script>
 <script>
 {
 const $=id=>document.getElementById(id), all=(q,r=document)=>[...r.querySelectorAll(q)];
@@ -534,36 +542,42 @@ function loadSac(){const f=$('sacFrame');if(!f.src)f.src='sacrament.html'}
 
 /* ---- study pages (copies of my artifacts, in library/<id>/) ---- */
 const LIB=[
- {g:'Scriptures',items:[
-  {id:'bom',h:'Book of Mormon',t:'Book of Mormon Made Simple',s:'Maps, family trees, the wars step by step',cov:'BoM',c:'#2f5f8a'},
-  {id:'ot',h:'Old Testament',t:'Old Testament: Israel Through Time',s:'17 maps: who ruled Israel\'s land, Abraham on',cov:'OT',c:'#8a5a2b'},
-  {id:'nt',h:'New Testament',t:'New Testament Made Simple',s:'Maps, timeline, Paul\'s journeys, who\'s who',cov:'NT',c:'#9c3b3b'}]},
- {g:'Acts and Paul',items:[
-  {id:'acts-steps',t:'Acts Step by Step',s:'12 scenes, map plus what happened'},
-  {id:'acts-follow',t:'Acts Follow-Along',s:'Who\'s who and scriptures to tick off'},
+ {g:'Scriptures',c:'#b5832f',items:[
+  {id:'bom',h:'Book of Mormon',t:'Book of Mormon',s:'Maps, family trees, the wars'},
+  {id:'ot',h:'Old Testament',t:'Old Testament',s:'Israel Through Time: 17 maps'},
+  {id:'nt',h:'New Testament',t:'New Testament',s:'Maps, timeline, Paul\'s journeys'},
+  {href:'#bomnotes',t:'My BoM notes',s:'8 lines, the wars, 15 books'}]},
+ {g:'Commentaries',sub:'What the scholars say',c:'#2f6d9c',items:[
+  {url:'https://followhim.co/',t:'followHIM',s:'Hank Smith + John Bytheway'},
+  {url:'https://www.youtube.com/@hankrsmith/videos',t:'Hank Smith videos',s:'His BYU lectures'},
+  {url:'https://scripturecentral.org/knowhy',t:'KnoWhy',s:'Scripture Central, short answers'},
+  {url:'https://bookofmormon.online/',t:'John W. Welch',s:'BoM verse by verse'},
+  {url:'https://rsc.byu.edu/',t:'BYU Religious Studies',s:'Articles by professors'},
+  {url:'https://taylorhalverson.com/',t:'Taylor Halverson',s:'BYU scholar\'s blog'}]},
+ {g:'Acts and Paul',c:'#a54d4d',items:[
+  {id:'acts-steps',t:'Acts Step by Step',s:'12 scenes with maps'},
+  {id:'acts-follow',t:'Acts Follow-Along',s:'Who\'s who, key verses'},
   {id:'acts-map',t:'Acts Map',s:'The 12 scenes on real maps'},
-  {id:'apostles',t:'The Twelve Apostles',s:'Who each was, his stories, how he died'},
+  {id:'apostles',t:'The Twelve Apostles',s:'Who each one was'},
   {id:'paul',t:'Paul\'s 13 Letters',s:'To who, why, main idea'}]},
- {g:'Religion 250 class',items:[
+ {g:'Religion 250 class',c:'#2a7f62',items:[
   {id:'r250-guide',t:'Study Guide',s:'Midterm 2'},
-  {id:'r250-cheat',t:'Final Cheat Sheet',s:'Religion 250'},
-  {id:'r250-final',t:'Practice Final',s:'Religion 250'},
-  {id:'r250-mid2',t:'Midterm 2 Practice Test',s:'Religion 250'},
-  {id:'paul-test',t:'Paul\'s Letters Practice Test',s:'Religion 250'}]},
- {g:'Sunday and lessons',items:[
-  {id:'sac-focus',t:'Sacrament Focus',s:'Before, during the bread, during the water'},
-  {id:'lecciones',t:'Mis Lecciones',s:'Working on now, got it down'}]}];
-const LIBBY={};LIB.forEach(g=>g.items.forEach(x=>LIBBY[x.id]=x));
-const DOC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6" stroke-linecap="round"/></svg>';
+  {id:'r250-cheat',t:'Final Cheat Sheet',s:'The final'},
+  {id:'r250-final',t:'Practice Final',s:'The final'},
+  {id:'r250-mid2',t:'Midterm 2 Practice Test',s:'Midterm 2'},
+  {id:'paul-test',t:'Paul\'s Letters Test',s:'Practice test'}]},
+ {g:'Sunday and lessons',c:'#6d5aa6',items:[
+  {id:'sac-focus',t:'Sacrament Focus',s:'Bread, water, after'},
+  {id:'lecciones',t:'Mis Lecciones',s:'Working on, got it down'}]}];
+const LIBBY={};LIB.forEach(g=>g.items.forEach(x=>{if(x.id)LIBBY[x.id]=x}));
 function renderLib(){
- const chev='<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></span>';
- $('libList').innerHTML=LIB.map(g=>`<p class="lab" style="margin-top:22px">${esc(g.g)}</p><ul class="lib">${g.items.map(x=>
-  `<li><a href="#lib-${x.id}">${x.cov?`<span class="cov" style="--c:${x.c}">${x.cov}</span>`:`<span class="ic">${DOC}</span>`}<span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span>${chev}</a></li>`).join('')}</ul>`).join('');
+ $('libList').innerHTML=LIB.map(g=>`<div style="--c:${g.c}"><h3>${esc(g.g)}${g.sub?`<small>${esc(g.sub)}</small>`:''}</h3><div class="cards">${g.items.map(x=>
+  `<a href="${x.url?esc(x.url):x.href||'#lib-'+x.id}"${x.url?' target="_blank" rel="noopener"':''}><span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span>${x.url?'<em aria-hidden="true">↗</em>':''}</a>`).join('')}</div></div>`).join('');
 }
 function openLib(x){const f=$('libFrame'),u='library/'+x.id+'/index.html';if(f.dataset.u!==u){f.dataset.u=u;f.src=u}}
 
 /* ---- router ---- */
-const TITLES={today:'Today',reading:'Reading',lessons:'Lessons',sacrament:'Sacrament',book:'Book'};
+const TITLES={today:'Today',reading:'Reading',lessons:'Lessons',sacrament:'Sacrament',book:'Library',bomnotes:'My notes'};
 const SEG={reading:'today','reading-all':'all','reading-dm':'dm'};
 function showSeg(sg){all('[data-pane]').forEach(x=>x.classList.toggle('on',x.dataset.pane===sg));all('.seg a').forEach(a=>a.setAttribute('aria-selected',a.dataset.seg===sg))}
 let lastLessonHash='#lessons';
@@ -581,15 +595,15 @@ function route(){
  }else{if(view==='lessons'){renderTiles();$('lessonsHome').hidden=false}$('ttl').textContent=TITLES[view]}
  if(view==='sacrament')loadSac();
  if(view==='reading'&&!editing)$('rDate').value=$('rDate').value||ymd(new Date());
+ if(view==='bomnotes')sub=true;
  document.body.classList.toggle('sub',sub);
  all('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===view));
- const tab=view==='libview'?'book':view;
+ const tab=view==='libview'||view==='bomnotes'?'book':view;
  all('nav.tabs a').forEach(a=>{if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- if(view==='book'&&backToLib){backToLib=false;$('libTop').scrollIntoView({block:'start'})}else scrollTo(0,0);
+ scrollTo(0,0);
 }
-let backToLib=false;
 $('back').addEventListener('click',()=>{const h=location.hash.slice(1),m=h.match(/^(l1|l2|l3|fe|es)-\d+$/);
- if(/^lib-/.test(h)){backToLib=true;location.hash='book';return}
+ if(/^lib-|^bomnotes$/.test(h)){location.hash='book';return}
  location.hash=m?m[1]:'lessons'});
 addEventListener('hashchange',route);
 
