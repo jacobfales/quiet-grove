@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Religion</title>
+<meta name="claude:search" content="A personal gospel study app. Track daily Book of Mormon chapters with a notebook, practice missionary lessons point by point, keep a sacrament meeting journal, and read a simple guide to the Book of Mormon. Clean white scripture-app look with serif reading text and a bottom tab bar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10161d);--ink:light-dark(#18222d,#e9eef3);--soft:light-dark(#5b6773,#a9b5c1);--line:light-dark(#e3e7eb,#26323d);
+--panel:light-dark(#f4f6f8,#17202a);--acc:light-dark(#1f6aa5,#82b8db);--gold:light-dark(#a8742f,#dcaa68);
+--bar:light-dark(rgba(255,255,255,.92),rgba(16,22,29,.92));
+--sky1:light-dark(#cfe3f2,#0d1824);--sky2:light-dark(#fbe7cf,#1d2c3b);--sun:light-dark(#f2b45c,#f3e6c4);
+--m1:light-dark(#b9cddd,#24384a);--m2:light-dark(#8eaac0,#1a2b3a);--m3:light-dark(#5f7f97,#121f2b);--chapel:light-dark(#ffffff,#d9e2ea);
+--serif:Newsreader,"Iowan Old Style",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.08;margin:0}
+p{margin:0}
+
+/* top + tabs */
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;min-height:52px;padding:calc(env(safe-area-inset-top,0px) + 8px) max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));background:var(--bar);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top b{font:600 20px/1 var(--serif);margin-right:auto}
+.top span{font-size:15px;color:var(--soft)}
+.back{display:none;align-items:center;gap:4px;border:0;background:none;color:var(--acc);font-weight:600;font-size:17px;min-height:44px;padding:0 6px 0 0}
+.back svg{width:20px;height:20px}
+body.sub .back{display:inline-flex}
+nav.tabs{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:4px max(6px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 4px) max(6px,env(safe-area-inset-left,0px));background:var(--bar);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+nav.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;text-decoration:none;color:var(--soft);font-size:12.5px;font-weight:600;border-radius:12px}
+nav.tabs a[aria-current=page]{color:var(--acc)}
+nav.tabs svg{width:24px;height:24px}
+@media(min-width:760px){nav.tabs{left:50%;right:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);transform:translateX(-50%);gap:4px;padding:6px;border:1px solid var(--line);border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.12)}nav.tabs a{flex:none;min-width:92px;padding:6px 14px;border-radius:999px}nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}}
+main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+section[data-view]{display:none}
+section[data-view].on{display:block}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left,0px)) 0 max(18px,env(safe-area-inset-right,0px))}
+.blk{padding-top:26px}
+.lab{font-size:14px;font-weight:600;color:var(--soft);margin:0 0 4px}
+h2{font-size:clamp(28px,4.5vw,36px)}
+.sub2{color:var(--soft);margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
+:root[data-theme=dark] .btn,.btn{color:light-dark(#fff,#0e1a24)}
+.ghost{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-weight:600;font-size:16px;color:var(--ink);text-decoration:none}
+.link{border:0;background:none;color:var(--acc);font-weight:600;font-size:16px;min-height:44px;padding:0}
+
+/* hero */
+.hero{position:relative;height:clamp(250px,44vh,380px);overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2))}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .say{position:absolute;left:0;right:0;top:0;padding-top:22px}
+.say .lab{color:light-dark(#3d4d5a,#b9c6d2)}
+.say h1{font-size:clamp(36px,7vw,52px);color:light-dark(#14202b,#f2f5f8)}
+.say p{margin-top:8px;font-size:17px;color:light-dark(#2c3a46,#c9d4de);max-width:34ch}
+.say .btn{margin-top:16px}
+
+/* rows */
+.rows{list-style:none;margin:6px 0 0;padding:0}
+.rows li{border-bottom:1px solid var(--line)}
+.rows a,.rows button.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;width:100%;min-height:68px;padding:12px 0;border:0;background:none;text-align:left;text-decoration:none;color:inherit}
+.rows .k{font-size:14px;color:var(--soft);font-weight:600}
+.rows .v{font:500 20px/1.25 var(--serif)}
+.rows .chev{grid-row:1/3;grid-column:2;color:var(--soft)}
+.rows .chev svg{width:18px;height:18px;display:block}
+
+/* reading */
+.big{display:flex;align-items:baseline;gap:10px;margin-top:14px}
+.big b{font:600 56px/1 var(--serif)}
+.big span{color:var(--soft)}
+.books{display:flex;gap:2px;height:12px;margin-top:14px;border-radius:6px;overflow:hidden}
+.books i{display:block;background:var(--line);position:relative}
+.books i u{position:absolute;inset:0 auto 0 0;background:var(--acc)}
+.bknames{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:6px}
+.next{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.next h3{font-size:30px}
+form .f{margin-top:16px}
+label.l{display:block;font-weight:600;margin-bottom:6px}
+textarea,input[type=text],input[type=date]{display:block;width:100%;font-size:17px;background:var(--bg);border:1px solid color-mix(in srgb,var(--soft) 60%,transparent);border-radius:12px;padding:12px 14px}
+textarea{min-height:84px;resize:vertical;line-height:1.5}
+input[type=date]{min-height:48px;width:auto}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.rules{margin:12px 0 0;padding-left:1.1em;color:var(--soft)}
+.rules li{padding:3px 0}
+.note{padding:16px 0;border-bottom:1px solid var(--line)}
+.note h4{margin:0;font:600 21px/1.2 var(--serif);display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.note h4 span{font:400 15px "Source Sans 3",sans-serif;color:var(--soft)}
+.note p{margin-top:6px}
+.note .who{font-size:14px;font-weight:600;color:var(--soft);display:block}
+.note .acts{margin-top:4px;gap:20px}
+.empty{color:var(--soft);padding:18px 0}
+
+/* lessons */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:18px}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:178px;padding:18px;border-radius:22px;background:var(--c);color:#fff;text-decoration:none;overflow:hidden}
+.tile svg{position:absolute;right:-6px;top:-6px;width:130px;height:130px;opacity:.28}
+.tile small{font-size:14px;font-weight:600;opacity:.9}
+.tile b{font:600 27px/1.1 var(--serif);margin-top:2px}
+.tile span{font-size:15px;opacity:.92;margin-top:4px}
+.tile .pb{height:5px;border-radius:5px;background:rgba(255,255,255,.3);margin-top:12px;overflow:hidden}
+.tile .pb i{display:block;height:100%;background:#fff}
+.cont{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.cont b{display:block;font:500 20px/1.2 var(--serif)}
+.lhero{padding:26px 0 22px;background:var(--c);color:#fff}
+.lhero h2{color:#fff}
+.lhero p{opacity:.92;margin-top:6px}
+.lhero .pb{height:6px;border-radius:6px;background:rgba(255,255,255,.3);margin-top:16px;overflow:hidden;max-width:420px}
+.lhero .pb i{display:block;height:100%;background:#fff}
+.lhero .btn{background:#fff;color:#1b2530;margin-top:18px}
+.secs{list-style:none;margin:8px 0 0;padding:0}
+.secs a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:68px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.secs .n{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:700;background:color-mix(in srgb,var(--c) 16%,var(--bg));color:var(--c)}
+.secs .n.ok{background:var(--c);color:#fff}
+.secs b{font:500 19px/1.2 var(--serif)}
+.secs small{display:block;color:var(--soft);font-size:14px}
+.prog{display:flex;gap:4px;margin-top:18px}
+.prog i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.prog i.on{background:var(--c)}
+.prog i.ok{background:color-mix(in srgb,var(--c) 45%,var(--line))}
+.stitle{margin-top:16px}
+.stitle small{color:var(--c);font-weight:700;font-size:14px}
+.try{margin-top:18px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--soft)}
+.try b{display:block;color:var(--ink);font:500 22px/1.25 var(--serif);margin-bottom:4px}
+.pts{margin:14px 0 0;padding:0;list-style:none;counter-reset:p}
+.pts li{counter-increment:p;position:relative;padding:12px 0 12px 38px;border-bottom:1px solid var(--line);font:400 19px/1.5 var(--serif)}
+.pts li::before{content:counter(p);position:absolute;left:0;top:14px;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--c) 15%,var(--bg));color:var(--c);font:700 14px/26px "Source Sans 3",sans-serif;text-align:center}
+.pts blockquote{margin:10px 0 0;padding:10px 0 2px 14px;border-left:3px solid var(--c);font-style:italic;color:var(--ink)}
+.pts cite{display:block;font:600 14px "Source Sans 3",sans-serif;font-style:normal;color:var(--c);margin-bottom:2px}
+.snav{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.snav .btn{margin-left:auto;background:var(--c)}
+.know[aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c)}
+
+/* sacrament + book */
+.frame{display:block;width:100%;border:0;height:calc(100dvh - 53px - 63px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+@media(min-width:760px){.frame{height:calc(100dvh - 53px)}}
+.prow{display:flex;flex-wrap:wrap;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line);max-width:760px;margin:0 auto}
+.eight{margin:14px 0 0;padding:0;list-style:none}
+.eight li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.eight b{font:600 16px/1.4 var(--serif);color:var(--gold)}
+.eight span{font:400 18px/1.45 var(--serif)}
+h3.h{font-size:24px;margin-top:34px}
+.trip{margin:10px 0 0;padding-left:1.1em}
+.trip li{padding:6px 0}
+.wars{margin:10px 0 0;padding:0;list-style:none}
+.wars li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.wars span{color:var(--soft);white-space:nowrap}
+.bklist{margin:10px 0 0;padding:0;list-style:none;columns:2;column-gap:28px}
+.bklist li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.bklist li.done b{color:var(--acc)}
+.bklist span{color:var(--soft);font-size:15px}
+
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:40;display:none;background:rgba(10,16,22,.45)}
+.sheet.on{display:block}
+.sheet>div{position:absolute;left:0;right:0;bottom:0;max-height:88dvh;overflow:auto;background:var(--bg);border-radius:20px 20px 0 0;padding:10px max(18px,env(safe-area-inset-left,0px)) calc(28px + env(safe-area-inset-bottom,0px))}
+@media(min-width:760px){.sheet>div{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(640px,92vw);border-radius:20px;max-height:86dvh}}
+.sheet .x{display:flex;justify-content:flex-end}
+.sheet h3{font-size:28px;margin-bottom:6px}
+.sheet h4{font:600 20px/1.2 var(--serif);margin:22px 0 6px}
+.sheet ul{margin:6px 0 0;padding-left:1.1em}
+.sheet li{padding:3px 0}
+.pray{font:400 19px/1.5 var(--serif);padding:14px 0;border-top:1px solid var(--line)}
+.pray mark{background:color-mix(in srgb,var(--gold) 26%,transparent);color:inherit;border-radius:3px;padding:0 2px}
+.pray small{display:block;font:600 14px "Source Sans 3",sans-serif;color:var(--soft);margin-top:6px}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;display:none;align-items:center;gap:14px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600}
+.toast.on{display:flex}
+.toast button{border:0;background:none;color:inherit;text-decoration:underline;font-weight:700;min-height:36px}
+@media(prefers-reduced-motion:no-preference){section[data-view].on{animation:fade .18s ease-out}@keyframes fade{from{opacity:.4}to{opacity:1}}}
+</style>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Religion"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){if(window.top!==window)return;const mine="1797791217";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
+<body>
+<header class="top">
+ <button class="back" id="back" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+ <b id="ttl">Today</b><span id="date"></span>
+</header>
+
+<main>
+<!-- TODAY -->
+<section data-view="today">
+ <div class="hero">
+  <svg id="scene" viewBox="0 0 800 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+   <circle cx="560" cy="250" r="70" fill="var(--sun)" opacity=".95"/>
+   <path d="M0 260 L120 200 L210 238 L330 170 L450 230 L560 190 L680 240 L800 205 V380 H0Z" fill="var(--m1)"/>
+   <path d="M0 300 L90 268 L200 292 L300 255 L420 296 L540 262 L660 300 L800 270 V380 H0Z" fill="var(--m2)"/>
+   <path d="M0 336 C160 318 300 344 420 330 S680 312 800 326 V380 H0Z" fill="var(--m3)"/>
+   <g fill="var(--chapel)">
+    <rect x="618" y="292" width="92" height="40"/>
+    <path d="M610 294 L664 266 L718 294Z"/>
+    <rect x="652" y="252" width="16" height="44"/>
+    <path d="M652 254 L660 214 L668 254Z"/>
+   </g>
+   <g fill="var(--m3)"><rect x="632" y="304" width="10" height="16" rx="5"/><rect x="655" y="304" width="10" height="16" rx="5"/><rect x="678" y="304" width="10" height="16" rx="5"/></g>
+  </svg>
+  <div class="say"><div class="wrap">
+   <p class="lab" id="hLab">Today's chapter</p>
+   <h1 id="hCh">1 Nefi 1</h1>
+   <p id="hSub">One chapter together, out loud. One verse counts.</p>
+   <a class="btn" href="#reading" id="hGo">We read it</a>
+  </div></div>
+ </div>
+ <div class="wrap">
+  <ul class="rows" id="todayRows"></ul>
+ </div>
+</section>
+
+<!-- READING -->
+<section data-view="reading">
+ <div class="wrap blk">
+  <p class="lab">Book of Mormon</p>
+  <h2>Chapter by chapter</h2>
+  <div class="big"><b id="rDone">0</b><span>of 239 chapters</span></div>
+  <div class="books" id="books" aria-hidden="true"></div>
+  <div class="bknames"><span>1 Nefi</span><span>Alma</span><span>Moroni</span></div>
+
+  <div class="next">
+   <p class="lab" id="rNextLab">Next chapter</p>
+   <h3 id="rNext">1 Nefi 1</h3>
+   <form id="rForm" autocomplete="off">
+    <div class="f"><label class="l" for="rDate">Date</label><input type="date" id="rDate"></div>
+    <div class="f"><label class="l" for="rJ">Jacob: what stood out</label><textarea id="rJ" placeholder="Lo que me llamó la atención fue..."></textarea></div>
+    <div class="f"><label class="l" for="rS">Sydney: what stood out</label><textarea id="rS" placeholder="Optional"></textarea></div>
+    <div class="f"><label class="l" for="rQ">Questions</label><textarea id="rQ" placeholder="Anything we didn't understand"></textarea></div>
+    <div class="acts"><button class="btn" type="submit" id="rSave">Save chapter</button><button class="link" type="button" id="rCancel" hidden>Cancel edit</button></div>
+   </form>
+   <ul class="rules">
+    <li>One verse counts as a full day.</li>
+    <li>Never miss twice in a row.</li>
+    <li>No catching up. Start from today.</li>
+   </ul>
+  </div>
+
+  <h3 class="h">Notebook</h3>
+  <div id="notes"></div>
+
+  <h3 class="h">Backup</h3>
+  <p class="sub2">Everything saves on this phone. Copy a backup now and then and keep it in Notes.</p>
+  <div class="acts"><button class="ghost" type="button" id="bkCopy">Copy backup</button><button class="ghost" type="button" id="bkLoad">Restore</button></div>
+  <div id="bkBox" hidden><div class="f"><label class="l" for="bkText">Paste a backup</label><textarea id="bkText"></textarea></div><div class="acts"><button class="btn" type="button" id="bkGo">Restore it</button></div></div>
+ </div>
+</section>
+
+<!-- LESSONS -->
+<section data-view="lessons">
+ <div class="wrap blk" id="lessonsHome">
+  <p class="lab">Missionary lessons</p>
+  <h2>Say it, then check</h2>
+  <p class="sub2">Short version. Try each part from memory first, then open the points.</p>
+  <a class="cont" id="lCont" href="#l1-1"><div><span class="lab">Pick up here</span><b id="lContT">Lesson 1 · Introducción</b></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></a>
+  <div class="tiles" id="tiles"></div>
+ </div>
+ <div id="lessonPage"></div>
+ <div id="sectionPage"></div>
+</section>
+
+<!-- SACRAMENT -->
+<section data-view="sacrament">
+ <div class="prow"><button class="ghost" type="button" data-sheet="prayers">Sacrament prayers</button><button class="ghost" type="button" data-sheet="pray">Praying in Spanish</button></div>
+ <iframe class="frame" id="sacFrame" title="Sacrament journal" loading="lazy"></iframe>
+</section>
+
+<!-- BOOK -->
+<section data-view="book">
+ <div class="wrap blk">
+  <p class="lab">Favorite book</p>
+  <h2>The Book of Mormon, made simple</h2>
+  <h3 class="h">The book in 8 lines</h3>
+  <ul class="eight">
+   <li><b>600 BC</b><span>Lehi takes his family out of Jerusalem right before Babylon destroys it.</span></li>
+   <li><b>8 years</b><span>They walk across Arabia, build a ship, and sail to the promised land.</span></li>
+   <li><b>The split</b><span>Nephites follow Nephi, Lamanites follow Laman. They fight for about 1,000 years.</span></li>
+   <li><b>The cycle</b><span>Righteous, rich, proud, wicked, humbled, righteous again.</span></li>
+   <li><b>Prophets</b><span>They keep warning, and missionaries convert thousands of Lamanites.</span></li>
+   <li><b>AD 34</b><span>The resurrected Jesus visits them. About 200 years of peace.</span></li>
+   <li><b>AD 385</b><span>Pride comes back. The Nephites are wiped out at Cumorah.</span></li>
+   <li><b>1829</b><span>Mormon and Moroni put it on gold plates. Joseph Smith translates them.</span></li>
+  </ul>
+  <h3 class="h">Things that trip me up</h3>
+  <ul class="trip">
+   <li><b>Narrators.</b> Nephi to Omni write in first person. Mosiah to Mormon is Mormon summarizing. Moroni finishes it and adds Ether.</li>
+   <li><b>Mosiah flashback.</b> Chapters 1–8 are up north, 9–24 jump back 80 years down south, then 25 catches up.</li>
+   <li><b>Sons of Mosiah</b> (Alma 17–27) is another flashback. Ammon goes to Lamoni, Aaron to the great king, then the converts bury their swords.</li>
+   <li><b>Ether is out of order.</b> The Jaredites lived before Lehi.</li>
+   <li><b>Same names.</b> Nephi ×4, Alma ×2, Moroni ×2, Helaman ×3, Lehi ×3, Mosiah ×2, Ammon ×2.</li>
+  </ul>
+  <h3 class="h">The wars, in order</h3>
+  <ul class="wars">
+   <li>Amlici's war<span>87 BC</span></li>
+   <li>Ammonihah destroyed<span>81 BC</span></li>
+   <li>The big war: Moroni, Teancum, Helaman and the 2,000<span>74–61 BC</span></li>
+   <li>Coriantumr takes Zarahemla<span>51 BC</span></li>
+   <li>Half the land lost<span>35–30 BC</span></li>
+   <li>The Gadianton war<span>AD 16–22</span></li>
+   <li>The final wars, Cumorah<span>AD 322–385</span></li>
+   <li>The Jaredite wars<span>Ether 13–15</span></li>
+  </ul>
+  <h3 class="h">The 15 books</h3>
+  <ul class="bklist" id="bkList"></ul>
+  <p class="sub2" style="margin-top:22px">Maps, family trees and the full war steps are on the big study page: <a href="https://claude.ai/artifact/FMtMmXDVbgA5rKfGTWjWvf">open it</a>.</p>
+ </div>
+</section>
+</main>
+
+<nav class="tabs" aria-label="Sections">
+ <a href="#today" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M6 18a6 6 0 0112 0M12 5v3M5.6 9.6l2 2M18.4 9.6l-2 2"/></svg>Today</a>
+ <a href="#reading" data-tab="reading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5V18c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6zm0 0v13.5"/></svg>Reading</a>
+ <a href="#lessons" data-tab="lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5" stroke-linecap="round"/></svg>Lessons</a>
+ <a href="#sacrament" data-tab="sacrament"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 4h10l-1.5 7a3.5 3.5 0 01-7 0z"/><path d="M12 14.5V20M8.5 20h7" stroke-linecap="round"/></svg>Sacrament</a>
+ <a href="#book" data-tab="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h11a1 1 0 011 1v16H7a2 2 0 01-2-2V5a2 2 0 011-2z"/><path d="M5 18a2 2 0 012-2h11" /></svg>Book</a>
+</nav>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div><div class="x"><button class="link" type="button" id="shX">Done</button></div><div id="shBody"></div></div></div>
+<div class="toast" id="toast" role="status"><span id="toastT"></span><button type="button" id="toastU">Undo</button></div>
+
+<template id="t-prayers">
+ <h3 id="shT">Sacrament prayers</h3>
+ <p class="sub2">Moroni 4–5 and D&amp;C 20. Both use "te pedimos que" plus the wish form.</p>
+ <h4>El pan</h4>
+ <p class="pray">Oh Dios, Padre Eterno, en el nombre de Jesucristo, tu Hijo, <mark>te pedimos que bendigas y santifiques</mark> este pan para las almas de todos los que participen de él, para que lo coman en memoria del cuerpo de tu Hijo, y testifiquen ante ti, oh Dios, Padre Eterno, que están dispuestos a tomar sobre sí el nombre de tu Hijo, y a recordarle siempre, y a guardar sus mandamientos que él les ha dado, para que siempre puedan tener su Espíritu consigo. Amén.<small>Moroni 4:3</small></p>
+ <h4>El agua</h4>
+ <p class="pray">Oh Dios, Padre Eterno, en el nombre de Jesucristo, tu Hijo, <mark>te pedimos que bendigas y santifiques</mark> esta agua para las almas de todos los que la beban, para que lo hagan en memoria de la sangre de tu Hijo, que por ellos se derramó; para que testifiquen ante ti, oh Dios, Padre Eterno, que siempre se acuerdan de él, para que puedan tener su Espíritu consigo. Amén.<small>Moroni 5:2, with water as in D&amp;C 27:2</small></p>
+</template>
+
+<template id="t-pray">
+ <h3 id="shT">Praying in Spanish</h3>
+ <h4>Which one do I use?</h4>
+ <ul><li>Thanking God: <b>Form 1</b></li><li>Asking God: <b>Form 2</b></li><li>Asking with "que", "para que" or "no": <b>Form 3</b></li></ul>
+ <h4>Form 1 · Plain (thanking)</h4>
+ <ul><li><b>Te damos gracias por...</b> We thank you for...</li><li><b>Tú nos amas.</b> You love us.</li><li>Remember: just say what's true.</li></ul>
+ <h4>Form 2 · Command (asking)</h4>
+ <ul><li>ayudas, drop the <b>-s</b>: ayuda, add <b>nos</b>: <b>ayúdanos</b></li><li><b>Perdónanos. Guíanos. Bendice a mi familia.</b></li><li>Remember: drop the "s", stick on "nos".</li></ul>
+ <h4>Form 3 · Wish (with "que", "para que", "no")</h4>
+ <ul><li>ayudas, flip the vowel <b>a ↔ e</b>: <b>que nos ayudes</b></li><li><b>Te pedimos que nos bendigas.</b> We ask that you bless us.</li><li><b>para que podamos aprender</b> so that we can learn</li><li><b>No nos dejes.</b> Don't leave us.</li><li>Remember: "que", "para que" or "no" flips the vowel.</li></ul>
+ <h4>Ending</h4>
+ <ul><li><b>En el nombre de Jesucristo, amén.</b></li></ul>
+</template>
+
+<script src="lessons.js?v=1797791217"></script>
+<script>
+{
+const $=id=>document.getElementById(id), all=(q,r=document)=>[...r.querySelectorAll(q)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const nice=s=>parse(s).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const L=window.LESSONS||[];
+
+/* ---- storage (this device) ---- */
+const KEY='religion-app-v1';
+let S={readings:{},known:{}};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object')S={readings:o.readings||{},known:o.known||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save on this device')}};
+
+/* ---- Book of Mormon chapters ---- */
+const BOOKS=[["1 Nefi",22],["2 Nefi",33],["Jacob",7],["Enós",1],["Jarom",1],["Omni",1],["Palabras de Mormón",1],["Mosíah",29],["Alma",63],["Helamán",16],["3 Nefi",30],["4 Nefi",1],["Mormón",9],["Éter",15],["Moroni",10]];
+const CH=[];BOOKS.forEach(([b,n],bi)=>{for(let c=1;c<=n;c++)CH.push({name:n===1?b:b+' '+c,b:bi})});
+const readIdx=()=>Object.keys(S.readings).map(Number).filter(i=>i>=1&&i<=239);
+const nextIdx=()=>{const r=readIdx();return r.length?Math.max(...r)+1:1};
+
+/* ---- toast with undo ---- */
+let undoFn=null,tt=0;
+function toast(t,undo){$('toastT').textContent=t;undoFn=undo||null;$('toastU').hidden=!undo;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),undo?6000:2500)}
+$('toastU').addEventListener('click',()=>{if(undoFn)undoFn();undoFn=null;$('toast').classList.remove('on')});
+
+/* ---- sheets ---- */
+function sheet(id){$('shBody').innerHTML='';$('shBody').append($('t-'+id).content.cloneNode(true));$('sheet').classList.add('on');$('shX').focus()}
+$('shX').addEventListener('click',()=>$('sheet').classList.remove('on'));
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')$('sheet').classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('sheet').classList.remove('on')});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sheet]');if(b)sheet(b.dataset.sheet)});
+
+/* ---- lessons helpers ---- */
+const secId=(l,i)=>l.id+'-'+(i+1);
+const knownCount=l=>l.s.filter((_,i)=>S.known[secId(l,i)]).length;
+const firstOpen=()=>{for(const l of L)for(let i=0;i<l.s.length;i++)if(!S.known[secId(l,i)])return[l,i];return[L[0],0]};
+const ICON={l1:'<circle cx="60" cy="70" r="26" fill="#fff"/><path d="M60 20v14M60 106v14M10 70h14M96 70h14M25 35l10 10M95 35L85 45" stroke="#fff" stroke-width="8" stroke-linecap="round"/>',
+ l2:'<circle cx="30" cy="40" r="8" fill="#fff"/><path d="M78 26a22 22 0 100 44 18 18 0 010-44z" fill="#fff"/><circle cx="70" cy="100" r="18" fill="#fff"/>',
+ l3:'<path d="M10 60c15-12 30-12 45 0s30 12 45 0M10 85c15-12 30-12 45 0s30 12 45 0" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/>',
+ fe:'<path d="M60 110V60" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M60 64c-24 0-34-18-34-34 22 0 34 12 34 34zM60 74c18 0 30-14 30-30-18 0-30 10-30 30z" fill="#fff"/>',
+ es:'<path d="M60 36c-12-8-28-10-44-6v66c16-4 32-2 44 6 12-8 28-10 44-6V30c-16-4-32-2-44 6z" fill="#fff"/>'};
+
+/* ---- render: today ---- */
+function renderToday(){
+ const n=nextIdx(),done=readIdx().length;
+ $('hLab').textContent=n>239?'Book of Mormon':'Today\'s chapter';
+ $('hCh').textContent=n>239?'Finished':CH[n-1].name;
+ $('hSub').textContent=n>239?'All 239 chapters. Start again whenever you want.':'One chapter together, out loud. One verse counts.';
+ const [fl,fi]=firstOpen();
+ const rows=[
+  ['#'+secId(fl,fi),'Lesson to practice',fl.n+' · '+fl.s[fi].t],
+  ['#reading','Book of Mormon',done+' of 239 chapters'],
+  ['#sacrament','Sunday','Sacrament journal'],
+  ['sheet:pray','Praying in Spanish','The 3 forms'],
+  ['sheet:prayers','Sacrament prayers','El pan y el agua']];
+ const chev='<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></span>';
+ $('todayRows').innerHTML=rows.map(([h,k,v])=>h.startsWith('sheet:')
+  ?`<li><button class="r" type="button" data-sheet="${h.slice(6)}"><span class="k">${esc(k)}</span>${chev}<span class="v">${esc(v)}</span></button></li>`
+  :`<li><a href="${h}"><span class="k">${esc(k)}</span>${chev}<span class="v">${esc(v)}</span></a></li>`).join('');
+}
+
+/* ---- render: reading ---- */
+let editing=0;
+function renderReading(){
+ const r=readIdx(),n=nextIdx(),set=new Set(r);
+ $('rDone').textContent=r.length;
+ let at=0;$('books').innerHTML=BOOKS.map(([b,c])=>{let k=0;for(let i=1;i<=c;i++)if(set.has(at+i))k++;at+=c;return `<i style="flex:${c}"><u style="width:${(k/c*100).toFixed(1)}%"></u></i>`}).join('');
+ if(!editing){$('rNextLab').textContent=n>239?'Done':'Next chapter';$('rNext').textContent=n>239?'You finished the book':CH[n-1].name;$('rSave').disabled=n>239}
+ const list=r.sort((a,b)=>b-a);
+ $('notes').innerHTML=list.length?list.map(i=>{const x=S.readings[i]||{};
+  const ps=[['Jacob',x.j],['Sydney',x.s],['Questions',x.q]].filter(p=>p[1]).map(([w,t])=>`<p><span class="who">${w}</span>${esc(t)}</p>`).join('');
+  return `<div class="note"><h4>${esc(CH[i-1].name)}<span>${x.date?esc(nice(x.date)):''}</span></h4>${ps}<div class="acts"><button class="link" type="button" data-edit="${i}">Edit</button><button class="link" type="button" data-del="${i}" style="color:var(--soft)">Delete</button></div></div>`}).join('')
+  :'<p class="empty">Nothing yet. After you read, write one line each and save it.</p>';
+ let a2=0;$('bkList').innerHTML=BOOKS.map(([b,c])=>{let k=0;for(let i=1;i<=c;i++)if(set.has(a2+i))k++;a2+=c;return `<li class="${k===c?'done':''}"><b>${esc(b)}</b><span>${k}/${c}</span></li>`}).join('');
+}
+function resetForm(){editing=0;['rJ','rS','rQ'].forEach(i=>$(i).value='');$('rDate').value=ymd(new Date());$('rCancel').hidden=true;$('rSave').textContent='Save chapter';renderReading()}
+$('rForm').addEventListener('submit',e=>{e.preventDefault();
+ const i=editing||nextIdx();if(i>239)return;
+ const j=$('rJ').value.trim(),s=$('rS').value.trim(),q=$('rQ').value.trim(),date=$('rDate').value||ymd(new Date());
+ S.readings[i]={date,j,s,q,at:Date.now()};save();
+ const wasEdit=!!editing;resetForm();renderToday();
+ toast(wasEdit?'Saved':'Saved. Next: '+(i<239?CH[i].name:'done'));
+});
+$('rCancel').addEventListener('click',resetForm);
+$('notes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.edit){const i=+b.dataset.edit,x=S.readings[i]||{};editing=i;$('rJ').value=x.j||'';$('rS').value=x.s||'';$('rQ').value=x.q||'';$('rDate').value=x.date||ymd(new Date());$('rNextLab').textContent='Editing';$('rNext').textContent=CH[i-1].name;$('rSave').textContent='Save changes';$('rSave').disabled=false;$('rCancel').hidden=false;$('rNext').scrollIntoView({block:'start'});return}
+ if(b.dataset.del){const i=+b.dataset.del,old=S.readings[i];delete S.readings[i];save();renderReading();renderToday();toast('Deleted '+CH[i-1].name,()=>{S.readings[i]=old;save();renderReading();renderToday()})}
+});
+const SKEY='sacrament-journal-entries';
+const getSac=()=>{try{return JSON.parse(localStorage.getItem(SKEY)||'{}')||{}}catch(e){return{}}};
+$('bkCopy').addEventListener('click',async()=>{const t=JSON.stringify({...S,sacrament:getSac()});try{await navigator.clipboard.writeText(t);toast('Backup copied')}catch(e){$('bkBox').hidden=false;$('bkText').value=t;$('bkText').select();toast('Select and copy the text')}});
+$('bkLoad').addEventListener('click',()=>{$('bkBox').hidden=!$('bkBox').hidden;$('bkText').value=''});
+$('bkGo').addEventListener('click',()=>{try{const o=JSON.parse($('bkText').value);if(!o||typeof o!=='object'||!o.readings)throw 0;const old=S;S={readings:o.readings||{},known:o.known||{}};save();if(o.sacrament&&typeof o.sacrament==='object'){try{localStorage.setItem(SKEY,JSON.stringify(o.sacrament))}catch(e){}const f=$('sacFrame');if(f.src)f.src='sacrament.html?r='+Date.now()}renderAll();$('bkBox').hidden=true;toast('Restored',()=>{S=old;save();renderAll()})}catch(e){toast('That text is not a backup')}});
+
+/* ---- render: lessons ---- */
+function renderTiles(){
+ $('tiles').innerHTML=L.map(l=>{const k=knownCount(l),n=l.s.length;
+  return `<a class="tile" href="#${l.id}" style="--c:${l.c}"><svg viewBox="0 0 120 130" aria-hidden="true">${ICON[l.id]||''}</svg><small>${esc(l.n)} · ${k} of ${n} known</small><b>${esc(l.t)}</b><span>${esc(l.d)}</span><div class="pb"><i style="width:${n?k/n*100:0}%"></i></div></a>`}).join('');
+ const [fl,fi]=firstOpen();$('lCont').href='#'+secId(fl,fi);$('lContT').textContent=fl.n+' · '+fl.s[fi].t;
+}
+function renderLesson(l){
+ const k=knownCount(l),n=l.s.length,[,fi]=(()=>{for(let i=0;i<n;i++)if(!S.known[secId(l,i)])return[l,i];return[l,0]})();
+ $('lessonPage').innerHTML=`<div class="lhero" style="--c:${l.c}"><div class="wrap"><p class="lab" style="color:#fff;opacity:.85">${esc(l.n)}</p><h2>${esc(l.t)}</h2><p>${esc(l.d)}</p><div class="pb"><i style="width:${k/n*100}%"></i></div><p style="font-size:15px;margin-top:6px">${k} of ${n} parts known</p><a class="btn" href="#${secId(l,fi)}">${k?'Keep going':'Start'}</a></div></div>
+ <div class="wrap" style="--c:${l.c}"><ul class="secs">${l.s.map((s,i)=>{const ok=S.known[secId(l,i)];return `<li><a href="#${secId(l,i)}"><span class="n ${ok?'ok':''}">${ok?'✓':i+1}</span><span><b>${esc(s.t)}</b><small>${s.p.length} points</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color:var(--soft)"><path d="M9 5l7 7-7 7"/></svg></a></li>`}).join('')}</ul></div>`;
+}
+let shown=false;
+function renderSection(l,i){
+ const s=l.s[i],id=secId(l,i),ok=!!S.known[id],last=i===l.s.length-1;
+ const nextHref=last?'#'+l.id:'#'+secId(l,i+1);
+ $('sectionPage').innerHTML=`<div class="wrap" style="--c:${l.c}"><div class="prog">${l.s.map((_,j)=>`<i class="${j===i?'on':S.known[secId(l,j)]?'ok':''}"></i>`).join('')}</div>
+ <div class="stitle"><small>${esc(l.n)} · ${esc(l.t)} · part ${i+1} of ${l.s.length}</small><h2>${esc(s.t)}</h2></div>
+ ${shown?`<ol class="pts">${s.p.map(p=>`<li>${esc(p.t)}${p.r?`<blockquote><cite>${esc(p.r)}</cite>${esc(p.q||'')}</blockquote>`:''}</li>`).join('')}</ol>`
+ :`<div class="try"><b>${s.p.length} points.</b>Say it from memory first, out loud. Then check.</div><div class="snav"><button class="btn" type="button" id="showPts" style="margin-left:0">Show the points</button></div>`}
+ <div class="snav">${i>0?`<a class="ghost" href="#${secId(l,i-1)}">Previous</a>`:''}<button class="ghost know" type="button" id="know" aria-pressed="${ok}">${ok?'✓ I know it':'I know it'}</button><a class="btn" href="${nextHref}">${last?'Finish':'Next'}</a></div></div>`;
+ const sp=$('showPts');if(sp)sp.addEventListener('click',()=>{shown=true;renderSection(l,i)});
+ $('know').addEventListener('click',()=>{if(S.known[id])delete S.known[id];else S.known[id]=Date.now();save();renderSection(l,i);renderTiles();renderToday()});
+}
+
+/* ---- sacrament frame (load once) ---- */
+function loadSac(){const f=$('sacFrame');if(!f.src)f.src='sacrament.html'}
+
+/* ---- router ---- */
+const TITLES={today:'Today',reading:'Reading',lessons:'Lessons',sacrament:'Sacrament',book:'Book'};
+let lastLessonHash='#lessons';
+function route(){
+ const h=(location.hash||'#today').slice(1);
+ let view=TITLES[h]?h:'today',sub=false;
+ const lm=h.match(/^(l1|l2|l3|fe|es)(?:-(\d+))?$/);
+ $('lessonsHome').hidden=true;$('lessonPage').hidden=true;$('sectionPage').hidden=true;
+ if(lm){view='lessons';sub=true;const l=L.find(x=>x.id===lm[1]);
+  if(l&&lm[2]&&+lm[2]>=1&&+lm[2]<=l.s.length){if(lastLessonHash!=='#'+h)shown=false;renderSection(l,+lm[2]-1);$('sectionPage').hidden=false;$('ttl').textContent=l.s[+lm[2]-1].t}
+  else if(l){renderLesson(l);$('lessonPage').hidden=false;$('ttl').textContent=l.n}
+  lastLessonHash='#'+h;
+ }else{if(view==='lessons'){renderTiles();$('lessonsHome').hidden=false}$('ttl').textContent=TITLES[view]}
+ if(view==='sacrament')loadSac();
+ if(view==='reading'&&!editing)$('rDate').value=$('rDate').value||ymd(new Date());
+ document.body.classList.toggle('sub',sub);
+ all('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===view));
+ all('nav.tabs a').forEach(a=>{if(a.dataset.tab===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ scrollTo(0,0);
+}
+$('back').addEventListener('click',()=>{const h=location.hash.slice(1),m=h.match(/^(l1|l2|l3|fe|es)-\d+$/);location.hash=m?m[1]:'lessons'});
+addEventListener('hashchange',route);
+
+function renderAll(){renderToday();renderReading();renderTiles()}
+$('date').textContent=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+$('rDate').value=ymd(new Date());
+renderAll();route();
+}
+</script>
+</body>
+</html>
