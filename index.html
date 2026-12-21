@@ -187,6 +187,11 @@ h3.h{font-size:24px;margin-top:34px}
 .meta{color:var(--soft);font-size:16px;margin-top:8px}
 .les1{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 40px;margin-top:20px;align-items:stretch}
 /* two buttons, same look as Today / Everything */
+/* why this chapter matters: the same box is in the guide */
+.ym{margin:4px 0 20px;padding:14px 18px 15px;border-radius:16px;background:color-mix(in srgb,light-dark(#1f7a35,#30d158) 9%,var(--bg));box-shadow:inset 0 0 0 2px light-dark(#1f7a35,#30d158)}
+.ym h4{margin:0 0 8px;font-size:18px;line-height:1.25;letter-spacing:-.01em}
+.ym ul{margin:0;padding-left:19px;display:grid;gap:9px;font-size:17px;line-height:1.42}.ym li b{display:block;font-weight:650}
+.ym p{margin:12px 0 0;padding-top:10px;border-top:.5px solid var(--line);font-size:15.5px;line-height:1.42;color:var(--soft)}.ym p a{display:inline-block;margin-top:2px;font-size:14.5px}
 .vids{max-width:460px;margin:6px 0 18px}.vids ul{list-style:none;margin:0;padding:0}.vids li{border-bottom:1px solid var(--line)}
 .vids button{display:grid;grid-template-columns:26px 1fr;width:100%;min-height:56px;align-content:center;padding:7px 0;border:0;background:none;color:var(--ink);text-align:left}
 .vids button:before{content:"";grid-row:1/3;align-self:center;border:solid transparent;border-width:7px 0 7px 12px;border-left-color:var(--ink);width:0}
@@ -289,7 +294,7 @@ h3.h{font-size:24px;margin-top:34px}
 @media(min-width:861px){.les1{grid-template-rows:auto 1fr}.les1 .fold{grid-column:2;grid-row:1}.les1 .last{grid-column:2;grid-row:2;align-self:start}.les1 .txt{grid-column:1;grid-row:1/3}.long .last{position:sticky;top:76px}.long .last img{max-height:calc(100vh - 250px);object-fit:contain}.les1 .bx>ol{flex:1 0 auto;align-content:space-evenly}}
 @media(max-width:860px){.les1{grid-template-columns:minmax(0,1fr)}.fold{border:solid var(--line);border-width:1px 0;padding:4px 0;margin-bottom:8px}.fold[open]{border-bottom:0}.last{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:8px}.lh .btn{width:100%}.lh .go{width:100%}.vs{font-size:20px}}
 </style>
-<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Religion"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){if(window.top!==window)return;const mine="1797837808";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Religion"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){if(window.top!==window)return;const mine="1797881006";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
 <body>
 <header class="top">
  <button class="back" id="back" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
@@ -461,10 +466,10 @@ h3.h{font-size:24px;margin-top:34px}
  <ul><li><b>En el nombre de Jesucristo, amén.</b></li></ul>
 </template>
 
-<script src="lessons.js?v=1797837808"></script>
-<script src="edited.js?v=1797837808"></script>
-<script src="bom-context.js?v=1797837808"></script>
-<script src="videos.js?v=1797837808"></script>
+<script src="lessons.js?v=1797881006"></script>
+<script src="edited.js?v=1797881006"></script>
+<script src="bom-context.js?v=1797881006"></script>
+<script src="videos.js?v=1797881006"></script>
 <script>
 {
 const $=id=>document.getElementById(id), all=(q,r=document)=>[...r.querySelectorAll(q)];
@@ -570,7 +575,7 @@ function lesson(n,open){const c=X.ch[n-1],e=X.eras[c.e],v=TX[lang+n],nm=c.c.leng
    ${cards}</div></details>
   <div class="last"><div class="lc maps">${c.m2.map(([f,t])=>`<figure class="map">${mapFig(f,t)}<figcaption>${esc(t)}</figcaption></figure>`).join('')}</div>
    <a class="link" style="display:inline-flex;align-items:center;text-decoration:none;margin-top:10px" href="#lib-bom/ch${n}">See it in the whole story →</a></div>
-  <div class="txt" data-n="${n}" lang="${lang}">${listen(n)}<div class="lang"><button type="button" data-lang="es" aria-pressed="${lang==='es'}">Español</button><button type="button" data-lang="en" aria-pressed="${lang==='en'}">English</button></div>
+  <div class="txt" data-n="${n}" lang="${lang}"><div lang="en">${c.y}</div>${listen(n)}<div class="lang"><button type="button" data-lang="es" aria-pressed="${lang==='es'}">Español</button><button type="button" data-lang="en" aria-pressed="${lang==='en'}">English</button></div>
    <div class="w">${v?verses(v):'<p class="wait">Getting the chapter…</p>'}</div>
    <div class="end">@@END@@</div><div class="lc under"></div></div></div>`}
 /* no gaps: when the chapter is short, people go left under the words (maps and events stay right), so both sides end together */

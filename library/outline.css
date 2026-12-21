@@ -134,3 +134,9 @@ body{padding-left:226px}
 }
 @media(max-width:700px){.teams{grid-template-columns:minmax(0,1fr)}.teams a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:8px 13px}.teams b{margin:0}.teams i{grid-row:2;grid-column:1}.teams span{text-align:right}.bigs{grid-template-columns:minmax(0,1fr)}.bigs li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:baseline}.pair{grid-template-columns:minmax(0,1fr);gap:18px}.pair::before{display:none}.cl2,.yy{display:contents}.bx{padding:14px 15px 15px}.two,.side{grid-template-columns:minmax(0,1fr)}.era>summary{grid-template-columns:minmax(0,1fr) 20px}.era .when{grid-column:1;text-align:left}.era .ch{display:none}.era>summary::after{grid-column:2;grid-row:1/3}.hd{grid-template-columns:minmax(0,1fr)}.in{padding-left:0}.rows li{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}summary::after{transition:none}}
+
+/* why this chapter matters: the same box is in Reading */
+.ym{margin:12px 0 4px;padding:14px 18px 15px;border-radius:16px;max-width:62ch;background:color-mix(in srgb,var(--green) 9%,var(--card));box-shadow:inset 0 0 0 2px var(--green)}
+.ym h4{margin:0 0 8px;font-size:18px;line-height:1.25;letter-spacing:-.01em}
+.ym ul{margin:0;padding-left:19px;display:grid;gap:9px;font-size:17px;line-height:1.42}.ym li b{display:block;font-weight:650}
+.ym p{margin:12px 0 0;padding-top:10px;border-top:.5px solid var(--line);font-size:15.5px;line-height:1.42;color:var(--muted)}.ym p a{display:inline-block;margin-top:2px;font-size:14.5px}
