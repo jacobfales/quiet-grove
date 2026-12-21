@@ -260,7 +260,7 @@ h3.h{font-size:24px;margin-top:34px}
 @media(min-width:861px){.les1{grid-template-rows:auto 1fr}.les1 .fold{grid-column:2;grid-row:1}.les1 .last{grid-column:2;grid-row:2;align-self:start}.les1 .txt{grid-column:1;grid-row:1/3}.long .last{position:sticky;top:76px}.long .last img{max-height:calc(100vh - 250px);object-fit:contain;object-position:0 0}.les1 .bx>ol{flex:1 0 auto;align-content:space-evenly}}
 @media(max-width:860px){.les1{grid-template-columns:minmax(0,1fr)}.fold{border:solid var(--line);border-width:1px 0;padding:4px 0;margin-bottom:8px}.fold[open]{border-bottom:0}.last{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:8px}.lh .btn{width:100%}.lh .go{width:100%}.vs{font-size:20px}}
 </style>
-<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Religion"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){if(window.top!==window)return;const mine="1797828567";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Religion"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){if(window.top!==window)return;const mine="1797829049";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
 <body>
 <header class="top">
  <button class="back" id="back" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
@@ -428,9 +428,9 @@ h3.h{font-size:24px;margin-top:34px}
  <ul><li><b>En el nombre de Jesucristo, amén.</b></li></ul>
 </template>
 
-<script src="lessons.js?v=1797828567"></script>
-<script src="edited.js?v=1797828567"></script>
-<script src="bom-context.js?v=1797828567"></script>
+<script src="lessons.js?v=1797829049"></script>
+<script src="edited.js?v=1797829049"></script>
+<script src="bom-context.js?v=1797829049"></script>
 <script>
 {
 const $=id=>document.getElementById(id), all=(q,r=document)=>[...r.querySelectorAll(q)];
@@ -516,10 +516,11 @@ async function fill(box){const i=+box.dataset.n,l=lang,w=box.querySelector('.w')
 const mapFig=(f,t)=>{const [w,h]=X.size[f];return `<button type="button" class="pic" aria-label="Make the map bigger: ${esc(t)}"><img src="library/bom/img/${f}" width="${w}" height="${h}" alt="${esc(t)}"></button>`};
 let folded=innerWidth<861;
 function lesson(n,open){const c=X.ch[n-1],e=X.eras[c.e],v=TX[lang+n],nm=c.c.length+1,k=1+c.m2.length;
+ const mp=mapFig(c.m,c.mc)+`<p class="at">${esc(c.mc)}. Tap it to make it big.</p>`;
  const cards=c.c.map(i=>X.cards[i].includes('bom/img/'+c.m+'"')?X.cards[i].replace(/<button type="button" class="pic".*?<\/button>/,''):X.cards[i]).join('');
- return `<div class="les1"><details class="fold" data-fold${open?' open':''}><summary>The story<span>${nm} cards, ${k} maps</span></summary>
+ return `<div class="les1" data-w="${c.w||''}"><details class="fold" data-fold${open?' open':''}><summary>The story<span>${nm} cards, ${k} maps</span></summary>
    <div class="part" style="--c:${e.c}"><b>${esc(e.n)}</b><span>${esc(e.y)}. ${esc(e.lead)}</span></div>
-   <div class="lc"><article class="cd e"><span class="dt">${esc(CH[n-1].name)}</span><div class="bx"><p class="tag">What happens here</p><h3>${esc(c.t)}</h3><ol>${c.l.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${mapFig(c.m,c.mc)}<p class="at">${esc(c.mc)}. Tap it to make it big.</p>${c.x?`<details class="more"><summary>Verse by verse, with what scholars say</summary>${c.x}</details>`:''}</div></article>
+   <div class="lc"><article class="cd e"><span class="dt">${esc(CH[n-1].name)}</span><div class="bx"><p class="tag">What happens here</p><h3>${esc(c.t)}</h3>${c.w?mp:''}<ol>${c.l.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${c.w?'':mp}${c.x?`<details class="more"><summary>Verse by verse, with what scholars say</summary>${c.x}</details>`:''}</div></article>
    ${cards}</div></details>
   <div class="last"><div class="lc maps">${c.m2.map(([f,t])=>`<figure class="map" data-tall="${X.size[f][1]>1.5*X.size[f][0]?1:''}">${mapFig(f,t)}<figcaption>${esc(t)}</figcaption></figure>`).join('')}</div>
    <a class="link" style="display:inline-flex;align-items:center;text-decoration:none;margin-top:10px" href="#lib-bom/ch${n}">See it in the whole story →</a></div>
@@ -528,6 +529,7 @@ function lesson(n,open){const c=X.ch[n-1],e=X.eras[c.e],v=TX[lang+n],nm=c.c.leng
    <div class="end">@@END@@</div><div class="lc under"></div></div></div>`}
 /* no gaps: when the chapter is short, some cards go under the words, so both sides end together */
 function settle(box){const les=box.closest('.les1'),un=box.querySelector('.under'),fold=les.querySelector('.fold'),lc=fold.querySelector('.lc'),last=les.querySelector('.last'),maps=last.querySelector('.maps');
+ les.querySelectorAll('.pin').forEach(x=>x.remove());
  [...lc.querySelectorAll('.map')].reverse().forEach(x=>maps.prepend(x));
  if(!un.children.length)[...lc.children].forEach((x,i)=>x.dataset.o=i);
  les.querySelectorAll('.ph,.bx').forEach(x=>{x.style.height='';x.style.minHeight=''});
@@ -535,7 +537,8 @@ function settle(box){const les=box.closest('.les1'),un=box.querySelector('.under
  [...lc.querySelectorAll('.cd')].sort((a,b)=>a.dataset.o-b.dataset.o).forEach(x=>lc.append(x));les.classList.remove('long');
  if(innerWidth<861||!fold.open||!box.offsetHeight||!box.querySelector('.vs'))return;
  const H=x=>x.getBoundingClientRect().height,L=box.lastElementChild.previousElementSibling.getBoundingClientRect().bottom-box.getBoundingClientRect().top,R=last.getBoundingClientRect().bottom-fold.getBoundingClientRect().top;
- if(L>=R-60){les.classList.add('long');while(maps.children.length>1)lc.append(maps.firstElementChild);return}
+ if(L>=R-60){les.classList.add('long');while(maps.children.length>1)lc.append(maps.firstElementChild);
+  if(les.dataset.w){const m=lc.querySelector('.pic').cloneNode(true),f=document.createElement('figure');f.className='map pin';f.append(m);const t=document.createElement('figcaption');t.textContent=m.querySelector('img').alt;f.append(t);lc.append(...maps.children);maps.append(f)}return}
  const it=[...lc.children].slice(1).concat([...maps.children]),hs=it.map(x=>H(x)+20);let best=0,bd=R-L;
  for(let m=1;m<1<<it.length;m++){let t=0;for(let i=0;i<it.length;i++)if(m>>i&1)t+=hs[i];const d=Math.abs(R-L-2*t-22);if(d<bd-1){bd=d;best=m}}
  it.forEach((x,i)=>{if(best>>i&1)un.append(x)});
