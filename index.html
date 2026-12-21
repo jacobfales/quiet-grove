@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>Religion</title>
-<meta name="claude:search" content="A personal gospel study app. Track daily Book of Mormon chapters with a notebook, practice missionary lessons point by point, keep a sacrament meeting journal, and read a simple guide to the Book of Mormon. Clean white scripture-app look with serif reading text and a bottom tab bar.">
+<meta name="claude:search" content="A personal gospel study app. Read one Book of Mormon chapter a day next to what is going on in the story, practice missionary lessons point by point, keep a sacrament meeting journal, and read a simple guide to the Book of Mormon. Clean white scripture-app look with serif reading text and a bottom tab bar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -40,7 +40,7 @@ nav.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-
 nav.tabs a[aria-current=page]{color:var(--acc)}
 nav.tabs svg{width:24px;height:24px}
 @media(min-width:760px){nav.tabs{left:50%;right:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);transform:translateX(-50%);gap:4px;padding:6px;border:1px solid var(--line);border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.12)}nav.tabs a{flex:none;min-width:92px;padding:6px 14px;border-radius:999px}nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}}
-main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+main{padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))}
 section[data-view]{display:none}
 section[data-view].on{display:block}
 .wrap{max-width:760px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left,0px)) 0 max(18px,env(safe-area-inset-right,0px))}
@@ -79,17 +79,8 @@ h2{font-size:clamp(28px,4.5vw,36px)}
 .books i{display:block;background:var(--line);position:relative}
 .books i u{position:absolute;inset:0 auto 0 0;background:var(--acc)}
 .bknames{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:6px}
-.next{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
-.seg+.seg{margin-top:10px}
-.next h3{font-size:30px}
-form .f{margin-top:12px}
-label.l{display:block;font-weight:600;margin-bottom:6px}
-textarea,input[type=text],input[type=date]{display:block;width:100%;font-size:17px;background:var(--bg);border:1px solid color-mix(in srgb,var(--soft) 60%,transparent);border-radius:12px;padding:12px 14px}
-textarea{min-height:64px;resize:vertical;line-height:1.45}
-input[type=date]{min-height:48px;width:auto}
+textarea{display:block;width:100%;min-height:64px;font-size:17px;line-height:1.45;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
-.rules{margin:12px 0 0;padding-left:1.1em;color:var(--soft)}
-.rules li{padding:3px 0}
 .note{padding:16px 0;border-bottom:1px solid var(--line)}
 .note h4{margin:0;font:600 21px/1.2 var(--serif);display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .note h4 span{font:400 15px "Source Sans 3",sans-serif;color:var(--soft)}
@@ -98,45 +89,34 @@ input[type=date]{min-height:48px;width:auto}
 .note .acts{margin-top:4px;gap:20px}
 .empty{color:var(--soft);padding:18px 0}
 
-/* lessons */
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin-top:16px}
-.tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:120px;padding:14px 16px;border-radius:22px;background:var(--c);color:#fff;text-decoration:none;overflow:hidden}
-.tile svg{position:absolute;right:-4px;top:-8px;width:96px;height:96px;opacity:.28}
-.tile small{font-size:14px;font-weight:600;opacity:.9}
-.tile b{font:600 23px/1.1 var(--serif);margin-top:2px}
-.tile span{font-size:15px;opacity:.92;margin-top:4px}
-.tile .pb{height:5px;border-radius:5px;background:rgba(255,255,255,.3);margin-top:12px;overflow:hidden}
-.tile .pb i{display:block;height:100%;background:#fff}
-.cont{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
-.cont b{display:block;font:500 20px/1.2 var(--serif)}
-.lhero{padding:26px 0 22px;background:var(--c);color:#fff}
-.lhero h2{color:#fff}
-.lhero p{opacity:.92;margin-top:6px}
-.lhero .pb{height:6px;border-radius:6px;background:rgba(255,255,255,.3);margin-top:16px;overflow:hidden;max-width:420px}
-.lhero .pb i{display:block;height:100%;background:#fff}
-.lhero .btn{background:#fff;color:#1b2530;margin-top:18px}
-.secs{list-style:none;margin:8px 0 0;padding:0}
-.secs a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:68px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
-.secs .n{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:700;background:color-mix(in srgb,var(--c) 16%,var(--bg));color:var(--c)}
-.secs .n.ok{background:var(--c);color:#fff}
-.secs b{font:500 19px/1.2 var(--serif)}
-.secs small{display:block;color:var(--soft);font-size:14px}
-.prog{display:flex;gap:4px;margin-top:18px}
-.prog i{flex:1;height:4px;border-radius:4px;background:var(--line)}
-.prog i.on{background:var(--c)}
-.prog i.ok{background:color-mix(in srgb,var(--c) 45%,var(--line))}
-.stitle{margin-top:16px}
-.stitle small{color:var(--c);font-weight:700;font-size:14px}
-.try{margin-top:18px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--soft)}
-.try b{display:block;color:var(--ink);font:500 22px/1.25 var(--serif);margin-bottom:4px}
-.pts{margin:14px 0 0;padding:0;list-style:none;counter-reset:p}
-.pts li{counter-increment:p;position:relative;padding:12px 0 12px 38px;border-bottom:1px solid var(--line);font:400 19px/1.5 var(--serif)}
-.pts li::before{content:counter(p);position:absolute;left:0;top:14px;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--c) 15%,var(--bg));color:var(--c);font:700 14px/26px "Source Sans 3",sans-serif;text-align:center}
-.pts blockquote{margin:10px 0 0;padding:10px 0 2px 14px;border-left:3px solid var(--c);font-style:italic;color:var(--ink)}
-.pts cite{display:block;font:600 14px "Source Sans 3",sans-serif;font-style:normal;color:var(--c);margin-bottom:2px}
-.snav{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-.snav .btn{margin-left:auto;background:var(--c)}
-.know[aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c)}
+/* lessons: 2 parts, same look */
+.jump{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:12px}
+.jump a,.jump button{color:var(--acc);font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.les{scroll-margin-top:64px;margin-top:22px}
+.les>h2,.les>summary h2{font-size:clamp(25px,4vw,32px)}
+.lhead{padding-left:16px;border-left:5px solid var(--c)}
+.lhead p{color:var(--soft);font-size:16px;margin-top:3px}
+details.les{margin-top:0;border-bottom:1px solid var(--line)}
+details.les>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:14px;align-items:center;padding:14px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);justify-self:center}
+details[open]>summary::after{transform:rotate(-135deg)}
+details.les .lhead h2{font-size:clamp(20px,3.2vw,25px)}
+details.les[open]{padding-bottom:26px}
+.sec{scroll-margin-top:64px;padding-top:26px}
+.sech{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:4px}
+.sech h3{font-size:23px;color:color-mix(in srgb,var(--c) 70%,var(--ink))}
+.know{border:0;background:none;color:var(--soft);font-weight:600;font-size:15px;min-height:44px;padding:0;white-space:nowrap}
+.know[aria-pressed=true]{color:light-dark(#1f7a35,#30d158)}
+.pt{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:13px 0;border-top:1px solid var(--line)}
+.pt>i{font:700 15px/1.75 "Source Sans 3",sans-serif;color:color-mix(in srgb,var(--c) 70%,var(--ink));font-style:normal}
+.pt p{font:400 19px/1.5 var(--serif)}
+.pt ul{margin:6px 0 0;padding-left:20px;font:400 18px/1.5 var(--serif)}
+.pt li{padding:2px 0}
+.pt.to p{color:var(--soft);font-style:italic}
+.pt blockquote{margin:8px 0 0;padding-left:13px;border-left:3px solid var(--c);font-style:italic;font:italic 400 18px/1.5 var(--serif)}
+.pt cite{display:block;font:600 15px "Source Sans 3",sans-serif;color:var(--soft)}
+.quiz .pt>div{filter:blur(8px);cursor:pointer}.quiz .pt.see>div{filter:none}
 
 /* sacrament + book */
 .frame{display:block;width:100%;border:0;height:calc(100dvh - 53px - 63px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
@@ -191,23 +171,61 @@ h3.h{font-size:24px;margin-top:34px}
 .toast.on{display:flex}
 .toast button{border:0;background:none;color:inherit;text-decoration:underline;font-weight:700;min-height:36px}
 @media(prefers-reduced-motion:no-preference){section[data-view].on{animation:fade .18s ease-out}@keyframes fade{from{opacity:.4}to{opacity:1}}}
-/* reading segments */
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px;border-radius:10px;background:var(--panel)}
-.seg a{display:grid;place-items:center;min-height:38px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px;font-weight:600;text-align:center;line-height:1.1;padding:0 4px}
-.seg a[aria-selected=true]{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+/* 2 choices on top of Reading and Lessons */
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;padding:2px;border-radius:10px;background:var(--panel);max-width:460px}
+.seg a{display:grid;place-items:center;min-height:40px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:16px;font-weight:600;text-align:center;line-height:1.1;padding:0 4px}
+.seg a[aria-selected=true]{background:light-dark(#fff,#2c3947);box-shadow:0 1px 3px rgba(0,0,0,.14)}
 [data-pane]{display:none}[data-pane].on{display:block}
-.dm{list-style:none;margin:4px 0 0;padding:0}
-.dm li{border-bottom:1px solid var(--line)}
-.dm button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;width:100%;min-height:64px;padding:10px 0;border:0;background:none;text-align:left;color:inherit}
-.dm b{font:600 15px/1.3 "Source Sans 3",sans-serif;color:var(--acc)}
-.dm span{grid-column:1;font:400 18px/1.4 var(--serif)}
-.dm i{grid-row:1/3;grid-column:2;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;color:#fff}
-.dm button[aria-pressed=true] i{background:var(--acc);border-color:var(--acc)}
-.dmhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:26px}
-.dmhead h3{font-size:22px}
-.dmhead span{color:var(--soft);font-size:15px;white-space:nowrap}
+
+/* today: the chapter on the left, what's going on on the right */
+.wrap.wide{max-width:1120px}
+.day{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:36px;margin-top:24px;align-items:start}
+.dl{position:sticky;top:76px}
+.dl h2{font-size:clamp(38px,5vw,52px)}
+.dl .t{font:400 21px/1.3 var(--serif);margin-top:6px}
+.dl .btn{width:100%;margin-top:18px}
+.dl .done{font-weight:700;font-size:18px;color:light-dark(#1f7a35,#30d158);margin-top:18px}
+.dl .link{display:flex;align-items:center;text-decoration:none}
+.dl .meta{color:var(--soft);font-size:16px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+.dl .meta p+p{margin-top:4px}
+.dl .books{margin-top:16px;height:8px}
+.part{padding-left:14px;border-left:5px solid var(--c)}
+.part b{display:block;font-size:19px;line-height:1.25}
+.part span{color:var(--soft);font-size:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px;align-items:start}
+.col{display:grid;gap:16px}
+.box{border-radius:16px;padding:15px 18px 16px;box-shadow:inset 0 0 0 2px var(--k);background:color-mix(in srgb,var(--k) 9%,var(--bg))}
+.ppl{--k:light-dark(#8e3fc0,#c98bf0)}.evt{--k:light-dark(#0066d6,#409cff)}
+.box h3{margin:0 0 8px;font:700 14px/1.3 "Source Sans 3",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--k)}
+.evt ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:18px}
+.evt li::marker{color:var(--k);font-weight:700}
+.ppl p+p{margin-top:8px}
+.more{margin-top:10px;border-top:1px solid var(--line)}
+.more>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 20px;align-items:center;min-height:44px;font-weight:600;color:var(--soft)}
+.box .more{margin-bottom:-8px}.box .more[open]{margin-bottom:0}
+.map{margin:0}.map button{display:block;padding:0;border:0;background:none;cursor:zoom-in}
+.map img{display:block;max-width:100%;max-height:420px;width:auto;height:auto;border-radius:12px}
+.map figcaption{color:var(--soft);font-size:15px;margin-top:4px}
+.vh{font-weight:700;margin:14px 0 4px}.qt{margin:8px 0 0!important;padding-left:12px;border-left:3px solid var(--line)}.qt a{display:block;font-size:15px;text-decoration:none}
+.zoom{position:fixed;inset:0;z-index:60;background:#000e;overflow:auto;padding:14px;cursor:zoom-out}.zoom[hidden]{display:none}
+.zoom img{display:block;margin:auto;max-width:min(100%,1300px);height:auto;border-radius:8px}
+
+/* everything: tap a chapter to start there, tap the circle if you read it */
+.bk{border-bottom:1px solid var(--line)}
+.bk>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 20px;gap:12px;align-items:center;min-height:54px}
+.bk>summary b{font:500 20px/1.2 var(--serif)}.bk>summary span{color:var(--soft)}
+.chs{list-style:none;margin:0;padding:0 0 14px}
+.chs li{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;border-top:1px solid var(--line)}
+.chs button{border:0;background:none;text-align:left;min-height:48px;padding:4px 0}
+.chs .o{display:grid;place-items:center;padding:0}
+.chs .o i{width:24px;height:24px;border-radius:50%;border:2px solid var(--soft);display:grid;place-items:center;font:700 14px/1 sans-serif;color:transparent}
+.chs .o[aria-pressed=true] i{background:light-dark(#1f7a35,#30d158);border-color:transparent;color:light-dark(#fff,#062b10)}
+.chs .on{color:var(--acc);font-weight:700}
+.chs small{color:var(--soft);font-size:15px;font-weight:400}
+@media(max-width:1000px){.day .two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.day{grid-template-columns:minmax(0,1fr);gap:26px;margin-top:18px}.dl{position:static}}
 </style>
-<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Religion"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){if(window.top!==window)return;const mine="1797792857";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Religion"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){if(window.top!==window)return;const mine="1797826483";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
 <body>
 <header class="top">
  <button class="back" id="back" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
@@ -235,7 +253,7 @@ h3.h{font-size:24px;margin-top:34px}
    <p class="lab" id="hLab">Today's chapter</p>
    <h1 id="hCh">1 Nefi 1</h1>
    <p id="hSub">One chapter together, out loud. One verse counts.</p>
-   <a class="btn" href="#reading" id="hGo">We read it</a>
+   <a class="btn" href="#reading" id="hGo">Open it</a>
   </div></div>
  </div>
  <div class="wrap">
@@ -245,58 +263,35 @@ h3.h{font-size:24px;margin-top:34px}
 
 <!-- READING -->
 <section data-view="reading">
- <div class="wrap blk">
+ <div class="wrap wide blk">
   <div class="seg" role="tablist" aria-label="Reading">
-   <a href="#reading" data-seg="today" role="tab">Today</a><a href="#reading-all" data-seg="all" role="tab">Everything</a><a href="#reading-dm" data-seg="dm" role="tab">Doctrinal Mastery</a>
+   <a href="#reading" data-seg="today" role="tab">Today</a><a href="#reading-all" data-seg="all" role="tab">Everything</a>
   </div>
-
-  <div data-pane="today">
-   <div class="next" style="margin-top:14px;border-top:0;padding-top:10px">
-    <p class="lab" id="rNextLab">Next chapter</p>
-    <h3 id="rNext">1 Nefi 1</h3>
-    <p class="sub2" id="rCount">0 of 239 chapters</p>
-    <form id="rForm" autocomplete="off">
-     <div class="f"><label class="l" for="rDate">Date</label><input type="date" id="rDate"></div>
-     <div class="f"><label class="l" for="rJ">Jacob: what stood out</label><textarea id="rJ" placeholder="Lo que me llamó la atención fue..."></textarea></div>
-     <div class="f"><label class="l" for="rS">Sydney: what stood out</label><textarea id="rS" placeholder="Optional"></textarea></div>
-     <div class="f"><label class="l" for="rQ">Questions</label><textarea id="rQ" placeholder="Anything we didn't understand"></textarea></div>
-     <div class="acts"><button class="btn" type="submit" id="rSave">Save chapter</button><button class="link" type="button" id="rCancel" hidden>Cancel edit</button></div>
-    </form>
-    <p class="gf" style="margin:14px 0 0">One verse counts. Never miss twice. No catching up.</p>
-   </div>
-  </div>
-
-  <div data-pane="all">
+  <div data-pane="today"><div class="day"><div class="dl" id="dayL"></div><div id="dayR"></div></div></div>
+  <div data-pane="all" style="max-width:760px">
    <div class="big" style="margin-top:22px"><b id="rDone">0</b><span>of 239 chapters</span></div>
    <div class="books" id="books" aria-hidden="true"></div>
    <div class="bknames"><span>1 Nefi</span><span>Alma</span><span>Moroni</span></div>
-
-   <h3 class="h">Notebook</h3>
-   <div id="notes"></div>
-
+   <p class="sub2" style="margin:18px 0 6px">Tap a chapter to start from there. Tap the circle if you already read it.</p>
+   <div id="allBooks"></div>
+   <div id="oldNotes"></div>
    <h3 class="h">Backup</h3>
-   <p class="sub2">Everything saves on this phone. Copy a backup now and then and keep it in Notes.</p>
-   <div class="acts"><button class="ghost" type="button" id="bkCopy">Copy backup</button><button class="ghost" type="button" id="bkLoad">Restore</button></div>
-   <div id="bkBox" hidden><div class="f"><label class="l" for="bkText">Paste a backup</label><textarea id="bkText"></textarea></div><div class="acts"><button class="btn" type="button" id="bkGo">Restore it</button></div></div>
-  </div>
-
-  <div data-pane="dm">
-   <div class="seg" id="dmBooks" role="tablist" aria-label="Book" style="margin-top:12px;grid-template-columns:repeat(4,1fr)"></div>
-   <div id="dmList"></div>
-   <p class="gf" style="margin:12px 0 0">Say the phrase from memory, then tap it when you know it.</p>
+   <p class="sub2">Everything saves on this device only. Copy a backup now and then and keep it in Notes.</p>
+   <div class="acts"><button class="ghost" type="button" id="bkCopy">Copy backup</button><button class="ghost" type="button" id="bkGo">Restore from the backup I copied</button></div>
+   <div id="bkBox" hidden style="margin-top:12px"><textarea id="bkText" readonly aria-label="Your backup"></textarea></div>
   </div>
  </div>
 </section>
 
 <!-- LESSONS -->
 <section data-view="lessons">
- <div class="wrap blk" id="lessonsHome">
-  <p class="sub2" style="margin-top:0">Say each part from memory first, then check the points.</p>
-  <a class="cont" id="lCont" href="#l1-1"><div><span class="lab">Pick up here</span><b id="lContT">Lesson 1 · Introducción</b></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></a>
-  <div class="tiles" id="tiles"></div>
+ <div class="wrap blk">
+  <div class="seg" role="tablist" aria-label="Lessons">
+   <a href="#lessons" data-seg="full" role="tab">Full lessons</a><a href="#lessons-edited" data-seg="edited" role="tab">Edited ones</a>
+  </div>
+  <div data-pane="full"><div class="jump" id="fullJump"></div><div id="full"></div></div>
+  <div data-pane="edited"><div class="jump" id="edJump"></div><div id="edited"></div></div>
  </div>
- <div id="lessonPage"></div>
- <div id="sectionPage"></div>
 </section>
 
 <!-- SACRAMENT -->
@@ -372,6 +367,7 @@ h3.h{font-size:24px;margin-top:34px}
 </nav>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div><div class="x"><button class="link" type="button" id="shX">Done</button></div><div id="shBody"></div></div></div>
+<div class="zoom" id="zoom" hidden tabindex="-1" role="dialog" aria-label="Big picture"></div>
 <div class="toast" id="toast" role="status"><span id="toastT"></span><button type="button" id="toastU">Undo</button></div>
 
 <template id="t-prayers">
@@ -397,8 +393,9 @@ h3.h{font-size:24px;margin-top:34px}
  <ul><li><b>En el nombre de Jesucristo, amén.</b></li></ul>
 </template>
 
-<script src="lessons.js?v=1797792857"></script>
-<script src="dm.js?v=1797792857"></script>
+<script src="lessons.js?v=1797826483"></script>
+<script src="edited.js?v=1797826483"></script>
+<script src="bom-context.js?v=1797826483"></script>
 <script>
 {
 const $=id=>document.getElementById(id), all=(q,r=document)=>[...r.querySelectorAll(q)];
@@ -407,24 +404,32 @@ const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
 const nice=s=>parse(s).toLocaleDateString('en-US',{month:'short',day:'numeric'});
-const L=window.LESSONS||[];
+const L=(window.LESSONS||[]).filter(l=>/^l\d/.test(l.id)), ED=[...(window.EDITED||[]),...(window.LESSONS||[]).filter(l=>!/^l\d/.test(l.id))], X=window.BOMX;
 
 /* ---- storage (this device) ---- */
 const KEY='religion-app-v1';
-let S={readings:{},known:{},dm:{}};
-try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object')S={readings:o.readings||{},known:o.known||{},dm:o.dm||{}}}catch(e){}
+/* cur = the chapter you are on. more = the day you asked for one more. dm = old checks from before Dec 2026, kept safe but not shown. */
+const fresh=o=>({readings:o.readings||{},known:o.known||{},dm:o.dm||{},cur:o.cur||0,more:o.more||''});
+let S=fresh({});
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object')S=fresh(o)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save on this device')}};
 
 /* ---- Book of Mormon chapters ---- */
 const BOOKS=[["1 Nefi",22],["2 Nefi",33],["Jacob",7],["Enós",1],["Jarom",1],["Omni",1],["Palabras de Mormón",1],["Mosíah",29],["Alma",63],["Helamán",16],["3 Nefi",30],["4 Nefi",1],["Mormón",9],["Éter",15],["Moroni",10]];
 const CH=[];BOOKS.forEach(([b,n],bi)=>{for(let c=1;c<=n;c++)CH.push({name:n===1?b:b+' '+c,b:bi})});
 const readIdx=()=>Object.keys(S.readings).map(Number).filter(i=>i>=1&&i<=239);
-const nextIdx=()=>{const r=readIdx();return r.length?Math.max(...r)+1:1};
+const nextIdx=()=>{if(S.cur)return S.cur;const r=readIdx();return r.length?Math.max(...r)+1:1};
+const today=()=>ymd(new Date());
+/* the chapter you already read today, unless you asked for one more */
+const doneToday=()=>S.more===today()?0:readIdx().filter(i=>S.readings[i].date===today()).sort((a,b)=>(S.readings[b].at||0)-(S.readings[a].at||0))[0]||0;
+const SLUG=['1-ne','2-ne','jacob','enos','jarom','omni','w-of-m','mosiah','alma','hel','3-ne','4-ne','morm','ether','moro'];
+const first=[];BOOKS.forEach(([,n],i)=>first.push(i?first[i-1]+BOOKS[i-1][1]:1));
+const spanish=i=>{const b=CH[i-1].b;return `https://www.churchofjesuschrist.org/study/scriptures/bofm/${SLUG[b]}/${i-first[b]+1}?lang=spa`};
 
 /* ---- toast with undo ---- */
 let undoFn=null,tt=0;
-function toast(t,undo){$('toastT').textContent=t;undoFn=undo||null;$('toastU').hidden=!undo;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),undo?6000:2500)}
-$('toastU').addEventListener('click',()=>{if(undoFn)undoFn();undoFn=null;$('toast').classList.remove('on')});
+function toast(t,undo,label){$('toastT').textContent=t;undoFn=undo||null;$('toastU').hidden=!undo;$('toastU').textContent=label||'Undo';$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),undo?8000:2500)}
+$('toastU').addEventListener('click',()=>{const f=undoFn;undoFn=null;$('toast').classList.remove('on');if(f)f()});
 
 /* ---- sheets ---- */
 function sheet(id){$('shBody').innerHTML='';$('shBody').append($('t-'+id).content.cloneNode(true));$('sheet').classList.add('on');$('shX').focus()}
@@ -436,26 +441,18 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-sheet]');i
 /* ---- lessons helpers ---- */
 const secId=(l,i)=>l.id+'-'+(i+1);
 const knownCount=l=>l.s.filter((_,i)=>S.known[secId(l,i)]).length;
-const firstOpen=()=>{for(const l of L)for(let i=0;i<l.s.length;i++)if(!S.known[secId(l,i)])return[l,i];return[L[0],0]};
-const ICON={l1:'<circle cx="60" cy="70" r="26" fill="#fff"/><path d="M60 20v14M60 106v14M10 70h14M96 70h14M25 35l10 10M95 35L85 45" stroke="#fff" stroke-width="8" stroke-linecap="round"/>',
- l2:'<circle cx="30" cy="40" r="8" fill="#fff"/><path d="M78 26a22 22 0 100 44 18 18 0 010-44z" fill="#fff"/><circle cx="70" cy="100" r="18" fill="#fff"/>',
- l3:'<path d="M10 60c15-12 30-12 45 0s30 12 45 0M10 85c15-12 30-12 45 0s30 12 45 0" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/>',
- fe:'<path d="M60 110V60" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M60 64c-24 0-34-18-34-34 22 0 34 12 34 34zM60 74c18 0 30-14 30-30-18 0-30 10-30 30z" fill="#fff"/>',
- es:'<path d="M60 36c-12-8-28-10-44-6v66c16-4 32-2 44 6 12-8 28-10 44-6V30c-16-4-32-2-44 6z" fill="#fff"/>'};
+const firstOpen=()=>{for(const l of ED)for(let i=0;i<l.s.length;i++)if(!S.known[secId(l,i)])return[l,i];return[ED[0],0]};
 
 const CHEV='<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></span>';
-const dmTotal=()=>(window.DM||[]).reduce((a,g)=>a+g.p.length,0),dmKnown=()=>Object.keys(S.dm).length;
 /* ---- render: today ---- */
 function renderToday(){
- const n=nextIdx(),done=readIdx().length;
- $('hLab').textContent=n>239?'Book of Mormon':'Today\'s chapter';
- $('hCh').textContent=n>239?'Finished':CH[n-1].name;
- $('hSub').textContent=n>239?'All 239 chapters. Start again whenever you want.':'One chapter together, out loud. One verse counts.';
+ const d=doneToday(),n=d||nextIdx(),end=n>239;
+ $('hLab').textContent=end?'Book of Mormon':d?'Done for today ✓':'Today\'s chapter';
+ $('hCh').textContent=end?'Finished':CH[n-1].name;
+ $('hSub').textContent=end?'All 239 chapters. Start again whenever you want.':X.ch[n-1].t+'.';
  const [fl,fi]=firstOpen();
  const rows=[
-  ['#'+secId(fl,fi),'Lesson to practice',fl.n+' · '+fl.s[fi].t],
-  ['#reading-all','Book of Mormon',done+' of 239 chapters'],
-  ['#reading-dm','Doctrinal Mastery',dmKnown()+' of '+dmTotal()+' known'],
+  ['#'+secId(fl,fi),'Message to work on',fl.t+', '+fl.s[fi].t],
   ['#sacrament','Sunday','Sacrament journal'],
   ['sheet:pray','Praying in Spanish','The 3 forms'],
   ['sheet:prayers','Sacrament prayers','El pan y el agua']];
@@ -464,74 +461,77 @@ function renderToday(){
 }
 
 /* ---- render: reading ---- */
-let editing=0;
+const bar=set=>{let at=0;return BOOKS.map(([b,c])=>{let k=0;for(let i=1;i<=c;i++)if(set.has(at+i))k++;at+=c;return `<i style="flex:${c}"><u style="width:${(k/c*100).toFixed(1)}%"></u></i>`}).join('')};
+const folk=ps=>ps.map(([n,t])=>`<p><b>${esc(n)}:</b> ${esc(t)}</p>`).join('');
 function renderReading(){
- const r=readIdx(),n=nextIdx(),set=new Set(r);
- $('rDone').textContent=r.length;$('rCount').textContent=r.length+' of 239 chapters read';
- let at=0;$('books').innerHTML=BOOKS.map(([b,c])=>{let k=0;for(let i=1;i<=c;i++)if(set.has(at+i))k++;at+=c;return `<i style="flex:${c}"><u style="width:${(k/c*100).toFixed(1)}%"></u></i>`}).join('');
- if(!editing){$('rNextLab').textContent=n>239?'Done':'Next chapter';$('rNext').textContent=n>239?'You finished the book':CH[n-1].name;$('rSave').disabled=n>239}
- const list=r.sort((a,b)=>b-a);
- $('notes').innerHTML=list.length?list.map(i=>{const x=S.readings[i]||{};
-  const ps=[['Jacob',x.j],['Sydney',x.s],['Questions',x.q]].filter(p=>p[1]).map(([w,t])=>`<p><span class="who">${w}</span>${esc(t)}</p>`).join('');
-  return `<div class="note"><h4>${esc(CH[i-1].name)}<span>${x.date?esc(nice(x.date)):''}</span></h4>${ps}<div class="acts"><button class="link" type="button" data-edit="${i}">Edit</button><button class="link" type="button" data-del="${i}" style="color:var(--soft)">Delete</button></div></div>`}).join('')
-  :'<p class="empty">Nothing yet. After you read, write one line each and save it.</p>';
+ const r=readIdx(),set=new Set(r),d=doneToday(),n=d||nextIdx();
+ /* today, left: the chapter */
+ if(n>239){$('dayL').innerHTML=`<p class="lab">Book of Mormon</p><h2>Finished</h2><button class="btn" type="button" data-start="1">Start again at 1 Nefi 1</button>`;$('dayR').innerHTML=''}
+ else{
+  const c=X.ch[n-1],e=X.eras[c.e],must=e.p.filter(p=>p[2]),less=e.p.filter(p=>!p[2]),prev=n>1?n-1:0;
+  $('dayL').innerHTML=`<p class="lab">${d?'You read this today':'Read this today'}</p><h2>${esc(CH[n-1].name)}</h2><p class="t">${esc(c.t)}</p>
+   ${d?`<p class="done">✓ Done for today</p>${d<239?'<button class="link" type="button" id="oneMore">Read one more</button>':''}`:'<button class="btn" type="button" id="readIt">I read it</button>'}
+   <a class="link" href="${spanish(n)}" target="_blank" rel="noopener">Open it in Spanish ↗</a>
+   <div class="books" aria-hidden="true">${bar(set)}</div>
+   <div class="meta"><p>${r.length} of 239 chapters</p>${d?(nextIdx()<=239?`<p>Tomorrow: ${esc(CH[nextIdx()-1].name)}</p>`:''):S.readings[prev]?`<p>Last time: ${esc(CH[prev-1].name)}, ${esc(X.ch[prev-1].t)}</p>`:''}</div>`;
+  /* today, right: what's going on, from the Book of Mormon guide */
+  $('dayR').innerHTML=`<div class="part" style="--c:${e.c}"><b>${esc(e.n)}</b><span>${esc(e.y)}. ${esc(e.lead)}</span></div>
+   <div class="two"><div class="col"><div class="box evt"><h3>What's going on</h3><ol>${c.l.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${c.x?`<details class="more"><summary>Verse by verse, with what scholars say</summary>${c.x}</details>`:''}</div>
+   <div class="box ppl"><h3>⭐ Must know</h3>${folk(must)}${less.length?`<details class="more"><summary>${less.length} more ${less.length>1?'people':'person'}</summary>${folk(less)}</details>`:''}</div></div>
+   <figure class="map"><button type="button" aria-label="Make the map bigger"><img src="library/bom/img/${c.m}" alt="${esc(c.mc)}"></button><figcaption>${esc(c.mc)}. Tap it to make it big.</figcaption></figure></div>
+   <a class="link" style="display:inline-flex;align-items:center;text-decoration:none;margin-top:14px" href="#lib-bom/ch${n}">See it in the whole story →</a>`;
+ }
+ /* everything */
+ $('rDone').textContent=r.length;$('books').innerHTML=bar(set);
+ const open=new Set(all('#allBooks details[open]').map(x=>x.dataset.b)),cur=nextIdx();
+ $('allBooks').innerHTML=BOOKS.map(([b,c],bi)=>{const f=first[bi],ids=[...Array(c)].map((_,i)=>f+i),k=ids.filter(i=>set.has(i)).length;
+  return `<details class="bk" data-b="${bi}"${open.has(''+bi)||(!open.size&&ids.includes(cur))?' open':''}><summary><b>${esc(b)}</b><span>${k===c?'✓ all '+c:k+' of '+c}</span></summary><ul class="chs">${ids.map(i=>`<li><button class="o" type="button" data-rd="${i}" aria-pressed="${set.has(i)}" aria-label="I read ${esc(CH[i-1].name)}"><i>✓</i></button><button class="${i===cur?'on':''}" type="button" data-start="${i}">${esc(CH[i-1].name)}${i===cur?' (you are here)':''}<br><small>${esc(X.ch[i-1].t)}</small></button></li>`).join('')}</ul></details>`}).join('');
  let a2=0;$('bkList').innerHTML=BOOKS.map(([b,c])=>{let k=0;for(let i=1;i<=c;i++)if(set.has(a2+i))k++;a2+=c;return `<li class="${k===c?'done':''}"><b>${esc(b)}</b><span>${k}/${c}</span></li>`}).join('');
+ /* notes written before writing moved to the journal: still here to read */
+ const old=r.filter(i=>{const x=S.readings[i];return x.j||x.s||x.q}).sort((a,b)=>b-a);
+ $('oldNotes').innerHTML=old.length?`<details class="bk"><summary><b>Old notes</b><span>${old.length}</span></summary>${old.map(i=>{const x=S.readings[i];return `<div class="note"><h4>${esc(CH[i-1].name)}<span>${x.date?esc(nice(x.date)):''}</span></h4>${[['Jacob',x.j],['Sydney',x.s],['Questions',x.q]].filter(p=>p[1]).map(([w,t])=>`<p><span class="who">${w}</span>${esc(t)}</p>`).join('')}</div>`}).join('')}</details>`:'';
 }
-function resetForm(){editing=0;['rJ','rS','rQ'].forEach(i=>$(i).value='');$('rDate').value=ymd(new Date());$('rCancel').hidden=true;$('rSave').textContent='Save chapter';renderReading()}
-$('rForm').addEventListener('submit',e=>{e.preventDefault();
- const i=editing||nextIdx();if(i>239)return;
- const j=$('rJ').value.trim(),s=$('rS').value.trim(),q=$('rQ').value.trim(),date=$('rDate').value||ymd(new Date());
- S.readings[i]={date,j,s,q,at:Date.now()};save();
- const wasEdit=!!editing;resetForm();renderToday();
- toast(wasEdit?'Saved':'Saved. Next: '+(i<239?CH[i].name:'done'));
+/* every change to what you read goes through here, so Undo always works */
+function change(fn,msg,after){const old=JSON.stringify(S);fn();save();renderReading();renderToday();if(msg)toast(msg,after?after.fn:()=>{S=fresh(JSON.parse(old));save();renderReading();renderToday()},after&&after.label)}
+const mark=(i,date)=>{S.readings[i]={...S.readings[i],date,at:Date.now()}};
+document.querySelector('[data-view=reading]').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='readIt'){const i=nextIdx();change(()=>{mark(i,today());S.cur=i+1;S.more=''},CH[i-1].name+' done');scrollTo(0,0)}
+ else if(b.id==='oneMore'){change(()=>{S.more=today()});scrollTo(0,0)}
+ else if(b.dataset.rd){const i=+b.dataset.rd;change(()=>{if(S.readings[i])delete S.readings[i];else mark(i,'')},S.readings[i]?'Took the check off '+CH[i-1].name:'Checked '+CH[i-1].name)}
+ else if(b.dataset.start){const i=+b.dataset.start,before=[...Array(i-1)].map((_,k)=>k+1).filter(k=>!S.readings[k]);
+  change(()=>{S.cur=i;S.more=today()},'You are on '+CH[i-1].name,before.length?{label:before.length>1?`Check the ${before.length} before it`:'Check the one before it',fn:()=>change(()=>before.forEach(k=>mark(k,'')),'Checked '+before.length)}:null);location.hash='reading';scrollTo(0,0)}
+ else if(b.closest('.map')){const i=b.querySelector('img'),z=$('zoom'),m=new Image();m.src=i.src;m.alt=i.alt;z.replaceChildren(m);z.hidden=false;z.scrollTop=0;z.focus()}
 });
-$('rCancel').addEventListener('click',resetForm);
-$('notes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.edit){const i=+b.dataset.edit,x=S.readings[i]||{};editing=i;$('rJ').value=x.j||'';$('rS').value=x.s||'';$('rQ').value=x.q||'';$('rDate').value=x.date||ymd(new Date());$('rNextLab').textContent='Editing';$('rNext').textContent=CH[i-1].name;$('rSave').textContent='Save changes';$('rSave').disabled=false;$('rCancel').hidden=false;history.replaceState(null,'','#reading');showSeg('today');scrollTo(0,0);return}
- if(b.dataset.del){const i=+b.dataset.del,old=S.readings[i];delete S.readings[i];save();renderReading();renderToday();toast('Deleted '+CH[i-1].name,()=>{S.readings[i]=old;save();renderReading();renderToday()})}
-});
+$('zoom').addEventListener('click',()=>$('zoom').hidden=true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('zoom').hidden=true});
 const SKEY='sacrament-journal-entries';
 const getSac=()=>{try{return JSON.parse(localStorage.getItem(SKEY)||'{}')||{}}catch(e){return{}}};
-$('bkCopy').addEventListener('click',async()=>{const t=JSON.stringify({...S,sacrament:getSac()});try{await navigator.clipboard.writeText(t);toast('Backup copied')}catch(e){$('bkBox').hidden=false;$('bkText').value=t;$('bkText').select();toast('Select and copy the text')}});
-$('bkLoad').addEventListener('click',()=>{$('bkBox').hidden=!$('bkBox').hidden;$('bkText').value=''});
-$('bkGo').addEventListener('click',()=>{try{const o=JSON.parse($('bkText').value);if(!o||typeof o!=='object'||!o.readings)throw 0;const old=S;S={readings:o.readings||{},known:o.known||{},dm:o.dm||{}};save();if(o.sacrament&&typeof o.sacrament==='object'){try{localStorage.setItem(SKEY,JSON.stringify(o.sacrament))}catch(e){}const f=$('sacFrame');if(f.src)f.src='sacrament.html?r='+Date.now()}renderAll();$('bkBox').hidden=true;toast('Restored',()=>{S=old;save();renderAll()})}catch(e){toast('That text is not a backup')}});
+$('bkCopy').addEventListener('click',async()=>{const t=JSON.stringify({...S,sacrament:getSac()});try{await navigator.clipboard.writeText(t);toast('Backup copied. Paste it in Notes.')}catch(e){$('bkBox').hidden=false;$('bkText').value=t;$('bkText').select();toast('Select and copy the text')}});
+$('bkGo').addEventListener('click',async()=>{let o;try{o=JSON.parse(await navigator.clipboard.readText());if(!o||typeof o!=='object'||!o.readings)throw 0}catch(e){toast('Copy your backup text first, then tap this');return}
+ const old=S,oldSac=localStorage.getItem(SKEY),sac=t=>{try{t===null?localStorage.removeItem(SKEY):localStorage.setItem(SKEY,t)}catch(e){}const f=$('sacFrame');if(f.src)f.src='sacrament.html?r='+Date.now()};
+ S=fresh(o);save();if(o.sacrament&&typeof o.sacrament==='object')sac(JSON.stringify(o.sacrament));renderAll();toast('Restored',()=>{S=old;save();sac(oldSac);renderAll()})});
 
-/* ---- doctrinal mastery ---- */
-const DMS=window.DM||[];
-let dmB=0;const DMSHORT=['BoM','OT','NT','D&C'];
-function renderDM(){
- $('dmBooks').innerHTML=DMS.map((g,gi)=>`<a href="#reading-dm" role="tab" data-dmb="${gi}" aria-selected="${gi===dmB}">${esc(DMSHORT[gi]||g.en)}</a>`).join('');
- $('dmList').innerHTML=DMS.length?DMS.map((g,gi)=>{if(gi!==dmB)return'';const k=g.p.filter((_,i)=>S.dm[gi+'-'+i]).length;
-  return `<div class="dmhead"><h3>${esc(g.b)}</h3><span>${k} of ${g.p.length} known</span></div><ul class="dm">${g.p.map((x,i)=>{const on=!!S.dm[gi+'-'+i];
-   return `<li><button type="button" data-dm="${gi}-${i}" aria-pressed="${on}"><b>${esc(x.r)}</b><span>${esc(x.ks||x.k)}</span><i>${on?'✓':''}</i></button></li>`}).join('')}</ul>`}).join('')
-  :'<p class="empty">List not loaded.</p>';
+/* ---- lessons: one page per part, every point in its own row ---- */
+const subs=b=>b?`<ul>${b.map(x=>`<li>${esc(x.t)}${subs(x.b)}</li>`).join('')}</ul>`:'';
+const point=(p,i)=>`<div class="pt${p.t.startsWith('→')?' to':''}"><i>${i+1}</i><div><p>${esc(p.t)}</p>${subs(p.b)}${p.r?`<blockquote><cite>${esc(p.r)}</cite>${esc(p.q||'')}</blockquote>`:''}</div></div>`;
+const secs=l=>l.s.map((s,i)=>{const id=secId(l,i),ok=!!S.known[id];
+ return `<div class="sec" id="${id}"><div class="sech"><h3>${esc(s.t)}</h3><button class="know" type="button" data-know="${id}" aria-pressed="${ok}">${ok?'✓ I know it':'I know it?'}</button></div>${s.p.map(point).join('')}</div>`}).join('');
+const count=l=>{const k=knownCount(l);return k===l.s.length?(k>1?'✓ all '+k+' parts':'✓')+' known':k+' of '+l.s.length+(l.s.length>1?' parts':' part')+' known'};
+function renderLessons(){
+ const hide='<button type="button" class="link" data-hide>Hide the words</button>';
+ $('fullJump').innerHTML=L.map(l=>`<a href="#${l.id}">${esc(l.n)}</a>`).join('')+hide;
+ $('full').innerHTML=L.map(l=>`<article class="les" id="${l.id}" style="--c:${l.c}"><div class="lhead"><h2>${esc(l.n)}: ${esc(l.t)}</h2><p data-count="${l.id}">${count(l)}</p></div>${secs(l)}</article>`).join('');
+ $('edJump').innerHTML=hide;
+ $('edited').innerHTML=[['Lessons',ED.filter(l=>l.k==='l')],['Messages',ED.filter(l=>l.k!=='l')]].map(([h,ls])=>`<p class="gh" style="margin-left:0">${h}</p>`+ls.map(l=>`<details class="les" id="${l.id}" style="--c:${l.c}"><summary><div class="lhead"><h2>${esc(l.t)}</h2><p data-count="${l.id}">${count(l)}</p></div></summary>${secs(l)}</details>`).join('')).join('');
 }
-$('dmBooks').addEventListener('click',e=>{const b=e.target.closest('[data-dmb]');if(!b)return;e.preventDefault();dmB=+b.dataset.dmb;renderDM()});
-$('dmList').addEventListener('click',e=>{const b=e.target.closest('[data-dm]');if(!b)return;const k=b.dataset.dm;if(S.dm[k])delete S.dm[k];else S.dm[k]=Date.now();save();renderDM();renderToday()});
-
-/* ---- render: lessons ---- */
-function renderTiles(){
- $('tiles').innerHTML=L.map(l=>{const k=knownCount(l),n=l.s.length;
-  return `<a class="tile" href="#${l.id}" style="--c:${l.c}"><svg viewBox="0 0 120 130" aria-hidden="true">${ICON[l.id]||''}</svg><small>${esc(l.n)} · ${k} of ${n} known</small><b>${esc(l.t)}</b><span>${esc(l.d)}</span><div class="pb"><i style="width:${n?k/n*100:0}%"></i></div></a>`}).join('');
- const [fl,fi]=firstOpen();$('lCont').href='#'+secId(fl,fi);$('lContT').textContent=fl.n+' · '+fl.s[fi].t;
-}
-function renderLesson(l){
- const k=knownCount(l),n=l.s.length,[,fi]=(()=>{for(let i=0;i<n;i++)if(!S.known[secId(l,i)])return[l,i];return[l,0]})();
- $('lessonPage').innerHTML=`<div class="lhero" style="--c:${l.c}"><div class="wrap"><p class="lab" style="color:#fff;opacity:.85">${esc(l.n)}</p><h2>${esc(l.t)}</h2><p>${esc(l.d)}</p><div class="pb"><i style="width:${k/n*100}%"></i></div><p style="font-size:15px;margin-top:6px">${k} of ${n} parts known</p><a class="btn" href="#${secId(l,fi)}">${k?'Keep going':'Start'}</a></div></div>
- <div class="wrap" style="--c:${l.c}"><ul class="secs">${l.s.map((s,i)=>{const ok=S.known[secId(l,i)];return `<li><a href="#${secId(l,i)}"><span class="n ${ok?'ok':''}">${ok?'✓':i+1}</span><span><b>${esc(s.t)}</b><small>${s.p.length} points</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color:var(--soft)"><path d="M9 5l7 7-7 7"/></svg></a></li>`}).join('')}</ul></div>`;
-}
-let shown=false;
-function renderSection(l,i){
- const s=l.s[i],id=secId(l,i),ok=!!S.known[id],last=i===l.s.length-1;
- const nextHref=last?'#'+l.id:'#'+secId(l,i+1);
- $('sectionPage').innerHTML=`<div class="wrap" style="--c:${l.c}"><div class="prog">${l.s.map((_,j)=>`<i class="${j===i?'on':S.known[secId(l,j)]?'ok':''}"></i>`).join('')}</div>
- <div class="stitle"><small>${esc(l.n)} · ${esc(l.t)} · part ${i+1} of ${l.s.length}</small><h2>${esc(s.t)}</h2></div>
- ${shown?`<ol class="pts">${s.p.map(p=>`<li>${esc(p.t)}${p.r?`<blockquote><cite>${esc(p.r)}</cite>${esc(p.q||'')}</blockquote>`:''}</li>`).join('')}</ol>`
- :`<div class="try"><b>${s.p.length} points.</b>Say it from memory first, out loud. Then check.</div><div class="snav"><button class="btn" type="button" id="showPts" style="margin-left:0">Show the points</button></div>`}
- <div class="snav">${i>0?`<a class="ghost" href="#${secId(l,i-1)}">Previous</a>`:''}<button class="ghost know" type="button" id="know" aria-pressed="${ok}">${ok?'✓ I know it':'I know it'}</button><a class="btn" href="${nextHref}">${last?'Finish':'Next'}</a></div></div>`;
- const sp=$('showPts');if(sp)sp.addEventListener('click',()=>{shown=true;renderSection(l,i)});
- $('know').addEventListener('click',()=>{if(S.known[id])delete S.known[id];else S.known[id]=Date.now();save();renderSection(l,i);renderTiles();renderToday()});
-}
+document.querySelector('[data-view=lessons]').addEventListener('click',e=>{
+ const k=e.target.closest('[data-know]'),h=e.target.closest('[data-hide]'),p=e.target.closest('.pt');
+ if(k){const id=k.dataset.know,on=!S.known[id];if(on)S.known[id]=Date.now();else delete S.known[id];save();k.setAttribute('aria-pressed',on);k.textContent=on?'✓ I know it':'I know it?';
+  [...L,...ED].forEach(l=>{const c=document.querySelector(`[data-count="${l.id}"]`);if(c)c.textContent=count(l)});renderToday()}
+ else if(h){const q=e.currentTarget.classList.toggle('quiz');all('.pt.see').forEach(x=>x.classList.remove('see'));all('[data-hide]').forEach(x=>x.textContent=q?'Show the words':'Hide the words');if(q)toast('Say it out loud, then tap it to check')}
+ else if(p&&e.currentTarget.classList.contains('quiz'))p.classList.toggle('see')
+});
 
 /* ---- sacrament frame (load once) ---- */
 function loadSac(){const f=$('sacFrame');if(!f.src)f.src='sacrament.html'}
@@ -539,9 +539,9 @@ function loadSac(){const f=$('sacFrame');if(!f.src)f.src='sacrament.html'}
 /* ---- study pages (copies of my artifacts, in library/<id>/) ---- */
 const LIB=[
  {g:'Scriptures',c:'#b5832f',items:[
-  {id:'bom',h:'Book of Mormon',t:'Book of Mormon',s:'Maps, family trees, the wars'},
-  {id:'ot',h:'Old Testament',t:'Old Testament',s:'Israel Through Time: 17 maps'},
-  {id:'nt',h:'New Testament',t:'New Testament',s:'Maps, timeline, Paul\'s journeys'},
+  {id:'bom',h:'Book of Mormon',t:'Book of Mormon',s:'The whole story in 12 parts, and where you are'},
+  {id:'ot',h:'Old Testament',t:'Old Testament',s:'Creation to Malachi, and who ruled when'},
+  {id:'nt',h:'New Testament',t:'New Testament',s:'Jesus\'s life and Paul\'s trips'},
   {href:'#bomnotes',t:'My BoM notes',s:'8 lines, the wars, 15 books'}]},
  {g:'Commentaries',sub:'What the scholars say',c:'#2f6d9c',items:[
   {url:'https://followhim.co/',t:'followHIM',s:'Hank Smith + John Bytheway'},
@@ -574,46 +574,39 @@ function renderLib(){
  <p class="gh">More</p><ul class="ig">${rest.map(g=>`<li><a href="#shelf-${LKEY[g.g]}"><span class="t"><b>${esc(g.g)}</b>${g.sub?`<small>${esc(g.sub)}</small>`:''}</span><span class="end">${g.items.length}</span>${CHEV}</a></li>`).join('')}</ul>`;
 }
 function renderShelf(g){$('shelf').innerHTML=`<p class="gh">${esc(g.sub||g.g)}</p><ul class="ig">${g.items.map(libRow).join('')}</ul>`}
-function openLib(x){const f=$('libFrame'),u='library/'+x.id+'/index.html';if(f.dataset.u!==u){f.dataset.u=u;f.src=u}}
+function openLib(x,at){const f=$('libFrame'),u='library/'+x.id+'/index.html'+(at?'#'+at:'');if(f.dataset.u!==u){f.dataset.u=u;f.src=u}}
 
 /* ---- router ---- */
 const TITLES={today:'Today',reading:'Reading',lessons:'Lessons',sacrament:'Sacrament',book:'Library',bomnotes:'My notes'};
-const SEG={reading:'today','reading-all':'all','reading-dm':'dm'};
-function showSeg(sg){all('[data-pane]').forEach(x=>x.classList.toggle('on',x.dataset.pane===sg));all('.seg a').forEach(a=>a.setAttribute('aria-selected',a.dataset.seg===sg))}
-let lastLessonHash='#lessons',libFrom='book';
+const SEG={reading:['reading','today'],'reading-all':['reading','all'],'reading-dm':['reading','all'],lessons:['lessons','full'],'lessons-edited':['lessons','edited']};
+function showSeg(v,sg){const r=document.querySelector(`[data-view=${v}]`);all('[data-pane]',r).forEach(x=>x.classList.toggle('on',x.dataset.pane===sg));all('.seg a',r).forEach(a=>a.setAttribute('aria-selected',a.dataset.seg===sg))}
+let libFrom='book';
 function route(){
  const h=(location.hash||'#today').slice(1);
- let view=TITLES[h]?h:SEG[h]?'reading':'today',sub=false;
- if(SEG[h])showSeg(SEG[h]);
- const lm=h.match(/^(l1|l2|l3|fe|es)(?:-(\d+))?$/),bm=h.match(/^lib-([a-z0-9-]+)$/),sm=h.match(/^shelf-([a-z0-9]+)$/),sg=sm&&LIB.find(g=>LKEY[g.g]===sm[1]);
- $('lessonsHome').hidden=true;$('lessonPage').hidden=true;$('sectionPage').hidden=true;
+ let view=TITLES[h]?h:SEG[h]?SEG[h][0]:'today',sub=false,spot=null;
+ if(SEG[h])showSeg(...SEG[h]);
+ const lm=h.match(/^(l\d|e\d|fe|es)(?:-(\d+))?$/),bm=h.match(/^lib-([a-z0-9-]+)(?:\/(\w+))?$/),sm=h.match(/^shelf-([a-z0-9]+)$/),sg=sm&&LIB.find(g=>LKEY[g.g]===sm[1]);
  if(sg){view='shelf';sub=true;renderShelf(sg);$('ttl').textContent=sg.g;libFrom=h}
- else if(bm&&LIBBY[bm[1]]){const x=LIBBY[bm[1]];view='libview';sub=true;openLib(x);$('ttl').textContent=x.h||x.t}
- else if(lm){view='lessons';sub=true;const l=L.find(x=>x.id===lm[1]);
-  if(l&&lm[2]&&+lm[2]>=1&&+lm[2]<=l.s.length){if(lastLessonHash!=='#'+h)shown=false;renderSection(l,+lm[2]-1);$('sectionPage').hidden=false;$('ttl').textContent=l.s[+lm[2]-1].t}
-  else if(l){renderLesson(l);$('lessonPage').hidden=false;$('ttl').textContent=l.n}
-  lastLessonHash='#'+h;
- }else{if(view==='lessons'){renderTiles();$('lessonsHome').hidden=false}$('ttl').textContent=TITLES[view]}
+ else if(bm&&LIBBY[bm[1]]){const x=LIBBY[bm[1]];view='libview';sub=true;openLib(x,bm[2]);if(bm[2])libFrom='reading';$('ttl').textContent=x.h||x.t}
+ else if(lm){view='lessons';showSeg('lessons',lm[1][0]==='l'?'full':'edited');spot=$(h)||$(lm[1]);$('ttl').textContent='Lessons'}
+ else $('ttl').textContent=TITLES[view];
  if(view==='sacrament')loadSac();
- if(view==='reading'&&!editing)$('rDate').value=$('rDate').value||ymd(new Date());
  if(view==='bomnotes')sub=true;
  if(view==='book')libFrom='book';
  document.body.classList.toggle('sub',sub);
  all('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===view));
  const tab=view==='libview'||view==='bomnotes'||view==='shelf'?'book':view;
  all('nav.tabs a').forEach(a=>{if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- scrollTo(0,0);
+ if(spot){const d=spot.closest('details');if(d)d.open=true;spot.scrollIntoView()}else scrollTo(0,0);
 }
-$('back').addEventListener('click',()=>{const h=location.hash.slice(1),m=h.match(/^(l1|l2|l3|fe|es)-\d+$/);
- if(/^lib-/.test(h)){location.hash=libFrom;return}
- if(/^lib-|^bomnotes$|^shelf-/.test(h)){location.hash='book';return}
- location.hash=m?m[1]:'lessons'});
+$('back').addEventListener('click',()=>{location.hash=/^lib-/.test(location.hash.slice(1))?libFrom:'book'});
 addEventListener('hashchange',route);
 
-function renderAll(){renderToday();renderReading();renderTiles();renderLib();renderDM()}
+function renderAll(){renderToday();renderReading();renderLessons();renderLib()}
 $('date').textContent=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
-$('rDate').value=ymd(new Date());
 renderAll();route();
+/* left open overnight: show the new day */
+let day=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&day!==today()){day=today();$('date').textContent=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});renderToday();renderReading()}});
 }
 </script>
 </body>
