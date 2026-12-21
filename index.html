@@ -211,8 +211,8 @@ h3.h{font-size:24px;margin-top:34px}
 .lc{display:grid;gap:20px;--card:var(--bg);--muted:var(--soft);--green:light-dark(#1f7a35,#30d158);--red:light-dark(#d70015,#ff6961);--gold:light-dark(#9a6b00,#ffd60a);--pp:light-dark(#8e3fc0,#af52de);--bb:light-dark(#0066d6,#0a84ff)}
 .lc h3{font-family:inherit}
 .fold:not([open])+.last{display:none}
-.maps{margin-top:22px}.maps:empty{display:none}
-.lc .cd{display:flex;flex-direction:column;align-items:stretch}
+.maps{margin-top:22px}.map[hidden]{display:none}.maps:empty{display:none}
+.lc .cd{display:flex;flex-direction:column;align-items:stretch;flex:1 0 auto}
 .lc .cd>.bx{flex:1 1 auto;display:flex;flex-direction:column}
 .lc .dt{align-self:start;background:var(--k);color:#fff;font-weight:700;font-size:13px;border-radius:99px;padding:4px 12px;margin-bottom:7px}
 .lc .cd.k{--k:var(--pp);--t:light-dark(#8e3fc0,#d08cff)}
@@ -234,11 +234,11 @@ h3.h{font-size:24px;margin-top:34px}
 .lc .bx .why>b{color:var(--t)}
 .lc .pic{display:block;padding:0;border:0;background:none;cursor:zoom-in;margin-top:13px;width:100%}
 .lc .pic img{display:block;width:100%;height:auto;border-radius:12px}
-.lc .pic.ph{position:relative;flex:1 0 auto;height:var(--h)}
+.lc .pic.mp img{margin:0 auto}
+.lc .pic+.at{margin:5px 0 0!important}
+.lc .pic.ph{position:relative;flex:none;height:var(--h)}
 .lc .pic.ph img{position:absolute;inset:0;height:100%;object-fit:cover}
 .lc .bx .rule{margin-top:12px;grid-template-columns:minmax(0,1fr);font-size:15.5px;line-height:1.4}
-.lc .f{margin:0}
-.lc .f .pic{margin:0}
 .under{margin-top:22px}.under:empty{display:none}
 
 /* everything: tap a chapter to start there, tap the circle if you read it */
@@ -257,10 +257,10 @@ h3.h{font-size:24px;margin-top:34px}
 .chs .o[aria-pressed=true] i{background:light-dark(#1f7a35,#30d158);border-color:transparent;color:light-dark(#fff,#062b10)}
 .chs .on{color:var(--acc);font-weight:700}
 .chs small{color:var(--soft);font-size:15px;font-weight:400}
-@media(min-width:861px){.les1{grid-template-rows:auto 1fr}.les1 .fold{grid-column:2;grid-row:1}.les1 .last{grid-column:2;grid-row:2;align-self:start}.les1 .txt{grid-column:1;grid-row:1/3}.long .last{position:sticky;top:76px}.long .last img{max-height:calc(100vh - 250px);object-fit:contain;object-position:0 0}.les1 .bx>ol{flex:1 0 auto;align-content:space-evenly}}
+@media(min-width:861px){.les1{grid-template-rows:auto 1fr}.les1 .fold{grid-column:2;grid-row:1}.les1 .last{grid-column:2;grid-row:2;align-self:start}.les1 .txt{grid-column:1;grid-row:1/3}.long .last{position:sticky;top:76px}.long .last img{max-height:calc(100vh - 250px);object-fit:contain}.les1 .bx>ol{flex:1 0 auto;align-content:space-evenly}}
 @media(max-width:860px){.les1{grid-template-columns:minmax(0,1fr)}.fold{border:solid var(--line);border-width:1px 0;padding:4px 0;margin-bottom:8px}.fold[open]{border-bottom:0}.last{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:8px}.lh .btn{width:100%}.lh .go{width:100%}.vs{font-size:20px}}
 </style>
-<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Religion"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){if(window.top!==window)return;const mine="1797829049";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Religion"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){if(window.top!==window)return;const mine="1797829605";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
 <body>
 <header class="top">
  <button class="back" id="back" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
@@ -428,9 +428,9 @@ h3.h{font-size:24px;margin-top:34px}
  <ul><li><b>En el nombre de Jesucristo, amén.</b></li></ul>
 </template>
 
-<script src="lessons.js?v=1797829049"></script>
-<script src="edited.js?v=1797829049"></script>
-<script src="bom-context.js?v=1797829049"></script>
+<script src="lessons.js?v=1797829605"></script>
+<script src="edited.js?v=1797829605"></script>
+<script src="bom-context.js?v=1797829605"></script>
 <script>
 {
 const $=id=>document.getElementById(id), all=(q,r=document)=>[...r.querySelectorAll(q)];
@@ -513,23 +513,23 @@ async function fill(box){const i=+box.dataset.n,l=lang,w=box.querySelector('.w')
  catch(e){if(!box.isConnected||l!==lang)return;
   if(l==='es')try{const v=await words(i,'en');if(box.isConnected){w.innerHTML='<p class="wait">Spanish needs internet the first time. Here it is in English.</p>'+verses(v);box.lang='en';settle(box)}return}catch(e2){}
   w.innerHTML='<p class="wait">Could not load the chapter. Check your internet.</p><button class="ghost" type="button" data-again>Try again</button>'}}
-const mapFig=(f,t)=>{const [w,h]=X.size[f];return `<button type="button" class="pic" aria-label="Make the map bigger: ${esc(t)}"><img src="library/bom/img/${f}" width="${w}" height="${h}" alt="${esc(t)}"></button>`};
+const mapFig=(f,t)=>{const [w,h]=X.size[f];const k=X.cut[f];return `<button type="button" class="pic mp" aria-label="Make the map bigger: ${esc(t)}"><img src="library/bom/${k||'img/'+f}"${k?` data-full="library/bom/img/${f}"`:''} width="${w}" height="${h}" alt="${esc(t)}" style="width:min(100%,${Math.floor(400*w/h)}px)"></button>${X.battle.includes(f)?'<p class="at">Red attacks. Blue is the Nephites.</p>':''}`};
 let folded=innerWidth<861;
 function lesson(n,open){const c=X.ch[n-1],e=X.eras[c.e],v=TX[lang+n],nm=c.c.length+1,k=1+c.m2.length;
  const mp=mapFig(c.m,c.mc)+`<p class="at">${esc(c.mc)}. Tap it to make it big.</p>`;
- const cards=c.c.map(i=>X.cards[i].includes('bom/img/'+c.m+'"')?X.cards[i].replace(/<button type="button" class="pic".*?<\/button>/,''):X.cards[i]).join('');
+ const cards=c.c.map(i=>X.cards[i].includes('bom/img/'+c.m+'"')?X.cards[i].replace(/<button type="button" class="pic mp".*?<\/button>(<p class="at">Red.*?<\/p>)?/,''):X.cards[i]).join('');
  return `<div class="les1" data-w="${c.w||''}"><details class="fold" data-fold${open?' open':''}><summary>The story<span>${nm} cards, ${k} maps</span></summary>
    <div class="part" style="--c:${e.c}"><b>${esc(e.n)}</b><span>${esc(e.y)}. ${esc(e.lead)}</span></div>
    <div class="lc"><article class="cd e"><span class="dt">${esc(CH[n-1].name)}</span><div class="bx"><p class="tag">What happens here</p><h3>${esc(c.t)}</h3>${c.w?mp:''}<ol>${c.l.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${c.w?'':mp}${c.x?`<details class="more"><summary>Verse by verse, with what scholars say</summary>${c.x}</details>`:''}</div></article>
    ${cards}</div></details>
-  <div class="last"><div class="lc maps">${c.m2.map(([f,t])=>`<figure class="map" data-tall="${X.size[f][1]>1.5*X.size[f][0]?1:''}">${mapFig(f,t)}<figcaption>${esc(t)}</figcaption></figure>`).join('')}</div>
+  <div class="last"><div class="lc maps">${c.m2.map(([f,t])=>`<figure class="map">${mapFig(f,t)}<figcaption>${esc(t)}</figcaption></figure>`).join('')}</div>
    <a class="link" style="display:inline-flex;align-items:center;text-decoration:none;margin-top:10px" href="#lib-bom/ch${n}">See it in the whole story →</a></div>
   <div class="txt" data-n="${n}" lang="${lang}"><div class="lang">${mac?`<button type="button" data-lang="es" aria-pressed="${lang==='es'}">Español</button><button type="button" data-lang="en" aria-pressed="${lang==='en'}">English</button>`:`<a href="${spanish(n)}" target="_blank" rel="noopener" style="margin:0">Open it in Spanish ↗</a>`}</div>
    <div class="w">${v?verses(v):'<p class="wait">Getting the chapter…</p>'}</div>
    <div class="end">@@END@@</div><div class="lc under"></div></div></div>`}
-/* no gaps: when the chapter is short, some cards go under the words, so both sides end together */
+/* no gaps: when the chapter is short, people go left under the words (maps and events stay right), so both sides end together */
 function settle(box){const les=box.closest('.les1'),un=box.querySelector('.under'),fold=les.querySelector('.fold'),lc=fold.querySelector('.lc'),last=les.querySelector('.last'),maps=last.querySelector('.maps');
- les.querySelectorAll('.pin').forEach(x=>x.remove());
+ les.querySelectorAll('.pin,.xt').forEach(x=>x.remove());les.querySelectorAll('.map').forEach(x=>x.hidden=false);
  [...lc.querySelectorAll('.map')].reverse().forEach(x=>maps.prepend(x));
  if(!un.children.length)[...lc.children].forEach((x,i)=>x.dataset.o=i);
  les.querySelectorAll('.ph,.bx').forEach(x=>{x.style.height='';x.style.minHeight=''});
@@ -538,13 +538,18 @@ function settle(box){const les=box.closest('.les1'),un=box.querySelector('.under
  if(innerWidth<861||!fold.open||!box.offsetHeight||!box.querySelector('.vs'))return;
  const H=x=>x.getBoundingClientRect().height,L=box.lastElementChild.previousElementSibling.getBoundingClientRect().bottom-box.getBoundingClientRect().top,R=last.getBoundingClientRect().bottom-fold.getBoundingClientRect().top;
  if(L>=R-60){les.classList.add('long');while(maps.children.length>1)lc.append(maps.firstElementChild);
-  if(les.dataset.w){const m=lc.querySelector('.pic').cloneNode(true),f=document.createElement('figure');f.className='map pin';f.append(m);const t=document.createElement('figcaption');t.textContent=m.querySelector('img').alt;f.append(t);lc.append(...maps.children);maps.append(f)}return}
- const it=[...lc.children].slice(1).concat([...maps.children]),hs=it.map(x=>H(x)+20);let best=0,bd=R-L;
+  if(les.dataset.w||!maps.children.length){const m=lc.querySelector('.pic').cloneNode(true),f=document.createElement('figure');f.className='map pin';f.append(m);const t=document.createElement('figcaption');t.textContent=m.querySelector('img').alt;f.append(t);lc.append(...maps.children);maps.append(f)}return}
+ const it=[...lc.children].filter(x=>x.matches('.k,.s')),hs=it.map(x=>H(x)+20);let best=0,bd=R-L;
  for(let m=1;m<1<<it.length;m++){let t=0;for(let i=0;i<it.length;i++)if(m>>i&1)t+=hs[i];const d=Math.abs(R-L-2*t-22);if(d<bd-1){bd=d;best=m}}
  it.forEach((x,i)=>{if(best>>i&1)un.append(x)});
- /* what is left over: a photo on the short side grows, or its boxes share it */
- const lb=(un.children.length?un:un.previousElementSibling).getBoundingClientRect().bottom,rb=last.getBoundingClientRect().bottom,d=Math.abs(lb-rb),sh=lb<rb?un:lc,ph=sh.querySelector('.ph'),bx=[...sh.querySelectorAll('.bx')];
- if(d<6)return;if(ph)ph.style.height=ph.getBoundingClientRect().height+Math.min(d,320)+'px';else bx.forEach(x=>x.style.minHeight=x.getBoundingClientRect().height+Math.min(d/bx.length,70)+'px')}
+ /* what is left over: photos get a bit taller or shorter (190 to 360), then the boxes share the rest */
+ const D=()=>last.getBoundingClientRect().bottom-(un.children.length?un:un.previousElementSibling).getBoundingClientRect().bottom,ph=[...lc.querySelectorAll('.ph')];let d=D();
+ if(d>130){const g=[...maps.querySelectorAll('.map')].find(x=>x.innerHTML.includes('newworld'));if(d>450&&g&&maps.children.length>1){g.hidden=true;d=D()}
+  const xs=X.ch[box.dataset.n-1].p.map(i=>{const t=document.createElement('template');t.innerHTML=X.cards[i];const c=t.content.firstElementChild;c.classList.add('xt');un.append(c);return c}),hx=xs.map(x=>H(x)+20);let bm=0,bg=d;
+  for(let m=1;m<1<<xs.length;m++){let t=un.children.length>xs.length?0:22;for(let i=0;i<xs.length;i++)if(m>>i&1)t+=hx[i];const q=Math.abs(d-t);if(q<bg-1){bg=q;bm=m}}
+  xs.forEach((x,i)=>{if(!(bm>>i&1))x.remove()});d=D()}
+ if(ph.length&&Math.abs(d)>5)ph.forEach(x=>{const h=x.offsetHeight;x.style.height=Math.max(Math.min(h,190),Math.min(Math.max(h,360),h-d/ph.length))+'px'});
+ d=D();if(Math.abs(d)<6)return;const bx=[...(d>0?un:lc).querySelectorAll('.bx')];bx.forEach(x=>x.style.minHeight=H(x)+Math.min(Math.abs(d)/bx.length,90)+'px')}
 const settleAll=()=>all('.txt[data-n]').forEach(settle);document.fonts?.ready.then(()=>settleAll());
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(settleAll,120)});
 document.querySelector('[data-view=reading]').addEventListener('toggle',e=>{if(e.target.matches('.fold')){const b=e.target.closest('.les1').querySelector('.txt');settle(b)}},true);
@@ -585,7 +590,7 @@ document.querySelector('[data-view=reading]').addEventListener('click',e=>{
   change(()=>{S.cur=i;S.more=today()},'You are on '+CH[i-1].name,before.length?{label:before.length>1?`Check the ${before.length} before it`:'Check the one before it',fn:()=>change(()=>before.forEach(k=>mark(k,'')),'Checked '+before.length)}:null);location.hash='reading';scrollTo(0,0)}
  else if('again' in b.dataset){const x=b.closest('.txt');x.querySelector('.w').innerHTML='<p class="wait">Getting the chapter…</p>';fill(x)}
  else if(b.dataset.lang){lang=b.dataset.lang;try{localStorage.setItem(LKEY2,lang)}catch(e){}all('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lang===lang));all('.txt[data-n]').forEach(fill)}
- else if(b.classList.contains('pic')){const i=b.querySelector('img'),z=$('zoom'),m=new Image();m.src=i.src;m.alt=i.alt;z.replaceChildren(m);z.hidden=false;z.scrollTop=0;z.focus()}
+ else if(b.classList.contains('pic')){const i=b.querySelector('img'),z=$('zoom'),m=new Image();m.src=i.dataset.full||i.src;m.alt=i.alt;z.replaceChildren(m);z.hidden=false;z.scrollTop=0;z.focus()}
 });
 $('zoom').addEventListener('click',()=>$('zoom').hidden=true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('zoom').hidden=true});
