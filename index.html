@@ -170,6 +170,22 @@ h3.h{font-size:24px;margin-top:34px}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;display:none;align-items:center;gap:14px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600}
 .toast.on{display:flex}
 .toast button{border:0;background:none;color:inherit;text-decoration:underline;font-weight:700;min-height:36px}
+.mini{position:fixed;z-index:19;left:0;right:0;bottom:calc(63px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:4px;padding:6px max(10px,env(safe-area-inset-right,0px)) 6px max(10px,env(safe-area-inset-left,0px));background:var(--bar);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.mini[hidden]{display:none}
+.mini button{flex:none;display:grid;place-items:center;width:40px;height:44px;border:0;background:none;color:var(--ink);padding:0;font:700 12px/1 "Source Sans 3",sans-serif}
+.mini button svg{width:24px;height:24px}
+.mini #aPlay{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg)}
+.mini #aPlay svg{width:20px;height:20px}
+.mini .mt{flex:1;display:flex;flex-direction:column;gap:1px;padding:0 6px;overflow:hidden}
+.mini .mt b{font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .mt small{font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini input[type=range]{width:100%;height:18px;margin:0;accent-color:var(--acc)}
+body.mini-on main{padding-bottom:calc(196px + env(safe-area-inset-bottom,0px))}
+body.mini-on .toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
+@media(min-width:760px){.mini{left:50%;right:auto;width:min(560px,94vw);transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 96px);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.12)}}
+.vids .au button:before{border:0;width:16px;height:16px;background:currentColor;-webkit-mask:var(--hp) center/contain no-repeat;mask:var(--hp) center/contain no-repeat}
+.vids .au button[aria-pressed=true]:before{width:12px;height:12px;-webkit-mask:none;mask:none}
+.vids{--hp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M4 15v-3a8 8 0 0116 0v3'/%3E%3Crect x='3' y='14' width='5' height='7' rx='2' fill='black'/%3E%3Crect x='16' y='14' width='5' height='7' rx='2' fill='black'/%3E%3C/svg%3E")}
 @media(prefers-reduced-motion:no-preference){section[data-view].on{animation:fade .18s ease-out}@keyframes fade{from{opacity:.4}to{opacity:1}}}
 /* 2 choices on top of Reading and Lessons */
 .seg{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;padding:2px;border-radius:10px;background:var(--panel);max-width:460px}
@@ -189,7 +205,8 @@ h3.h{font-size:24px;margin-top:34px}
 /* two buttons, same look as Today / Everything */
 /* why this chapter matters: the same box is in the guide */
 .ym{margin:4px 0 20px;padding:14px 18px 15px;border-radius:16px;background:color-mix(in srgb,light-dark(#1f7a35,#30d158) 9%,var(--bg));box-shadow:inset 0 0 0 2px light-dark(#1f7a35,#30d158)}
-.ym h4{margin:0 0 8px;font-size:18px;line-height:1.25;letter-spacing:-.01em}
+.ym h4{margin:0 0 8px;font-size:18px;line-height:1.25;letter-spacing:-.01em}.ym h4+ul{margin-top:0}.ym ol+h4{margin-top:14px;padding-top:12px;border-top:.5px solid var(--line)}
+.ym ol.hp{margin:0;padding-left:22px;display:grid;gap:7px;font-size:17px;line-height:1.42}.ym ol.hp li::marker{font-weight:700;color:var(--soft)}
 .ym ul{margin:0;padding-left:19px;display:grid;gap:9px;font-size:17px;line-height:1.42}.ym li b{display:block;font-weight:650}
 .ym p{margin:12px 0 0;padding-top:10px;border-top:.5px solid var(--line);font-size:15.5px;line-height:1.42;color:var(--soft)}.ym p a{display:inline-block;margin-top:2px;font-size:14.5px}
 .vids{max-width:460px;margin:6px 0 18px}.vids ul{list-style:none;margin:0;padding:0}.vids li{border-bottom:1px solid var(--line)}
@@ -204,6 +221,34 @@ h3.h{font-size:24px;margin-top:34px}
 .vs{list-style:none;margin:6px 0 0;padding:0;font:400 20.5px/1.62 var(--serif);max-width:64ch}
 .vs li{margin:0 0 .72em}
 .vs b{font:700 13px/1 "Source Sans 3",sans-serif;color:var(--soft);margin-right:7px;vertical-align:.18em}
+/* marked verses: tap a verse, pick a color. The color sits behind the words like a real highlighter. */
+.vs li{cursor:pointer;border-radius:8px;scroll-margin:90px}
+.vs li.sel{background:var(--panel);box-shadow:0 0 0 8px var(--panel)}
+.vs li.mk .vt{background:color-mix(in srgb,var(--mc) 34%,transparent);-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:3px;padding:1px 0}
+.vs li.mk b{color:var(--mc2)}
+.m0{--mc:#f7c331;--mc2:light-dark(#8a6500,#f7c331)}.m1{--mc:#5aa9e6;--mc2:light-dark(#1f6aa5,#82b8db)}.m2{--mc:#57c27a;--mc2:light-dark(#1f7a35,#6fdc8c)}.m3{--mc:#f08a8a;--mc2:light-dark(#b3261e,#f4a3a3)}
+.vs .vn{display:block;margin:6px 0 2px;padding-left:10px;border-left:3px solid var(--mc,var(--line));font:italic 400 16px/1.45 "Source Sans 3",sans-serif;color:var(--soft)}
+.mbar{cursor:default;margin:12px 0 4px;font:400 15px/1.3 "Source Sans 3",sans-serif}
+.mbar .dots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mbar .dots button{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:62px;padding:6px 2px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:13px;font-weight:600;line-height:1.15}
+.mbar .dots button i{width:24px;height:24px;border-radius:50%;background:var(--mc)}
+.mbar .dots button[aria-pressed=true]{border-color:var(--mc2);box-shadow:inset 0 0 0 1px var(--mc2)}
+.mbar .dots button[aria-pressed=true] i{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--mc2)}
+.mbar .row{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px}
+.mbar textarea{margin-top:8px;min-height:72px;font-size:16px}.mbar textarea[hidden]{display:none}
+.mbar .hint{color:var(--soft);font-size:14px;margin-top:4px}
+.seg.s3{grid-template-columns:repeat(3,1fr)}
+/* Marked: every verse you marked */
+.mf{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 4px}
+.mf button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font-size:15px;font-weight:600}
+.mf button i{width:12px;height:12px;border-radius:50%;background:var(--mc)}
+.mf button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mlist .ig button.r{align-items:stretch}
+.mlist .bar{flex:none;width:5px;border-radius:3px;background:var(--mc)}
+.mlist .q{display:block;font:400 17px/1.45 var(--serif);margin-top:3px;color:var(--ink)}
+.mlist .nt{display:block;font-style:italic;color:var(--soft);font-size:15px;margin-top:4px}
+.mlist .ig b{font-weight:700;font-size:15px}
+.mempty{margin-top:22px;color:var(--soft)}
 .wait{color:var(--soft)}
 .end{margin:22px 0 8px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
 .fold{display:flex;flex-direction:column}
@@ -292,9 +337,9 @@ h3.h{font-size:24px;margin-top:34px}
 .chs .on{color:var(--acc);font-weight:700}
 .chs small{color:var(--soft);font-size:15px;font-weight:400}
 @media(min-width:861px){.les1{grid-template-rows:auto 1fr}.les1 .fold{grid-column:2;grid-row:1}.les1 .last{grid-column:2;grid-row:2;align-self:start}.les1 .txt{grid-column:1;grid-row:1/3}.long .last{position:sticky;top:76px}.long .last img{max-height:calc(100vh - 250px);object-fit:contain}.les1 .bx>ol{flex:1 0 auto;align-content:space-evenly}}
-@media(max-width:860px){.les1{grid-template-columns:minmax(0,1fr)}.fold{border:solid var(--line);border-width:1px 0;padding:4px 0;margin-bottom:8px}.fold[open]{border-bottom:0}.last{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:8px}.lh .btn{width:100%}.lh .go{width:100%}.vs{font-size:20px}}
+@media(max-width:860px){.les1{display:flex;flex-direction:column}.les1>.txt{display:contents}.les1>.fold,.les1>.last{order:1}.les1>.txt>*{order:2}.les1>.txt>:first-child{order:0}.les1{grid-template-columns:minmax(0,1fr)}.fold{border:solid var(--line);border-width:1px 0;padding:4px 0;margin-bottom:8px}.fold[open]{border-bottom:0}.last{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:8px}.lh .btn{width:100%}.lh .go{width:100%}.vs{font-size:20px}}
 </style>
-<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Religion"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){if(window.top!==window)return;const mine="1797881496";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Religion"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){if(window.top!==window)return;const mine="1798019378";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
 <body>
 <header class="top">
  <button class="back" id="back" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
@@ -333,10 +378,11 @@ h3.h{font-size:24px;margin-top:34px}
 <!-- READING -->
 <section data-view="reading">
  <div class="wrap wide blk">
-  <div class="seg" role="tablist" aria-label="Reading">
-   <a href="#reading" data-seg="today" role="tab">Today</a><a href="#reading-all" data-seg="all" role="tab">Everything</a>
+  <div class="seg s3" role="tablist" aria-label="Reading">
+   <a href="#reading" data-seg="today" role="tab">Today</a><a href="#reading-all" data-seg="all" role="tab">Everything</a><a href="#reading-marks" data-seg="marks" role="tab">Marked</a>
   </div>
   <div data-pane="today" id="dayL"></div>
+  <div data-pane="marks" id="marksL"></div>
   <div data-pane="all">
    <div class="big" style="margin-top:22px"><b id="rDone">0</b><span>of 239 chapters</span></div>
    <div class="books" id="books" aria-hidden="true"></div>
@@ -441,6 +487,14 @@ h3.h{font-size:24px;margin-top:34px}
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div><div class="x"><button class="link" type="button" id="shX">Done</button></div><div id="shBody"></div></div></div>
 <div class="zoom" id="zoom" hidden tabindex="-1" role="dialog" aria-label="Big picture"></div>
+<audio id="au" preload="none" playsinline></audio>
+<div class="mini" id="mini" hidden role="region" aria-label="Podcast player">
+ <button type="button" id="aPlay" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path id="aIcon" d="M7 4l13 8-13 8z"/></svg></button>
+ <div class="mt"><b id="aT"></b><small id="aS"></small><input type="range" id="aBar" min="0" max="1000" step="1" value="0" aria-label="Where you are in the podcast"></div>
+ <button type="button" id="aBack" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 108-8H8"/><path d="M10 1L7 4l3 3"/><text x="12" y="15.5" font-size="8" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">15</text></svg></button>
+ <button type="button" id="aFwd" aria-label="Forward 30 seconds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 11-8-8h4"/><path d="M14 1l3 3-3 3"/><text x="12" y="15.5" font-size="8" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">30</text></svg></button>
+ <button type="button" id="aX" aria-label="Stop and close the player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
 <div class="toast" id="toast" role="status"><span id="toastT"></span><button type="button" id="toastU">Undo</button></div>
 
 <template id="t-prayers">
@@ -466,10 +520,10 @@ h3.h{font-size:24px;margin-top:34px}
  <ul><li><b>En el nombre de Jesucristo, amén.</b></li></ul>
 </template>
 
-<script src="lessons.js?v=1797881496"></script>
-<script src="edited.js?v=1797881496"></script>
-<script src="bom-context.js?v=1797881496"></script>
-<script src="videos.js?v=1797881496"></script>
+<script src="lessons.js?v=1798019378"></script>
+<script src="edited.js?v=1798019378"></script>
+<script src="bom-context.js?v=1798019378"></script>
+<script src="videos.js?v=1798019378"></script>
 <script>
 {
 const $=id=>document.getElementById(id), all=(q,r=document)=>[...r.querySelectorAll(q)];
@@ -483,7 +537,8 @@ const L=(window.LESSONS||[]).filter(l=>/^l\d/.test(l.id)), ED=[...(window.EDITED
 /* ---- storage (this device) ---- */
 const KEY='religion-app-v1';
 /* cur = the chapter you are on. more = the day you asked for one more. dm = old checks from before Dec 2026, kept safe but not shown. */
-const fresh=o=>({readings:o.readings||{},known:o.known||{},dm:o.dm||{},cur:o.cur||0,more:o.more||''});
+/* marks = verses you marked: {"chapter:verse": {c: color key, t: the verse words, note, at: when}} */
+const fresh=o=>({readings:o.readings||{},known:o.known||{},dm:o.dm||{},cur:o.cur||0,more:o.more||'',marks:o.marks&&typeof o.marks==='object'?o.marks:{}});
 let S=fresh({});
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object')S=fresh(o)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save on this device')}};
@@ -548,22 +603,25 @@ async function words(i,l){ /* English is in the app. Spanish always comes from t
   v=[...d.querySelectorAll('p.verse')].map(p=>{p.querySelectorAll('.verse-number,sup').forEach(x=>x.remove());return p.textContent.replace(/\s+/g,' ').trim()})}
  else{const r=await fetch('text/'+i+'.json');if(!r.ok)throw 0;v=await r.json()}
  if(!v.length)throw 0;return TX[k]=v}
-const verses=v=>`<ol class="vs">${v.map((t,j)=>`<li><b>${j+1}</b>${esc(t)}</li>`).join('')}</ol>`;
+const vIn=(n,j,t)=>{const m=S.marks[n+':'+j];return `<b>${j}</b><span class="vt">${esc(t)}</span>${m&&m.note?`<span class="vn">${esc(m.note)}</span>`:''}`};
+const vCls=(n,j)=>{const m=S.marks[n+':'+j];return m?'mk m'+m.c:''};
+const verses=(v,n)=>`<ol class="vs" data-ch="${n}">${v.map((t,j)=>`<li data-v="${j+1}" class="${vCls(n,j+1)}">${vIn(n,j+1,t)}</li>`).join('')}</ol>`;
 async function fill(box){const i=+box.dataset.n,l=lang,w=box.querySelector('.w');
- try{const v=TX[l+i]||await words(i,l);if(box.isConnected&&l===lang){w.innerHTML=verses(v);box.lang=l;settle(box)}}
+ try{const v=TX[l+i]||await words(i,l);if(box.isConnected&&l===lang){w.innerHTML=verses(v,i);box.lang=l;settle(box)}}
  catch(e){if(!box.isConnected||l!==lang)return;
-  if(l==='es')try{const v=await words(i,'en');if(box.isConnected){w.innerHTML='<p class="wait">Could not get the Spanish. Here it is in English.</p>'+verses(v);box.lang='en';settle(box)}return}catch(e2){}
+  if(l==='es')try{const v=await words(i,'en');if(box.isConnected){w.innerHTML='<p class="wait">Could not get the Spanish. Here it is in English.</p>'+verses(v,i);box.lang='en';settle(box)}return}catch(e2){}
   w.innerHTML='<p class="wait">Could not load the chapter. Check your internet.</p><button class="ghost" type="button" data-again>Try again</button>'}}
 const mapFig=(f,t)=>{const [w,h]=X.size[f];const k=X.cut[f];return `<button type="button" class="pic mp" aria-label="Make the map bigger: ${esc(t)}"><img src="library/bom/${k||'img/'+f}"${k?` data-full="library/bom/img/${f}"`:''} width="${w}" height="${h}" alt="${esc(t)}" style="width:min(100%,${Math.floor(400*w/h)}px)"></button>${X.battle.includes(f)?'<p class="at">Red attacks. Blue is the Nephites.</p>':''}`};
 /* at most 3 videos for the chapter. The player opens right here, at the spot where the chapter starts. */
-const WHO={h:['Hank Smith','His BYU class'],j:['Jan Martin','BYU class'],t:['John Hilton','BYU professor'],u:['Jared Halverson','Verse by verse'],p:["Hank Smith\u2019s podcast",'']};
-function listen(n){if(!window.VID)return '';const nm=i=>CH[i-1].name;
- return `<div class="vids" lang="en"><p class="lab">Watch or listen</p><ul>${VID[n-1].map(([k,id,s,a,z,x,two],j)=>{const [who,kind]=WHO[k];
+const WHO={h:['Hank Smith','His BYU class'],t:['John Hilton','BYU professor'],u:['Jared Halverson','Verse by verse'],p:["Hank Smith\u2019s podcast",'']};
+function listen(n){if(!window.VID)return '';const nm=i=>CH[i-1].name,A=window.AUD&&AUD[n-1];
+ const au=A?`<li class="au"><button type="button" data-aud="${n}" aria-pressed="${aOn(n)}"><b>${A[7]==='t'?'John Hilton\u2019s class (audio)':'Hank Smith\u2019s podcast'}</b><small>${A[7]==='t'?'His BYU class':'With '+esc(A[2])}. Keeps playing when you leave the app. ${A[4]===A[5]?'Starts near '+esc(nm(A[4])):'Covers '+esc(nm(A[4]))+' to '+esc(nm(A[5]))}</small></button></li>`:'';
+ return `<div class="vids" lang="en"><p class="lab">Watch or listen</p><ul>${au}${VID[n-1].map(([k,id,s,a,z,x,two],j)=>{const [who,kind]=WHO[k];
   return `<li><button type="button" data-vid="${j}" aria-expanded="false"><b>${who}</b><small>${k==='p'?'With '+esc(x):kind}. ${a===z?(k==='h'||!s?'Starts at ':'Starts near ')+esc(nm(a))+(x===1?'. Quick look':''):'Covers '+esc(nm(a))+' to '+esc(nm(z))}</small></button></li>`}).join('')}</ul></div>`}
 function play(b){const li=b.parentElement,ul=li.parentElement,box=b.closest('.txt'),was=li.querySelector('.pl');
  ul.querySelectorAll('.pl').forEach(x=>x.remove());ul.querySelectorAll('button').forEach(x=>x.setAttribute('aria-expanded','false'));
  if(!was){const [k,id,s,,,,two]=VID[box.dataset.n-1][b.dataset.vid],d=document.createElement('div');d.className='pl';b.setAttribute('aria-expanded','true');
-  d.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?start=${s}&autoplay=1&playsinline=1&rel=0${two?'&playlist='+two:''}" title="${esc(b.textContent)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><a class="link" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${id}&t=${s}s">Open in YouTube</a>`;li.append(d)}
+  AU.pause();d.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?start=${s}&autoplay=1&playsinline=1&rel=0${two?'&playlist='+two:''}" title="${esc(b.textContent)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><a class="link" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${id}&t=${s}s">Open in YouTube</a>`;li.append(d)}
  settle(box)}
 let folded=innerWidth<861;
 function lesson(n,open){const c=X.ch[n-1],e=X.eras[c.e],v=TX[lang+n],nm=c.c.length+1,k=1+c.m2.length;
@@ -571,12 +629,12 @@ function lesson(n,open){const c=X.ch[n-1],e=X.eras[c.e],v=TX[lang+n],nm=c.c.leng
  const cards=c.c.map(i=>X.cards[i].includes('bom/img/'+c.m+'"')?X.cards[i].replace(/<button type="button" class="pic mp".*?<\/button>(<p class="at">Red.*?<\/p>)?/,''):X.cards[i]).join('');
  return `<div class="les1" data-w="${c.w||''}"><details class="fold" data-fold${open?' open':''}><summary>The story<span>${nm} cards, ${k} maps</span></summary>
    <div class="part" style="--c:${e.c}"><b>${esc(e.n)}</b><span>${esc(e.y)}. ${esc(e.lead)}</span></div>
-   <div class="lc"><article class="cd e"><span class="dt">${esc(CH[n-1].name)}</span><div class="bx"><p class="tag">What happens here</p><h3>${esc(c.t)}</h3>${c.w?mp:''}<ol>${c.l.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${c.w?'':mp}${c.x?`<details class="more"><summary>Verse by verse, with what scholars say</summary>${c.x}</details>`:''}</div></article>
+   <div class="lc"><article class="cd e"><span class="dt">${esc(CH[n-1].name)}</span><div class="bx"><p class="tag">Where it happens</p>${mp}${c.x?`<details class="more"><summary>Verse by verse, with what scholars say</summary>${c.x}</details>`:''}</div></article>
    ${cards}</div></details>
   <div class="last"><div class="lc maps">${c.m2.map(([f,t])=>`<figure class="map">${mapFig(f,t)}<figcaption>${esc(t)}</figcaption></figure>`).join('')}</div>
    <a class="link" style="display:inline-flex;align-items:center;text-decoration:none;margin-top:10px" href="#lib-bom/ch${n}">See it in the whole story →</a></div>
   <div class="txt" data-n="${n}" lang="${lang}"><div lang="en">${c.y}</div>${listen(n)}<div class="lang"><button type="button" data-lang="es" aria-pressed="${lang==='es'}">Español</button><button type="button" data-lang="en" aria-pressed="${lang==='en'}">English</button></div>
-   <div class="w">${v?verses(v):'<p class="wait">Getting the chapter…</p>'}</div>
+   <div class="w">${v?verses(v,n):'<p class="wait">Getting the chapter…</p>'}</div>
    <div class="end">@@END@@</div><div class="lc under"></div></div></div>`}
 /* no gaps: when the chapter is short, people go left under the words (maps and events stay right), so both sides end together */
 function settle(box){const les=box.closest('.les1'),un=box.querySelector('.under'),fold=les.querySelector('.fold'),lc=fold.querySelector('.lc'),last=les.querySelector('.last'),maps=last.querySelector('.maps');
@@ -643,10 +701,71 @@ document.querySelector('[data-view=reading]').addEventListener('click',e=>{
   change(()=>{S.cur=i;S.more=today()},'You are on '+CH[i-1].name,before.length?{label:before.length>1?`Check the ${before.length} before it`:'Check the one before it',fn:()=>change(()=>before.forEach(k=>mark(k,'')),'Checked '+before.length)}:null);location.hash='reading';scrollTo(0,0)}
  else if('again' in b.dataset){const x=b.closest('.txt');x.querySelector('.w').innerHTML='<p class="wait">Getting the chapter…</p>';fill(x)}
  else if('vid' in b.dataset)play(b);
+ else if(b.dataset.aud)aTap(+b.dataset.aud);
  else if(b.dataset.lang){lang=b.dataset.lang;try{localStorage.setItem(LKEY2,lang)}catch(e){}all('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lang===lang));all('.txt[data-n]').forEach(fill)}
  else if(b.classList.contains('pic')){const i=b.querySelector('img'),z=$('zoom'),m=new Image();m.src=i.dataset.full||i.src;m.alt=i.alt;z.replaceChildren(m);z.hidden=false;z.scrollTop=0;z.focus()}
 });
 $('zoom').addEventListener('click',()=>$('zoom').hidden=true);
+
+/* ---- marking verses: tap a verse, pick a color, add a note if you want. Everything shows in Reading > Marked. ---- */
+const MC=[['0','Stood out'],['1','About Jesus'],['2','A promise'],['3','Do this']];
+const BK=n=>BOOKS[CH[n-1].b],ref=(n,v)=>(BK(n)[1]===1?CH[n-1].name+' 1':CH[n-1].name)+':'+v;
+let mSel=null; /* the verse with the bar open: {n, v} */
+function mRedraw(n,v){const m=S.marks[n+':'+v];
+ all(`.vs[data-ch="${n}"] li[data-v="${v}"]`).forEach(li=>{const t=li.querySelector('.vt').textContent,bar=li.querySelector('.mbar');
+  li.className=vCls(n,v)+(bar?' sel':'');li.innerHTML=vIn(n,v,t);if(bar)li.append(mBar(n,v,bar.querySelector('textarea:not([hidden])')!==null))});
+ if(document.querySelector('[data-pane=marks].on'))renderMarks()}
+function mBar(n,v,noteOpen){const m=S.marks[n+':'+v],d=document.createElement('div');d.className='mbar';d.setAttribute('role','group');d.setAttribute('aria-label','Mark '+ref(n,v));
+ d.innerHTML=`<div class="dots">${MC.map(([k,nm])=>`<button type="button" class="m${k}" data-mc="${k}" aria-pressed="${!!m&&m.c===k}"><i></i>${nm}</button>`).join('')}</div>
+  <div class="row"><button type="button" class="link" data-mnote>${m&&m.note?'Edit note':'Add a note'}</button><button type="button" class="link" data-mcopy>Copy</button>${m?'<button type="button" class="link" data-mdel>Take off</button>':''}<button type="button" class="link" data-mx>Done</button></div>
+  <textarea data-mtext ${noteOpen?'':'hidden'} placeholder="Why did this stand out to you?" aria-label="Your note on ${ref(n,v)}">${esc(m&&m.note||'')}</textarea>`;return d}
+function mClose(){all('.vs li.sel').forEach(li=>{li.classList.remove('sel');li.querySelector('.mbar')?.remove()});mSel=null}
+function mOpen(li){const n=+li.parentElement.dataset.ch,v=+li.dataset.v;const same=mSel&&mSel.n===n&&mSel.v===v&&li.querySelector('.mbar');mClose();if(same)return;
+ mSel={n,v};li.classList.add('sel');li.append(mBar(n,v,false))}
+function mSet(n,v,fn){const k=n+':'+v,old=S.marks[k]?{...S.marks[k]}:null;fn(k);save();mRedraw(n,v);return old}
+const vText=(n,v)=>{const li=document.querySelector(`.vs[data-ch="${n}"] li[data-v="${v}"] .vt`);return li?li.textContent:''};
+let mT=0;
+document.querySelector('[data-view=reading]').addEventListener('click',e=>{
+ const bar=e.target.closest('.mbar'),li=e.target.closest('.vs li');if(!li&&!bar)return;
+ if(!bar){if(String(getSelection())!=='')return;mOpen(li);return}
+ const b=e.target.closest('button');if(!b)return;const L=bar.closest('li'),n=+L.parentElement.dataset.ch,v=+L.dataset.v,k=n+':'+v;
+ if(b.dataset.mc){const c=b.dataset.mc;
+  if(S.marks[k]&&S.marks[k].c===c){const old=mSet(n,v,k=>delete S.marks[k]);toast('Took the mark off '+ref(n,v),()=>mSet(n,v,k=>S.marks[k]=old));return}
+  mSet(n,v,k=>S.marks[k]={...(S.marks[k]||{t:vText(n,v),at:Date.now()}),c})}
+ else if('mnote' in b.dataset){const ta=bar.querySelector('textarea');ta.hidden=false;ta.focus()}
+ else if('mcopy' in b.dataset){const s='\u201c'+vText(n,v)+'\u201d \u2014 '+ref(n,v);navigator.clipboard?.writeText(s).then(()=>toast('Copied '+ref(n,v)),()=>toast('Could not copy'))}
+ else if('mdel' in b.dataset){const old=mSet(n,v,k=>delete S.marks[k]);toast('Took the mark off '+ref(n,v),()=>mSet(n,v,k=>S.marks[k]=old))}
+ else if('mx' in b.dataset)mClose()});
+/* the note saves while you type. A note on a verse with no color gives it yellow. */
+document.querySelector('[data-view=reading]').addEventListener('input',e=>{if(!e.target.matches('[data-mtext]'))return;
+ const ta=e.target,L=ta.closest('li'),n=+L.parentElement.dataset.ch,v=+L.dataset.v,k=n+':'+v,note=ta.value.trim();
+ if(!S.marks[k]&&note){S.marks[k]={c:'0',t:vText(n,v),at:Date.now(),note};save();mRedraw(n,v);const t2=document.querySelector(`.vs[data-ch="${n}"] li[data-v="${v}"] textarea`);if(t2){t2.focus();t2.setSelectionRange(t2.value.length,t2.value.length)}return}
+ if(!S.marks[k])return;S.marks[k].note=note;clearTimeout(mT);mT=setTimeout(()=>{save();
+  all(`.vs[data-ch="${n}"] li[data-v="${v}"]`).forEach(li=>{let vn=li.querySelector('.vn');if(!note){vn?.remove();return}if(!vn){vn=document.createElement('span');vn.className='vn';li.querySelector('.vt').after(vn)}vn.textContent=note})},400)});
+
+/* ---- Reading > Marked: every verse you marked, in book order or newest first ---- */
+let mFilter='',mSort='book';
+function renderMarks(){const box=$('marksL'),ks=Object.keys(S.marks).filter(k=>{const[n,v]=k.split(':').map(Number);return n>=1&&n<=239&&v>=1});
+ if(!ks.length){box.innerHTML='<p class="mempty">Tap any verse while you read. Pick a color, and it shows up here.</p>'+mKey();return}
+ const cnt=c=>ks.filter(k=>S.marks[k].c===c).length,show=ks.filter(k=>!mFilter||S.marks[k].c===mFilter);
+ const pos=k=>k.split(':').map(Number),item=k=>{const[n,v]=pos(k),m=S.marks[k];
+  return `<li class="m${esc(m.c)}"><button type="button" class="r" data-go="${n}:${v}"><span class="bar"></span><span class="t"><b>${esc(ref(n,v))}</b><span class="q">${esc(m.t||'')}</span>${m.note?`<span class="nt">${esc(m.note)}</span>`:''}</span>${CHEV}</button></li>`};
+ let body='';
+ if(mSort==='new')body='<ul class="ig">'+show.sort((a,b)=>(S.marks[b].at||0)-(S.marks[a].at||0)).map(item).join('')+'</ul>';
+ else{const by={};show.sort((a,b)=>{const[x,y]=pos(a),[p,q]=pos(b);return x-p||y-q}).forEach(k=>{const b=CH[pos(k)[0]-1].b;(by[b]=by[b]||[]).push(k)});
+  body=Object.keys(by).map(b=>`<p class="gh">${esc(BOOKS[b][0])}</p><ul class="ig">${by[b].map(item).join('')}</ul>`).join('')}
+ box.innerHTML=`<div class="mf" role="group" aria-label="Show"><button type="button" data-mf="" aria-pressed="${!mFilter}">All ${ks.length}</button>${MC.map(([k,nm])=>cnt(k)?`<button type="button" class="m${k}" data-mf="${k}" aria-pressed="${mFilter===k}"><i></i>${nm} ${cnt(k)}</button>`:'').join('')}</div>
+  <div class="row" style="display:flex;gap:18px"><button type="button" class="link" data-ms="book" aria-pressed="${mSort==='book'}" style="${mSort==='book'?'color:var(--ink)':''}">Book order</button><button type="button" class="link" data-ms="new" aria-pressed="${mSort==='new'}" style="${mSort==='new'?'color:var(--ink)':''}">Newest first</button></div>
+  <div class="mlist">${body||'<p class="mempty">None with this color yet.</p>'}</div>${mKey()}`}
+const mKey=()=>`<p class="sub2" style="margin-top:22px">Colors: ${MC.map(([k,nm])=>`<span class="m${k}" style="white-space:nowrap"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mc);margin-right:4px"></i>${nm}</span>`).join(' · ')}. Everything saves on this phone. The backup in Everything keeps your marks too.</p>`;
+$('marksL').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if('mf' in b.dataset){mFilter=b.dataset.mf;renderMarks()}else if(b.dataset.ms){mSort=b.dataset.ms;renderMarks()}
+ else if(b.dataset.go){const[n,v]=b.dataset.go.split(':').map(Number);goVerse(n,v)}});
+/* open the chapter (today's, or in Everything) and jump to the verse */
+function goVerse(n,v){const onToday=n===(doneToday()||nextIdx());location.hash=onToday?'reading':'reading-all';
+ if(!onToday){const bk=document.querySelector(`#allBooks .bk[data-b="${CH[n-1].b}"]`);if(bk)bk.open=true;const ch=document.querySelector(`#allBooks .ch1[data-l="${n}"]`);if(ch)ch.open=true}
+ let tries=0;const go=()=>{const li=document.querySelector(`${onToday?'#dayL':'#allBooks'} .vs[data-ch="${n}"] li[data-v="${v}"]`);
+  if(li){li.scrollIntoView({block:'center'});mClose();mOpen(li)}else if(++tries<40)setTimeout(go,100)};setTimeout(go,200)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('zoom').hidden=true});
 const SKEY='sacrament-journal-entries';
 const getSac=()=>{try{return JSON.parse(localStorage.getItem(SKEY)||'{}')||{}}catch(e){return{}}};
@@ -654,6 +773,48 @@ $('bkCopy').addEventListener('click',async()=>{const t=JSON.stringify({...S,sacr
 $('bkGo').addEventListener('click',async()=>{let o;try{o=JSON.parse(await navigator.clipboard.readText());if(!o||typeof o!=='object'||!o.readings)throw 0}catch(e){toast('Copy your backup text first, then tap this');return}
  const old=S,oldSac=localStorage.getItem(SKEY),sac=t=>{try{t===null?localStorage.removeItem(SKEY):localStorage.setItem(SKEY,t)}catch(e){}const f=$('sacFrame');if(f.src)f.src='sacrament.html?r='+Date.now()};
  S=fresh(o);save();if(o.sacrament&&typeof o.sacrament==='object')sac(JSON.stringify(o.sacrament));renderAll();toast('Restored',()=>{S=old;save();sac(oldSac);renderAll()})});
+
+/* ---- podcast player: a real audio file, so it keeps playing when you leave the app or lock the phone.
+   It sits above the tabs and stays when you change tabs. Where you stopped is saved, so it picks up there next time. ---- */
+const AU=$('au'),AKEY='religion-audio';let AQ=null; /* AQ = what is loaded: {n, u, next, part, t} */
+try{const o=JSON.parse(localStorage.getItem(AKEY)||'null');if(o&&o.u&&o.n>=1&&o.n<=239)AQ=o}catch(e){}
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return (h?h+':'+pad(m):m)+':'+pad(s%60)};
+const aHank=q=>AUD[q.n-1][7]!=='t',aTitle=q=>CH[q.n-1].name+(aHank(q)?' \u00b7 Hank Smith\u2019s podcast':' \u00b7 John Hilton\u2019s class'),
+ aWho=q=>(aHank(q)?'With '+AUD[q.n-1][2]:'BYU class')+(AUD[q.n-1][3]||q.part===2?' \u00b7 Part '+q.part:'');
+function aOn(n){return !!(AQ&&AQ.n===n&&!AU.paused)}
+function aSave(){if(!AQ)return;if(AU.src)AQ.t=AU.currentTime;try{localStorage.setItem(AKEY,JSON.stringify(AQ))}catch(e){}}
+function aShow(){const m=$('mini');m.hidden=!AQ;document.body.classList.toggle('mini-on',!!AQ);if(!AQ)return;
+ $('aT').textContent=aHank(AQ)?'Hank Smith\u2019s podcast':'John Hilton\u2019s class';const d=AU.duration,t=AU.src?AU.currentTime:AQ.t||0;
+ $('aS').textContent=fmt(t)+(d>0&&isFinite(d)?' of '+fmt(d):'')+' \u00b7 '+CH[AQ.n-1].name+(AUD[AQ.n-1][3]||AQ.part===2?' \u00b7 Part '+AQ.part:'');
+ if(d>0&&isFinite(d)&&!aDrag)$('aBar').value=Math.round(t/d*1000);
+ const on=!AU.paused;$('aIcon').setAttribute('d',on?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z');$('aPlay').setAttribute('aria-label',on?'Pause':'Play');
+ all('[data-aud]').forEach(b=>b.setAttribute('aria-pressed',aOn(+b.dataset.aud)))}
+/* load = point the player at a file; the start time is set once the phone knows how long the file is */
+function aLoad(){AU.src=AQ.u+'#t='+Math.floor(AQ.t||0);AU.load()}
+AU.addEventListener('loadedmetadata',()=>{if(AQ&&Math.abs(AU.currentTime-(AQ.t||0))>2)AU.currentTime=AQ.t||0;aShow()});
+function aPlay(){if(!AQ)return;if(!AU.src)aLoad();all('.vids .pl').forEach(x=>x.remove());all('[data-vid]').forEach(x=>x.setAttribute('aria-expanded','false'));
+ AU.play().catch(()=>toast('Could not play. Check your internet.'));aMeta()}
+function aTap(n){if(AQ&&AQ.n===n){AU.paused?aPlay():AU.pause();return}
+ aSave();const A=AUD[n-1];AQ={n,u:A[0],next:A[3],part:A[6],t:A[1]};AU.removeAttribute('src');aPlay();aShow()}
+function aMeta(){if(!('mediaSession' in navigator)||!AQ)return;
+ try{navigator.mediaSession.metadata=new MediaMetadata({title:aTitle(AQ),artist:aHank(AQ)?'Hank Smith & John Bytheway '+aWho(AQ).toLowerCase():'John Hilton III',album:aHank(AQ)?'followHIM':'The Book of Mormon: A Master Class',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}}
+const aSkip=s=>{if(!AQ)return;if(!AU.src){AQ.t=Math.max(0,(AQ.t||0)+s);aShow();return}AU.currentTime=Math.max(0,Math.min((AU.duration||1e9)-1,AU.currentTime+s));aSave();aShow()};
+if('mediaSession' in navigator){const H=(a,f)=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}};
+ H('play',aPlay);H('pause',()=>AU.pause());H('seekbackward',()=>aSkip(-15));H('seekforward',()=>aSkip(30));
+ H('seekto',e=>{if(e.seekTime!=null){AU.currentTime=e.seekTime;aSave();aShow()}})}
+let aDrag=false,aLast=0;
+$('aPlay').addEventListener('click',()=>AU.paused?aPlay():AU.pause());
+$('aBack').addEventListener('click',()=>aSkip(-15));$('aFwd').addEventListener('click',()=>aSkip(30));
+$('aX').addEventListener('click',()=>{AU.pause();AU.removeAttribute('src');AU.load();AQ=null;try{localStorage.removeItem(AKEY)}catch(e){}aShow()});
+$('aBar').addEventListener('input',()=>{aDrag=true;const d=AU.duration;if(d>0&&isFinite(d))$('aS').textContent=fmt($('aBar').value/1000*d)+' of '+fmt(d)});
+$('aBar').addEventListener('change',()=>{aDrag=false;const d=AU.duration;if(d>0&&isFinite(d)){AU.currentTime=$('aBar').value/1000*d;aSave()}aShow()});
+['play','pause','durationchange'].forEach(ev=>AU.addEventListener(ev,()=>{aSave();aShow()}));
+AU.addEventListener('timeupdate',()=>{aShow();if(Date.now()-aLast>5000){aLast=Date.now();aSave()}});
+/* Part 1 ends: Part 2 starts on its own */
+AU.addEventListener('ended',()=>{if(AQ&&AQ.next){AQ={...AQ,u:AQ.next,next:'',part:2,t:0};aLoad();aPlay()}else{AQ.t=0;aSave();aShow()}});
+AU.addEventListener('error',()=>{if(AU.getAttribute('src'))toast('Could not load the podcast. Check your internet.')});
+addEventListener('pagehide',aSave);document.addEventListener('visibilitychange',()=>{if(document.hidden)aSave()});
+aShow();
 
 /* ---- lessons: one page per part, every point in its own row ---- */
 const subs=b=>b?`<ul>${b.map(x=>`<li>${esc(x.t)}${subs(x.b)}</li>`).join('')}</ul>`:'';
@@ -727,7 +888,7 @@ function openLib(x,at){const f=$('libFrame'),u='library/'+x.id+'/index.html'+(at
   const i=e.target.closest('.quiz .mzi,.quiz .l3 p');if(i)i.classList.toggle('on')})}
 /* ---- router ---- */
 const TITLES={today:'Today',reading:'Reading',lessons:'Lessons',sacrament:'Sacrament',memory:'Memory',book:'Library',bomnotes:'My notes'};
-const SEG={reading:['reading','today'],'reading-all':['reading','all'],'reading-dm':['reading','all'],lessons:['lessons','full'],'lessons-edited':['lessons','edited']};
+const SEG={reading:['reading','today'],'reading-all':['reading','all'],'reading-dm':['reading','all'],'reading-marks':['reading','marks'],lessons:['lessons','full'],'lessons-edited':['lessons','edited']};
 function showSeg(v,sg){const r=document.querySelector(`[data-view=${v}]`);all('[data-pane]',r).forEach(x=>x.classList.toggle('on',x.dataset.pane===sg));all('.seg a',r).forEach(a=>a.setAttribute('aria-selected',a.dataset.seg===sg))}
 let libFrom='book';
 function route(){
@@ -740,6 +901,7 @@ function route(){
  else if(lm){view='lessons';showSeg('lessons',lm[1][0]==='l'?'full':'edited');spot=$(h)||$(lm[1]);$('ttl').textContent='Lessons'}
  else $('ttl').textContent=TITLES[view];
  if(view==='sacrament')loadSac();
+ if(h==='reading-marks')renderMarks();
  if(view==='bomnotes')sub=true;
  if(view==='book')libFrom='book';
  document.body.classList.toggle('sub',sub);
