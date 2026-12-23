@@ -249,6 +249,8 @@ body.mini-on .toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
 .mlist .nt{display:block;font-style:italic;color:var(--soft);font-size:15px;margin-top:4px}
 .mlist .ig b{font-weight:700;font-size:15px}
 .mempty{margin-top:22px;color:var(--soft)}
+.mfind{display:block;width:100%;min-height:44px;margin:10px 0 2px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:16px}
+.mlist .md{float:right;font-weight:400;color:var(--soft);font-size:13px;margin-right:4px}
 .wait{color:var(--soft)}
 .end{margin:22px 0 8px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
 .fold{display:flex;flex-direction:column}
@@ -339,7 +341,7 @@ body.mini-on .toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
 @media(min-width:861px){.les1{grid-template-rows:auto 1fr}.les1 .fold{grid-column:2;grid-row:1}.les1 .last{grid-column:2;grid-row:2;align-self:start}.les1 .txt{grid-column:1;grid-row:1/3}.long .last{position:sticky;top:76px}.long .last img{max-height:calc(100vh - 250px);object-fit:contain}.les1 .bx>ol{flex:1 0 auto;align-content:space-evenly}}
 @media(max-width:860px){.les1{display:flex;flex-direction:column}.les1>.txt{display:contents}.les1>.fold,.les1>.last{order:1}.les1>.txt>*{order:2}.les1>.txt>:first-child{order:0}.les1{grid-template-columns:minmax(0,1fr)}.fold{border:solid var(--line);border-width:1px 0;padding:4px 0;margin-bottom:8px}.fold[open]{border-bottom:0}.last{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:8px}.lh .btn{width:100%}.lh .go{width:100%}.vs{font-size:20px}}
 </style>
-<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Religion"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){if(window.top!==window)return;const mine="1798019378";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Religion"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){if(window.top!==window)return;const mine="1798019504";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
 <body>
 <header class="top">
  <button class="back" id="back" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
@@ -520,10 +522,10 @@ body.mini-on .toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
  <ul><li><b>En el nombre de Jesucristo, amén.</b></li></ul>
 </template>
 
-<script src="lessons.js?v=1798019378"></script>
-<script src="edited.js?v=1798019378"></script>
-<script src="bom-context.js?v=1798019378"></script>
-<script src="videos.js?v=1798019378"></script>
+<script src="lessons.js?v=1798019504"></script>
+<script src="edited.js?v=1798019504"></script>
+<script src="bom-context.js?v=1798019504"></script>
+<script src="videos.js?v=1798019504"></script>
 <script>
 {
 const $=id=>document.getElementById(id), all=(q,r=document)=>[...r.querySelectorAll(q)];
@@ -744,20 +746,25 @@ document.querySelector('[data-view=reading]').addEventListener('input',e=>{if(!e
   all(`.vs[data-ch="${n}"] li[data-v="${v}"]`).forEach(li=>{let vn=li.querySelector('.vn');if(!note){vn?.remove();return}if(!vn){vn=document.createElement('span');vn.className='vn';li.querySelector('.vt').after(vn)}vn.textContent=note})},400)});
 
 /* ---- Reading > Marked: every verse you marked, in book order or newest first ---- */
-let mFilter='',mSort='book';
+let mFilter='',mSort='book',mFind='';
+/* ask the phone to keep this app's saved data, so marks are not cleared when space runs low */
+try{navigator.storage?.persist?.()}catch(e){}
 function renderMarks(){const box=$('marksL'),ks=Object.keys(S.marks).filter(k=>{const[n,v]=k.split(':').map(Number);return n>=1&&n<=239&&v>=1});
  if(!ks.length){box.innerHTML='<p class="mempty">Tap any verse while you read. Pick a color, and it shows up here.</p>'+mKey();return}
- const cnt=c=>ks.filter(k=>S.marks[k].c===c).length,show=ks.filter(k=>!mFilter||S.marks[k].c===mFilter);
+ const cnt=c=>ks.filter(k=>S.marks[k].c===c).length,f=mFind.trim().toLowerCase(),
+  show=ks.filter(k=>{const m=S.marks[k],[n,v]=k.split(':').map(Number);return (!mFilter||m.c===mFilter)&&(!f||((m.t||'')+' '+(m.note||'')+' '+ref(n,v)).toLowerCase().includes(f))});
  const pos=k=>k.split(':').map(Number),item=k=>{const[n,v]=pos(k),m=S.marks[k];
-  return `<li class="m${esc(m.c)}"><button type="button" class="r" data-go="${n}:${v}"><span class="bar"></span><span class="t"><b>${esc(ref(n,v))}</b><span class="q">${esc(m.t||'')}</span>${m.note?`<span class="nt">${esc(m.note)}</span>`:''}</span>${CHEV}</button></li>`};
+  return `<li class="m${esc(m.c)}"><button type="button" class="r" data-go="${n}:${v}"><span class="bar"></span><span class="t"><b>${esc(ref(n,v))}<span class="md">${m.at?esc(new Date(m.at).toLocaleDateString('en-US',{month:'short',day:'numeric'})):''}</span></b><span class="q">${esc(m.t||'')}</span>${m.note?`<span class="nt">${esc(m.note)}</span>`:''}</span>${CHEV}</button></li>`};
  let body='';
  if(mSort==='new')body='<ul class="ig">'+show.sort((a,b)=>(S.marks[b].at||0)-(S.marks[a].at||0)).map(item).join('')+'</ul>';
  else{const by={};show.sort((a,b)=>{const[x,y]=pos(a),[p,q]=pos(b);return x-p||y-q}).forEach(k=>{const b=CH[pos(k)[0]-1].b;(by[b]=by[b]||[]).push(k)});
   body=Object.keys(by).map(b=>`<p class="gh">${esc(BOOKS[b][0])}</p><ul class="ig">${by[b].map(item).join('')}</ul>`).join('')}
  box.innerHTML=`<div class="mf" role="group" aria-label="Show"><button type="button" data-mf="" aria-pressed="${!mFilter}">All ${ks.length}</button>${MC.map(([k,nm])=>cnt(k)?`<button type="button" class="m${k}" data-mf="${k}" aria-pressed="${mFilter===k}"><i></i>${nm} ${cnt(k)}</button>`:'').join('')}</div>
+  <input type="search" id="mFind" class="mfind" placeholder="Search your verses and notes" aria-label="Search your marked verses and notes" value="${esc(mFind)}">
   <div class="row" style="display:flex;gap:18px"><button type="button" class="link" data-ms="book" aria-pressed="${mSort==='book'}" style="${mSort==='book'?'color:var(--ink)':''}">Book order</button><button type="button" class="link" data-ms="new" aria-pressed="${mSort==='new'}" style="${mSort==='new'?'color:var(--ink)':''}">Newest first</button></div>
-  <div class="mlist">${body||'<p class="mempty">None with this color yet.</p>'}</div>${mKey()}`}
+  <div class="mlist">${body||`<p class="mempty">${f?'Nothing matches that.':'None with this color yet.'}</p>`}</div>${mKey()}`}
 const mKey=()=>`<p class="sub2" style="margin-top:22px">Colors: ${MC.map(([k,nm])=>`<span class="m${k}" style="white-space:nowrap"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mc);margin-right:4px"></i>${nm}</span>`).join(' · ')}. Everything saves on this phone. The backup in Everything keeps your marks too.</p>`;
+$('marksL').addEventListener('input',e=>{if(e.target.id!=='mFind')return;mFind=e.target.value;const at=e.target.selectionStart;renderMarks();const i=$('mFind');i.focus();i.setSelectionRange(at,at)});
 $('marksL').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if('mf' in b.dataset){mFilter=b.dataset.mf;renderMarks()}else if(b.dataset.ms){mSort=b.dataset.ms;renderMarks()}
  else if(b.dataset.go){const[n,v]=b.dataset.go.split(':').map(Number);goVerse(n,v)}});
