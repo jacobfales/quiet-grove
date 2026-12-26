@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>Religion</title>
-<meta name="claude:search" content="A personal gospel study app. Read one Book of Mormon chapter a day next to what is going on in the story, practice missionary lessons point by point, keep a sacrament meeting journal, and read a simple guide to the Book of Mormon. Clean white scripture-app look with serif reading text and a bottom tab bar.">
+<meta name="claude:search" content="A personal gospel study app. Read one New Testament chapter a day, Acts to Revelation, with class videos and why each chapter matters. Practice missionary lessons point by point, keep a sacrament meeting journal, and keep the Book of Mormon reading and guide under Otros. Clean white scripture-app look with serif reading text and a bottom tab bar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -340,8 +340,22 @@ body.mini-on .toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
 .chs small{color:var(--soft);font-size:15px;font-weight:400}
 @media(min-width:861px){.les1{grid-template-rows:auto 1fr}.les1 .fold{grid-column:2;grid-row:1}.les1 .last{grid-column:2;grid-row:2;align-self:start}.les1 .txt{grid-column:1;grid-row:1/3}.long .last{position:sticky;top:76px}.long .last img{max-height:calc(100vh - 250px);object-fit:contain}.les1 .bx>ol{flex:1 0 auto;align-content:space-evenly}}
 @media(max-width:860px){.les1{display:flex;flex-direction:column}.les1>.txt{display:contents}.les1>.fold,.les1>.last{order:1}.les1>.txt>*{order:2}.les1>.txt>:first-child{order:0}.les1{grid-template-columns:minmax(0,1fr)}.fold{border:solid var(--line);border-width:1px 0;padding:4px 0;margin-bottom:8px}.fold[open]{border-bottom:0}.last{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:8px}.lh .btn{width:100%}.lh .go{width:100%}.vs{font-size:20px}}
+/* New Testament: the sign for each book sits on the right (wide) or above the first chapter (phone) */
+.les1.nt{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+@media(min-width:861px){.les1.nt .txt{grid-row:1}.les1.nt .last{grid-row:1;position:sticky;top:76px}}
+@media(max-width:860px){.les1.nt>.last{order:-1}.les1.nt:not(.one)>.last{display:none}}
+.sign{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 16px;align-items:center;margin:4px 0 18px}
+.sign>.sh:first-child{grid-column:1/-1}
+.sign .pic{display:block;padding:0;border:0;background:none;cursor:zoom-in;width:92px;height:116px;border-radius:12px;overflow:hidden}
+.sign .pic img{display:block;width:100%;height:100%;object-fit:cover}
+.sign h3{font-size:30px}
+.sign .sh>p:last-child{font-size:16.5px;line-height:1.4;margin-top:6px}
+.sign ul{grid-column:1/-1;list-style:none;margin:0;padding:0}
+.sign li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:9px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.35}
+.sign li span{color:var(--soft);font-size:14px;padding-top:1px}
+.bk .sign{margin:2px 0 12px}.bk .sign .pic{width:64px;height:80px}.bk .sign h3{display:none}.bk .sign .lab{display:none}.bk .sign li{grid-template-columns:64px minmax(0,1fr)}
 </style>
-<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Religion"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){if(window.top!==window)return;const mine="1798178302";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Religion"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){if(window.top!==window)return;const mine="1798278897";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
 <body>
 <header class="top">
  <button class="back" id="back" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
@@ -367,7 +381,7 @@ body.mini-on .toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
   </svg>
   <div class="say"><div class="wrap">
    <p class="lab" id="hLab">Today's chapter</p>
-   <h1 id="hCh">1 Nefi 1</h1>
+   <h1 id="hCh">Hechos 1</h1>
    <p id="hSub">One chapter together, out loud. One verse counts.</p>
    <a class="btn" href="#reading" id="hGo">Open it</a>
   </div></div>
@@ -386,9 +400,9 @@ body.mini-on .toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
   <div data-pane="today" id="dayL"></div>
   <div data-pane="marks" id="marksL"></div>
   <div data-pane="all">
-   <div class="big" style="margin-top:22px"><b id="rDone">0</b><span>of 239 chapters</span></div>
+   <div class="big" style="margin-top:22px"><b id="rDone">0</b><span id="rOf">of 171 chapters</span></div>
    <div class="books" id="books" aria-hidden="true"></div>
-   <div class="bknames"><span>1 Nefi</span><span>Alma</span><span>Moroni</span></div>
+   <div class="bknames" id="bkNames"></div>
    <p class="sub2" style="margin:18px 0 6px">Every chapter is a lesson. Tap one to open it. Tap the circle if you already read it.</p>
    <div id="allBooks"></div>
    <div id="oldNotes"></div>
@@ -522,10 +536,11 @@ body.mini-on .toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
  <ul><li><b>En el nombre de Jesucristo, amén.</b></li></ul>
 </template>
 
-<script src="lessons.js?v=1798178302"></script>
-<script src="edited.js?v=1798178302"></script>
-<script src="bom-context.js?v=1798178302"></script>
-<script src="videos.js?v=1798178302"></script>
+<script src="lessons.js?v=1798278897"></script>
+<script src="edited.js?v=1798278897"></script>
+<script src="bom-context.js?v=1798278897"></script>
+<script src="videos.js?v=1798278897"></script>
+<script src="nt-context.js?v=1798278897"></script>
 <script>
 {
 const $=id=>document.getElementById(id), all=(q,r=document)=>[...r.querySelectorAll(q)];
@@ -540,21 +555,37 @@ const L=(window.LESSONS||[]).filter(l=>/^l\d/.test(l.id)), ED=[...(window.EDITED
 const KEY='religion-app-v1';
 /* cur = the chapter you are on. more = the day you asked for one more. dm = old checks from before Dec 2026, kept safe but not shown. */
 /* marks = verses you marked: {"chapter:verse": {c: color key, t: the verse words, note, at: when}} */
-const fresh=o=>({readings:o.readings||{},known:o.known||{},dm:o.dm||{},cur:o.cur||0,more:o.more||'',marks:o.marks&&typeof o.marks==='object'?o.marks:{}});
+/* nt = the New Testament reading (Dec 26 2026): its own readings, cur and more, so the Book of Mormon numbers above are never touched. Its marks are "nt:chapter:verse". */
+const freshNT=o=>({readings:o&&o.readings&&typeof o.readings==='object'?o.readings:{},cur:o&&o.cur||0,more:o&&o.more||''});
+const fresh=o=>({readings:o.readings||{},known:o.known||{},dm:o.dm||{},cur:o.cur||0,more:o.more||'',marks:o.marks&&typeof o.marks==='object'?o.marks:{},nt:freshNT(o.nt&&typeof o.nt==='object'?o.nt:null)});
 let S=fresh({});
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object')S=fresh(o)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save on this device')}};
 
-/* ---- Book of Mormon chapters ---- */
-const BOOKS=[["1 Nefi",22],["2 Nefi",33],["Jacob",7],["Enós",1],["Jarom",1],["Omni",1],["Palabras de Mormón",1],["Mosíah",29],["Alma",63],["Helamán",16],["3 Nefi",30],["4 Nefi",1],["Mormón",9],["Éter",15],["Moroni",10]];
-const CH=[];BOOKS.forEach(([b,n],bi)=>{for(let c=1;c<=n;c++)CH.push({name:n===1?b:b+' '+c,b:bi})});
-const readIdx=()=>Object.keys(S.readings).map(Number).filter(i=>i>=1&&i<=239);
-const nextIdx=()=>{if(S.cur)return S.cur;const r=readIdx();return r.length?Math.max(...r)+1:1};
+/* ---- two readings: the New Testament every day (Dec 26 2026), and the Book of Mormon, kept whole under Library > Otros ---- */
+/* T = the one on screen in the Reading view. BOOKS, CH and first always belong to T. */
+const NX=window.NTX;
+const SLUG=['1-ne','2-ne','jacob','enos','jarom','omni','w-of-m','mosiah','alma','hel','3-ne','4-ne','morm','ether','moro'];
+const WHO={h:['Hank Smith','His BYU class'],t:['John Hilton','BYU professor'],u:['Jared Halverson','Verse by verse'],p:["Hank Smith\u2019s podcast",'']};
+/* videos: {who, kind, id, s = start second, a..z = the chapters it covers, quick, two, at = starts right at the chapter} */
+/* audio: {u = mp3, s, t = title, lab, sub, next = part 2 mp3, a..z, part, artist, album} */
+const track=(id,books,o)=>{const CH=[],first=[];books.forEach(([b,n],bi)=>{first.push(CH.length+1);for(let c=1;c<=n;c++)CH.push({name:n===1?b:b+' '+c,b:bi})});return {id,BOOKS:books,CH,first,total:CH.length,...o}};
+const TR={
+ nt:track('nt',NX.books.map(b=>[b[0],b[1]]),{name:'New Testament',h:'reading',mk:'nt:',st:()=>S.nt,title:n=>NX.ch[n-1].t,txt:n=>'text/nt/'+n+'.json',uri:(b,c)=>`/scriptures/nt/${NX.books[b][2]}/${c}`,
+  vids:NX.vid.map(r=>r.map(([who,kind,id,s,a,z])=>({who,kind,id,s,a,z,at:1}))),
+  auds:NX.aud.map(A=>A&&{u:A[0],s:A[1],t:A[2],lab:A[2],sub:A[3],next:A[4],a:A[5],z:A[6],part:A[7],artist:A[8],album:A[9]})}),
+ bom:track('bom',[["1 Nefi",22],["2 Nefi",33],["Jacob",7],["Enós",1],["Jarom",1],["Omni",1],["Palabras de Mormón",1],["Mosíah",29],["Alma",63],["Helamán",16],["3 Nefi",30],["4 Nefi",1],["Mormón",9],["Éter",15],["Moroni",10]],
+  {name:'Book of Mormon',h:'bom',mk:'',st:()=>S,title:n=>X.ch[n-1].t,txt:n=>'text/'+n+'.json',uri:(b,c)=>`/scriptures/bofm/${SLUG[b]}/${c}`,
+  vids:(window.VID||[]).map(r=>r.map(([k,id,s,a,z,x,two])=>({who:WHO[k][0],kind:k==='p'?'With '+x:WHO[k][1],id,s,a,z,quick:k!=='p'&&x===1,two,at:k==='h'||!s}))),
+  auds:(window.AUD||[]).map(A=>A&&(A[7]==='t'?{u:A[0],s:A[1],t:'John Hilton\u2019s class',lab:'John Hilton\u2019s class (audio)',sub:'His BYU class',next:A[3],a:A[4],z:A[5],part:A[6],artist:'John Hilton III',album:'The Book of Mormon: A Master Class'}
+   :{u:A[0],s:A[1],t:'Hank Smith\u2019s podcast',lab:'Hank Smith\u2019s podcast',sub:'With '+A[2],next:A[3],a:A[4],z:A[5],part:A[6],artist:'Hank Smith & John Bytheway',album:'followHIM'}))})};
+let T=TR.nt,{BOOKS,CH,first}=T;
+const R=()=>T.st(); /* the progress of the reading on screen */
+const readIdx=(t=T)=>Object.keys(t.st().readings).map(Number).filter(i=>i>=1&&i<=t.total);
+const nextIdx=(t=T)=>{const s=t.st();if(s.cur)return s.cur;const r=readIdx(t);return r.length?Math.max(...r)+1:1};
 const today=()=>ymd(new Date());
 /* the chapter you already read today, unless you asked for one more */
-const doneToday=()=>S.more===today()?0:readIdx().filter(i=>S.readings[i].date===today()).sort((a,b)=>(S.readings[b].at||0)-(S.readings[a].at||0))[0]||0;
-const SLUG=['1-ne','2-ne','jacob','enos','jarom','omni','w-of-m','mosiah','alma','hel','3-ne','4-ne','morm','ether','moro'];
-const first=[];BOOKS.forEach(([,n],i)=>first.push(i?first[i-1]+BOOKS[i-1][1]:1));
+const doneToday=(t=T)=>{const s=t.st();return s.more===today()?0:readIdx(t).filter(i=>s.readings[i].date===today()).sort((a,b)=>(s.readings[b].at||0)-(s.readings[a].at||0))[0]||0};
 
 /* ---- toast with undo ---- */
 let undoFn=null,tt=0;
@@ -576,10 +607,10 @@ const firstOpen=()=>{for(const l of ED)for(let i=0;i<l.s.length;i++)if(!S.known[
 const CHEV='<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></span>';
 /* ---- render: today ---- */
 function renderToday(){
- const d=doneToday(),n=d||nextIdx(),end=n>239;
- $('hLab').textContent=end?'Book of Mormon':d?'Done for today ✓':'Today\'s chapter';
- $('hCh').textContent=end?'Finished':CH[n-1].name;
- $('hSub').textContent=end?'All 239 chapters. Start again whenever you want.':X.ch[n-1].t+'.';
+ const t=TR.nt,d=doneToday(t),n=d||nextIdx(t),end=n>t.total;
+ $('hLab').textContent=end?t.name:d?'Done for today ✓':'Today\'s chapter';
+ $('hCh').textContent=end?'Finished':t.CH[n-1].name;
+ $('hSub').textContent=end?`All ${t.total} chapters. Start again whenever you want.`:t.title(n)+'.';
  const [fl,fi]=firstOpen();
  const rows=[
   ['#'+secId(fl,fi),'Message to work on',fl.t+', '+fl.s[fi].t],
@@ -596,37 +627,36 @@ const bar=set=>{let at=0;return BOOKS.map(([b,c])=>{let k=0;for(let i=1;i<=c;i++
 const mac=window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.chapter, TX={}, LKEY2='religion-lang';
 let lang=mac?'es':'en';try{lang=localStorage.getItem(LKEY2)||lang}catch(e){}
 /* the Church only sends the verses you ask for by number, so count them in English first */
-async function church(i,uri){const n=(await words(i,'en')).length,r=await fetch(`https://www.churchofjesuschrist.org/content/api/v3?lang=spa&uris=${uri}.p1-p${n}`);if(!r.ok)throw 0;
+async function church(i,uri){const n=T.id==='nt'&&NX.esn[i]||(await words(i,'en')).length,r=await fetch(`https://www.churchofjesuschrist.org/content/api/v3?lang=spa&uris=${uri}.p1-p${n}`);if(!r.ok)throw 0;
  return Object.values(await r.json())[0].content.map(x=>x.markup).join('')}
 async function words(i,l){ /* English is in the app. Spanish always comes from the Church's own site, never saved in this public one. */
- const k=l+i;if(TX[k])return TX[k];
+ const t=T,k=t.id+l+i;if(TX[k])return TX[k];
  let v;
- if(l==='es'){const b=CH[i-1].b,c=i-first[b]+1,d=new DOMParser().parseFromString(mac?await mac.postMessage({book:SLUG[b],ch:c}):await church(i,`/scriptures/bofm/${SLUG[b]}/${c}`),'text/html');
+ /* the Mac app's own Spanish reader only knows the Book of Mormon, so the New Testament asks the Church's site on the Mac too */
+ if(l==='es'){const b=t.CH[i-1].b,c=i-t.first[b]+1,d=new DOMParser().parseFromString(mac&&t.id==='bom'?await mac.postMessage({book:SLUG[b],ch:c}):await church(i,t.uri(b,c)),'text/html');
   v=[...d.querySelectorAll('p.verse')].map(p=>{p.querySelectorAll('.verse-number,sup').forEach(x=>x.remove());return p.textContent.replace(/\s+/g,' ').trim()})}
- else{const r=await fetch('text/'+i+'.json');if(!r.ok)throw 0;v=await r.json()}
+ else{const r=await fetch(t.txt(i));if(!r.ok)throw 0;v=await r.json()}
  if(!v.length)throw 0;return TX[k]=v}
-const vIn=(n,j,t)=>{const m=S.marks[n+':'+j];return `<b>${j}</b><span class="vt">${esc(t)}</span>${m&&m.note?`<span class="vn">${esc(m.note)}</span>`:''}`};
-const vCls=(n,j)=>{const m=S.marks[n+':'+j];return m?'mk m'+m.c:''};
+const vIn=(n,j,t)=>{const m=S.marks[T.mk+n+':'+j];return `<b>${j}</b><span class="vt">${esc(t)}</span>${m&&m.note?`<span class="vn">${esc(m.note)}</span>`:''}`};
+const vCls=(n,j)=>{const m=S.marks[T.mk+n+':'+j];return m?'mk m'+m.c:''};
 const verses=(v,n)=>`<ol class="vs" data-ch="${n}">${v.map((t,j)=>`<li data-v="${j+1}" class="${vCls(n,j+1)}">${vIn(n,j+1,t)}</li>`).join('')}</ol>`;
 async function fill(box){const i=+box.dataset.n,l=lang,w=box.querySelector('.w');
- try{const v=TX[l+i]||await words(i,l);if(box.isConnected&&l===lang){w.innerHTML=verses(v,i);box.lang=l;settle(box)}}
+ try{const v=TX[T.id+l+i]||await words(i,l);if(box.isConnected&&l===lang){w.innerHTML=verses(v,i);box.lang=l;settle(box)}}
  catch(e){if(!box.isConnected||l!==lang)return;
   if(l==='es')try{const v=await words(i,'en');if(box.isConnected){w.innerHTML='<p class="wait">Could not get the Spanish. Here it is in English.</p>'+verses(v,i);box.lang='en';settle(box)}return}catch(e2){}
   w.innerHTML='<p class="wait">Could not load the chapter. Check your internet.</p><button class="ghost" type="button" data-again>Try again</button>'}}
 const mapFig=(f,t)=>{const [w,h]=X.size[f];const k=X.cut[f];return `<button type="button" class="pic mp" aria-label="Make the map bigger: ${esc(t)}"><img src="library/bom/${k||'img/'+f}"${k?` data-full="library/bom/img/${f}"`:''} width="${w}" height="${h}" alt="${esc(t)}" style="width:min(100%,${Math.floor(400*w/h)}px)"></button>${X.battle.includes(f)?'<p class="at">Red attacks. Blue is the Nephites.</p>':''}`};
 /* at most 3 videos for the chapter. The player opens right here, at the spot where the chapter starts. */
-const WHO={h:['Hank Smith','His BYU class'],t:['John Hilton','BYU professor'],u:['Jared Halverson','Verse by verse'],p:["Hank Smith\u2019s podcast",'']};
-function listen(n){if(!window.VID)return '';const nm=i=>CH[i-1].name,A=window.AUD&&AUD[n-1];
- const au=A?`<li class="au"><button type="button" data-aud="${n}" aria-pressed="${aOn(n)}"><b>${A[7]==='t'?'John Hilton\u2019s class (audio)':'Hank Smith\u2019s podcast'}</b><small>${A[7]==='t'?'His BYU class':'With '+esc(A[2])}. Keeps playing when you leave the app. ${A[4]===A[5]?'Starts near '+esc(nm(A[4])):'Covers '+esc(nm(A[4]))+' to '+esc(nm(A[5]))}</small></button></li>`:'';
- return `<div class="vids" lang="en"><p class="lab">Watch or listen</p><ul>${au}${VID[n-1].map(([k,id,s,a,z,x,two],j)=>{const [who,kind]=WHO[k];
-  return `<li><button type="button" data-vid="${j}" aria-expanded="false"><b>${who}</b><small>${k==='p'?'With '+esc(x):kind}. ${a===z?(k==='h'||!s?'Starts at ':'Starts near ')+esc(nm(a))+(x===1?'. Quick look':''):'Covers '+esc(nm(a))+' to '+esc(nm(z))}</small></button></li>`}).join('')}</ul></div>`}
+function listen(n){const vs=T.vids[n-1];if(!vs)return '';const nm=i=>CH[i-1].name,A=T.auds[n-1];
+ const au=A?`<li class="au"><button type="button" data-aud="${n}" aria-pressed="${aOn(n)}"><b>${esc(A.lab)}</b><small>${esc(A.sub)}. Keeps playing when you leave the app. ${A.a===A.z?'Starts near '+esc(nm(A.a)):'Covers '+esc(nm(A.a))+' to '+esc(nm(A.z))}</small></button></li>`:'';
+ return `<div class="vids" lang="en"><p class="lab">Watch or listen</p><ul>${au}${vs.map((x,j)=>`<li><button type="button" data-vid="${j}" aria-expanded="false"><b>${esc(x.who)}</b><small>${esc(x.kind)}. ${x.a===x.z?(x.at?'Starts at ':'Starts near ')+esc(nm(x.a))+(x.quick?'. Quick look':''):'Covers '+esc(nm(x.a))+' to '+esc(nm(x.z))}</small></button></li>`).join('')}</ul></div>`}
 function play(b){const li=b.parentElement,ul=li.parentElement,box=b.closest('.txt'),was=li.querySelector('.pl');
  ul.querySelectorAll('.pl').forEach(x=>x.remove());ul.querySelectorAll('button').forEach(x=>x.setAttribute('aria-expanded','false'));
- if(!was){const [k,id,s,,,,two]=VID[box.dataset.n-1][b.dataset.vid],d=document.createElement('div');d.className='pl';b.setAttribute('aria-expanded','true');
+ if(!was){const {id,s,two}=T.vids[box.dataset.n-1][b.dataset.vid],d=document.createElement('div');d.className='pl';b.setAttribute('aria-expanded','true');
   AU.pause();d.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?start=${s}&autoplay=1&playsinline=1&rel=0${two?'&playlist='+two:''}" title="${esc(b.textContent)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><a class="link" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${id}&t=${s}s">Open in YouTube</a>`;li.append(d)}
  settle(box)}
 let folded=innerWidth<861;
-function lesson(n,open){const c=X.ch[n-1],e=X.eras[c.e],v=TX[lang+n],nm=c.c.length+1,k=1+c.m2.length;
+function lesson(n,open){const c=X.ch[n-1],e=X.eras[c.e],v=TX[T.id+lang+n],nm=c.c.length+1,k=1+c.m2.length;
  const mp=mapFig(c.m,c.mc)+`<p class="at">${esc(c.mc)}. Tap it to make it big.</p>`;
  const cards=c.c.map(i=>X.cards[i].includes('bom/img/'+c.m+'"')?X.cards[i].replace(/<button type="button" class="pic mp".*?<\/button>(<p class="at">Red.*?<\/p>)?/,''):X.cards[i]).join('');
  return `<div class="les1" data-w="${c.w||''}"><details class="fold" data-fold${open?' open':''}><summary>The story<span>${nm} cards, ${k} maps</span></summary>
@@ -638,8 +668,15 @@ function lesson(n,open){const c=X.ch[n-1],e=X.eras[c.e],v=TX[lang+n],nm=c.c.leng
   <div class="txt" data-n="${n}" lang="${lang}"><div lang="en">${c.y}</div>${listen(n)}<div class="lang"><button type="button" data-lang="es" aria-pressed="${lang==='es'}">Español</button><button type="button" data-lang="en" aria-pressed="${lang==='en'}">English</button></div>
    <div class="w">${v?verses(v,n):'<p class="wait">Getting the chapter…</p>'}</div>
    <div class="end">@@END@@</div><div class="lc under"></div></div></div>`}
+/* New Testament: no story cards. The book's sign sits on the right (wide screens), or above the book's first chapter (phone). */
+function ntLesson(n){const b=CH[n-1].b,v=TX[T.id+lang+n];
+ return `<div class="les1 nt${n===first[b]?' one':''}"><div class="last">${NX.books[b][3]}</div>
+  <div class="txt" data-n="${n}" lang="${lang}"><div lang="en">${NX.ch[n-1].y}</div>${listen(n)}<div class="lang"><button type="button" data-lang="es" aria-pressed="${lang==='es'}">Español</button><button type="button" data-lang="en" aria-pressed="${lang==='en'}">English</button></div>
+   <div class="w">${v?verses(v,n):'<p class="wait">Getting the chapter…</p>'}</div>
+   <div class="end">@@END@@</div></div></div>`}
+const lessonFor=(n,open)=>T.id==='nt'?ntLesson(n):lesson(n,open);
 /* no gaps: when the chapter is short, people go left under the words (maps and events stay right), so both sides end together */
-function settle(box){const les=box.closest('.les1'),un=box.querySelector('.under'),fold=les.querySelector('.fold'),lc=fold.querySelector('.lc'),last=les.querySelector('.last'),maps=last.querySelector('.maps');
+function settle(box){if(!box.closest('.les1')?.querySelector('.fold'))return;const les=box.closest('.les1'),un=box.querySelector('.under'),fold=les.querySelector('.fold'),lc=fold.querySelector('.lc'),last=les.querySelector('.last'),maps=last.querySelector('.maps');
  les.querySelectorAll('.pin,.xt').forEach(x=>x.remove());les.querySelectorAll('.map').forEach(x=>x.hidden=false);
  [...lc.querySelectorAll('.map')].reverse().forEach(x=>maps.prepend(x));
  if(!un.children.length)[...lc.children].forEach((x,i)=>x.dataset.o=i);
@@ -664,43 +701,44 @@ function settle(box){const les=box.closest('.les1'),un=box.querySelector('.under
 const settleAll=()=>all('.txt[data-n]').forEach(settle);document.fonts?.ready.then(()=>settleAll());
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(settleAll,120)});
 document.querySelector('[data-view=reading]').addEventListener('toggle',e=>{if(e.target.matches('.fold')){const b=e.target.closest('.les1').querySelector('.txt');settle(b)}},true);
-const fillAll=()=>all('.txt[data-n]').forEach(b=>{if(!TX[lang+b.dataset.n]||!b.querySelector('.vs'))fill(b);else settle(b)});
+const fillAll=()=>all('.txt[data-n]').forEach(b=>{if(!TX[T.id+lang+b.dataset.n]||!b.querySelector('.vs'))fill(b);else settle(b)});
 function renderReading(){
  const r=readIdx(),set=new Set(r),d=doneToday(),n=d||nextIdx();
  /* today: the chapter you are on */
- if(n>239)$('dayL').innerHTML=`<p class="lab" style="margin-top:22px">Book of Mormon</p><h2>Finished</h2><button class="btn" type="button" data-start="1" style="margin-top:18px">Start again at 1 Nefi 1</button>`;
+ if(n>T.total)$('dayL').innerHTML=`<p class="lab" style="margin-top:22px">${T.name}</p><h2>Finished</h2><button class="btn" type="button" data-start="1" style="margin-top:18px">Start again at ${esc(CH[0].name)}</button>`;
  else{
-  const c=X.ch[n-1],prev=n>1?n-1:0,did='<span class="done">✓ Done for today</span>'+(d<239?'<button class="link" type="button" data-more>Read one more</button>':''),btn='<button class="btn" type="button" data-read>I read it</button>';
-  const L=$('dayL'),old=L.querySelector('.vids iframe')&&L.querySelector('.txt').dataset.n==n?L:null,html=`<div class="lh"><div><p class="lab">${d?'You read this today':'Read this today'}</p><h2>${esc(CH[n-1].name)}</h2><p class="t">${esc(c.t)}</p></div><div class="go">${d?did:btn}</div></div>
-   <p class="meta">${r.length} of 239 chapters${d?(nextIdx()<=239?`. Tomorrow: ${esc(CH[nextIdx()-1].name)}`:''):S.readings[prev]?`. Last time: ${esc(CH[prev-1].name)}, ${esc(X.ch[prev-1].t)}`:''}</p>
-   ${lesson(n,!folded).replace('@@END@@',d?did:btn)}`;
+  const prev=n>1?n-1:0,did='<span class="done">✓ Done for today</span>'+(d<T.total?'<button class="link" type="button" data-more>Read one more</button>':''),btn='<button class="btn" type="button" data-read>I read it</button>';
+  const L=$('dayL'),old=L.querySelector('.vids iframe')&&L.dataset.t===T.id&&L.querySelector('.txt').dataset.n==n?L:null,html=`<div class="lh"><div><p class="lab">${d?'You read this today':'Read this today'}</p><h2>${esc(CH[n-1].name)}</h2><p class="t">${esc(T.title(n))}</p></div><div class="go">${d?did:btn}</div></div>
+   <p class="meta">${r.length} of ${T.total} chapters${d?(nextIdx()<=T.total?`. Tomorrow: ${esc(CH[nextIdx()-1].name)}`:''):R().readings[prev]?`. Last time: ${esc(CH[prev-1].name)}, ${esc(T.title(prev))}`:''}</p>
+   ${lessonFor(n,!folded).replace('@@END@@',d?did:btn)}`;
   /* a video is playing: change only the words around it, so "I read it" does not stop the sound */
-  if(old){const f=document.createElement('template');f.innerHTML=html;['.lh','.meta','.end'].forEach(q=>L.querySelector(q).replaceWith(f.content.querySelector(q)))}else L.innerHTML=html;
-  if(n<239)words(n+1,lang).catch(()=>{}); /* the next one is ready */
+  if(old){const f=document.createElement('template');f.innerHTML=html;['.lh','.meta','.end'].forEach(q=>L.querySelector(q).replaceWith(f.content.querySelector(q)))}else L.innerHTML=html;L.dataset.t=T.id;
+  if(n<T.total)words(n+1,lang).catch(()=>{}); /* the next one is ready */
  }
  /* everything */
- $('rDone').textContent=r.length;$('books').innerHTML=bar(set);
+ $('rDone').textContent=r.length;$('rOf').textContent='of '+T.total+' chapters';$('books').innerHTML=bar(set);
+ $('bkNames').innerHTML=[0,CH[Math.floor(T.total/2)].b,BOOKS.length-1].map(b=>`<span>${esc(BOOKS[b][0])}</span>`).join('');
  const open=new Set(all('#allBooks .bk[open]').map(x=>x.dataset.b)),was=new Map(all('#allBooks .ch1[open]').map(x=>[+x.dataset.l,x.querySelector('.fold')?.open])),cur=nextIdx();
  $('allBooks').innerHTML=BOOKS.map(([b,c],bi)=>{const f=first[bi],ids=[...Array(c)].map((_,i)=>f+i),k=ids.filter(i=>set.has(i)).length;
-  return `<details class="bk" data-b="${bi}"${open.has(''+bi)||(!open.size&&ids.includes(cur))?' open':''}><summary><b>${esc(b)}</b><span>${k===c?'✓ all '+c:k+' of '+c}</span></summary><ul class="chs">${ids.map(i=>`<li><button class="o" type="button" data-rd="${i}" aria-pressed="${set.has(i)}" aria-label="I read ${esc(CH[i-1].name)}"><i>✓</i></button><details class="ch1" data-l="${i}"${was.has(i)?' open':''}><summary><span class="${i===cur?'on':''}">${esc(CH[i-1].name)}${i===cur?' (you are here)':''}<br><small>${esc(X.ch[i-1].t)}</small></span></summary><div>${was.has(i)?inside(i,was.get(i)):''}</div></details></li>`).join('')}</ul></details>`}).join('');
+  return `<details class="bk" data-b="${bi}"${open.has(''+bi)||(!open.size&&ids.includes(cur))?' open':''}><summary><b>${esc(b)}</b><span>${k===c?'✓ all '+c:k+' of '+c}</span></summary>${T.id==='nt'?NX.books[bi][3]:''}<ul class="chs">${ids.map(i=>`<li><button class="o" type="button" data-rd="${i}" aria-pressed="${set.has(i)}" aria-label="I read ${esc(CH[i-1].name)}"><i>✓</i></button><details class="ch1" data-l="${i}"${was.has(i)?' open':''}><summary><span class="${i===cur?'on':''}">${esc(CH[i-1].name)}${i===cur?' (you are here)':''}<br><small>${esc(T.title(i))}</small></span></summary><div>${was.has(i)?inside(i,was.get(i)):''}</div></details></li>`).join('')}</ul></details>`}).join('');
  fillAll();
- let a2=0;$('bkList').innerHTML=BOOKS.map(([b,c])=>{let k=0;for(let i=1;i<=c;i++)if(set.has(a2+i))k++;a2+=c;return `<li class="${k===c?'done':''}"><b>${esc(b)}</b><span>${k}/${c}</span></li>`}).join('');
+ let a2=0;const bset=new Set(readIdx(TR.bom));$('bkList').innerHTML=TR.bom.BOOKS.map(([b,c])=>{let k=0;for(let i=1;i<=c;i++)if(bset.has(a2+i))k++;a2+=c;return `<li class="${k===c?'done':''}"><b>${esc(b)}</b><span>${k}/${c}</span></li>`}).join('');
  /* notes written before writing moved to the journal: still here to read */
- const old=r.filter(i=>{const x=S.readings[i];return x.j||x.s||x.q}).sort((a,b)=>b-a);
- $('oldNotes').innerHTML=old.length?`<details class="bk"><summary><b>Old notes</b><span>${old.length}</span></summary>${old.map(i=>{const x=S.readings[i];return `<div class="note"><h4>${esc(CH[i-1].name)}<span>${x.date?esc(nice(x.date)):''}</span></h4>${[['Jacob',x.j],['Sydney',x.s],['Questions',x.q]].filter(p=>p[1]).map(([w,t])=>`<p><span class="who">${w}</span>${esc(t)}</p>`).join('')}</div>`}).join('')}</details>`:'';
+ const old=r.filter(i=>{const x=R().readings[i];return x.j||x.s||x.q}).sort((a,b)=>b-a);
+ $('oldNotes').innerHTML=old.length?`<details class="bk"><summary><b>Old notes</b><span>${old.length}</span></summary>${old.map(i=>{const x=R().readings[i];return `<div class="note"><h4>${esc(CH[i-1].name)}<span>${x.date?esc(nice(x.date)):''}</span></h4>${[['Jacob',x.j],['Sydney',x.s],['Questions',x.q]].filter(p=>p[1]).map(([w,t])=>`<p><span class="who">${w}</span>${esc(t)}</p>`).join('')}</div>`}).join('')}</details>`:'';
 }
-const inside=(i,open)=>lesson(i,open??!folded).replace('@@END@@',`${S.readings[i]?'<span class="done">✓ You read this</span>':`<button class="btn" type="button" data-rd="${i}">I read it</button>`}${i===nextIdx()?'':`<button class="link" type="button" data-start="${i}">Start from here</button>`}`);
+const inside=(i,open)=>lessonFor(i,open??!folded).replace('@@END@@',`${R().readings[i]?'<span class="done">✓ You read this</span>':`<button class="btn" type="button" data-rd="${i}">I read it</button>`}${i===nextIdx()?'':`<button class="link" type="button" data-start="${i}">Start from here</button>`}`);
 $('allBooks').addEventListener('toggle',e=>{const d=e.target;if(d.classList.contains('ch1')&&d.open&&!d.querySelector('.les1')){d.lastElementChild.innerHTML=inside(+d.dataset.l);fillAll()}},true);
 /* every change to what you read goes through here, so Undo always works */
 function change(fn,msg,after){const old=JSON.stringify(S);fn();save();renderReading();renderToday();if(msg)toast(msg,after?after.fn:()=>{S=fresh(JSON.parse(old));save();renderReading();renderToday()},after&&after.label)}
-const mark=(i,date)=>{S.readings[i]={...S.readings[i],date,at:Date.now()}};
+const mark=(i,date)=>{R().readings[i]={...R().readings[i],date,at:Date.now()}};
 document.querySelector('[data-view=reading]').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
- if('read' in b.dataset){const i=nextIdx();change(()=>{mark(i,today());S.cur=i+1;S.more=''},CH[i-1].name+' done');scrollTo(0,0)}
- else if('more' in b.dataset){change(()=>{S.more=today()});scrollTo(0,0)}
- else if(b.dataset.rd){const i=+b.dataset.rd;change(()=>{if(S.readings[i])delete S.readings[i];else mark(i,'')},S.readings[i]?'Took the check off '+CH[i-1].name:'Checked '+CH[i-1].name)}
- else if(b.dataset.start){const i=+b.dataset.start,before=[...Array(i-1)].map((_,k)=>k+1).filter(k=>!S.readings[k]);
-  change(()=>{S.cur=i;S.more=today()},'You are on '+CH[i-1].name,before.length?{label:before.length>1?`Check the ${before.length} before it`:'Check the one before it',fn:()=>change(()=>before.forEach(k=>mark(k,'')),'Checked '+before.length)}:null);location.hash='reading';scrollTo(0,0)}
+ if('read' in b.dataset){const i=nextIdx();change(()=>{mark(i,today());R().cur=i+1;R().more=''},CH[i-1].name+' done');scrollTo(0,0)}
+ else if('more' in b.dataset){change(()=>{R().more=today()});scrollTo(0,0)}
+ else if(b.dataset.rd){const i=+b.dataset.rd;change(()=>{if(R().readings[i])delete R().readings[i];else mark(i,'')},R().readings[i]?'Took the check off '+CH[i-1].name:'Checked '+CH[i-1].name)}
+ else if(b.dataset.start){const i=+b.dataset.start,before=[...Array(i-1)].map((_,k)=>k+1).filter(k=>!R().readings[k]);
+  change(()=>{R().cur=i;R().more=today()},'You are on '+CH[i-1].name,before.length?{label:before.length>1?`Check the ${before.length} before it`:'Check the one before it',fn:()=>change(()=>before.forEach(k=>mark(k,'')),'Checked '+before.length)}:null);location.hash=T.h;scrollTo(0,0)}
  else if('again' in b.dataset){const x=b.closest('.txt');x.querySelector('.w').innerHTML='<p class="wait">Getting the chapter…</p>';fill(x)}
  else if('vid' in b.dataset)play(b);
  else if(b.dataset.aud)aTap(+b.dataset.aud);
@@ -713,24 +751,24 @@ $('zoom').addEventListener('click',()=>$('zoom').hidden=true);
 const MC=[['0','Stood out'],['1','About Jesus'],['2','A promise'],['3','Do this']];
 const BK=n=>BOOKS[CH[n-1].b],ref=(n,v)=>(BK(n)[1]===1?CH[n-1].name+' 1':CH[n-1].name)+':'+v;
 let mSel=null; /* the verse with the bar open: {n, v} */
-function mRedraw(n,v){const m=S.marks[n+':'+v];
+function mRedraw(n,v){const m=S.marks[T.mk+n+':'+v];
  all(`.vs[data-ch="${n}"] li[data-v="${v}"]`).forEach(li=>{const t=li.querySelector('.vt').textContent,bar=li.querySelector('.mbar');
   li.className=vCls(n,v)+(bar?' sel':'');li.innerHTML=vIn(n,v,t);if(bar)li.append(mBar(n,v,bar.querySelector('textarea:not([hidden])')!==null))});
  if(document.querySelector('[data-pane=marks].on'))renderMarks()}
-function mBar(n,v,noteOpen){const m=S.marks[n+':'+v],d=document.createElement('div');d.className='mbar';d.setAttribute('role','group');d.setAttribute('aria-label','Mark '+ref(n,v));
+function mBar(n,v,noteOpen){const m=S.marks[T.mk+n+':'+v],d=document.createElement('div');d.className='mbar';d.setAttribute('role','group');d.setAttribute('aria-label','Mark '+ref(n,v));
  d.innerHTML=`<div class="dots">${MC.map(([k,nm])=>`<button type="button" class="m${k}" data-mc="${k}" aria-pressed="${!!m&&m.c===k}"><i></i>${nm}</button>`).join('')}</div>
   <div class="row"><button type="button" class="link" data-mnote>${m&&m.note?'Edit note':'Add a note'}</button><button type="button" class="link" data-mcopy>Copy</button>${m?'<button type="button" class="link" data-mdel>Take off</button>':''}<button type="button" class="link" data-mx>Done</button></div>
   <textarea data-mtext ${noteOpen?'':'hidden'} placeholder="Why did this stand out to you?" aria-label="Your note on ${ref(n,v)}">${esc(m&&m.note||'')}</textarea>`;return d}
 function mClose(){all('.vs li.sel').forEach(li=>{li.classList.remove('sel');li.querySelector('.mbar')?.remove()});mSel=null}
 function mOpen(li){const n=+li.parentElement.dataset.ch,v=+li.dataset.v;const same=mSel&&mSel.n===n&&mSel.v===v&&li.querySelector('.mbar');mClose();if(same)return;
  mSel={n,v};li.classList.add('sel');li.append(mBar(n,v,false))}
-function mSet(n,v,fn){const k=n+':'+v,old=S.marks[k]?{...S.marks[k]}:null;fn(k);save();mRedraw(n,v);return old}
+function mSet(n,v,fn){const k=T.mk+n+':'+v,old=S.marks[k]?{...S.marks[k]}:null;fn(k);save();mRedraw(n,v);return old}
 const vText=(n,v)=>{const li=document.querySelector(`.vs[data-ch="${n}"] li[data-v="${v}"] .vt`);return li?li.textContent:''};
 let mT=0;
 document.querySelector('[data-view=reading]').addEventListener('click',e=>{
  const bar=e.target.closest('.mbar'),li=e.target.closest('.vs li');if(!li&&!bar)return;
  if(!bar){if(String(getSelection())!=='')return;mOpen(li);return}
- const b=e.target.closest('button');if(!b)return;const L=bar.closest('li'),n=+L.parentElement.dataset.ch,v=+L.dataset.v,k=n+':'+v;
+ const b=e.target.closest('button');if(!b)return;const L=bar.closest('li'),n=+L.parentElement.dataset.ch,v=+L.dataset.v,k=T.mk+n+':'+v;
  if(b.dataset.mc){const c=b.dataset.mc;
   if(S.marks[k]&&S.marks[k].c===c){const old=mSet(n,v,k=>delete S.marks[k]);toast('Took the mark off '+ref(n,v),()=>mSet(n,v,k=>S.marks[k]=old));return}
   mSet(n,v,k=>S.marks[k]={...(S.marks[k]||{t:vText(n,v),at:Date.now()}),c})}
@@ -740,7 +778,7 @@ document.querySelector('[data-view=reading]').addEventListener('click',e=>{
  else if('mx' in b.dataset)mClose()});
 /* the note saves while you type. A note on a verse with no color gives it yellow. */
 document.querySelector('[data-view=reading]').addEventListener('input',e=>{if(!e.target.matches('[data-mtext]'))return;
- const ta=e.target,L=ta.closest('li'),n=+L.parentElement.dataset.ch,v=+L.dataset.v,k=n+':'+v,note=ta.value.trim();
+ const ta=e.target,L=ta.closest('li'),n=+L.parentElement.dataset.ch,v=+L.dataset.v,k=T.mk+n+':'+v,note=ta.value.trim();
  if(!S.marks[k]&&note){S.marks[k]={c:'0',t:vText(n,v),at:Date.now(),note};save();mRedraw(n,v);const t2=document.querySelector(`.vs[data-ch="${n}"] li[data-v="${v}"] textarea`);if(t2){t2.focus();t2.setSelectionRange(t2.value.length,t2.value.length)}return}
  if(!S.marks[k])return;S.marks[k].note=note;clearTimeout(mT);mT=setTimeout(()=>{save();
   all(`.vs[data-ch="${n}"] li[data-v="${v}"]`).forEach(li=>{let vn=li.querySelector('.vn');if(!note){vn?.remove();return}if(!vn){vn=document.createElement('span');vn.className='vn';li.querySelector('.vt').after(vn)}vn.textContent=note})},400)});
@@ -749,11 +787,11 @@ document.querySelector('[data-view=reading]').addEventListener('input',e=>{if(!e
 let mFilter='',mSort='book',mFind='';
 /* ask the phone to keep this app's saved data, so marks are not cleared when space runs low */
 try{navigator.storage?.persist?.()}catch(e){}
-function renderMarks(){const box=$('marksL'),ks=Object.keys(S.marks).filter(k=>{const[n,v]=k.split(':').map(Number);return n>=1&&n<=239&&v>=1});
+function renderMarks(){const box=$('marksL'),ks=Object.keys(S.marks).filter(k=>{if(T.mk?!k.startsWith(T.mk):!/^\d/.test(k))return false;const[n,v]=k.slice(T.mk.length).split(':').map(Number);return n>=1&&n<=T.total&&v>=1});
  if(!ks.length){box.innerHTML='<p class="mempty">Tap any verse while you read. Pick a color, and it shows up here.</p>'+mKey();return}
  const cnt=c=>ks.filter(k=>S.marks[k].c===c).length,f=mFind.trim().toLowerCase(),
-  show=ks.filter(k=>{const m=S.marks[k],[n,v]=k.split(':').map(Number);return (!mFilter||m.c===mFilter)&&(!f||((m.t||'')+' '+(m.note||'')+' '+ref(n,v)).toLowerCase().includes(f))});
- const pos=k=>k.split(':').map(Number),item=k=>{const[n,v]=pos(k),m=S.marks[k];
+  show=ks.filter(k=>{const m=S.marks[k],[n,v]=k.slice(T.mk.length).split(':').map(Number);return (!mFilter||m.c===mFilter)&&(!f||((m.t||'')+' '+(m.note||'')+' '+ref(n,v)).toLowerCase().includes(f))});
+ const pos=k=>k.slice(T.mk.length).split(':').map(Number),item=k=>{const[n,v]=pos(k),m=S.marks[k];
   return `<li class="m${esc(m.c)}"><button type="button" class="r" data-go="${n}:${v}"><span class="bar"></span><span class="t"><b>${esc(ref(n,v))}<span class="md">${m.at?esc(new Date(m.at).toLocaleDateString('en-US',{month:'short',day:'numeric'})):''}</span></b><span class="q">${esc(m.t||'')}</span>${m.note?`<span class="nt">${esc(m.note)}</span>`:''}</span>${CHEV}</button></li>`};
  let body='';
  if(mSort==='new')body='<ul class="ig">'+show.sort((a,b)=>(S.marks[b].at||0)-(S.marks[a].at||0)).map(item).join('')+'</ul>';
@@ -769,7 +807,7 @@ $('marksL').addEventListener('click',e=>{const b=e.target.closest('button');if(!
  if('mf' in b.dataset){mFilter=b.dataset.mf;renderMarks()}else if(b.dataset.ms){mSort=b.dataset.ms;renderMarks()}
  else if(b.dataset.go){const[n,v]=b.dataset.go.split(':').map(Number);goVerse(n,v)}});
 /* open the chapter (today's, or in Everything) and jump to the verse */
-function goVerse(n,v){const onToday=n===(doneToday()||nextIdx());location.hash=onToday?'reading':'reading-all';
+function goVerse(n,v){const onToday=n===(doneToday()||nextIdx());location.hash=onToday?T.h:T.h+'-all';
  if(!onToday){const bk=document.querySelector(`#allBooks .bk[data-b="${CH[n-1].b}"]`);if(bk)bk.open=true;const ch=document.querySelector(`#allBooks .ch1[data-l="${n}"]`);if(ch)ch.open=true}
  let tries=0;const go=()=>{const li=document.querySelector(`${onToday?'#dayL':'#allBooks'} .vs[data-ch="${n}"] li[data-v="${v}"]`);
   if(li){li.scrollIntoView({block:'center'});mClose();mOpen(li)}else if(++tries<40)setTimeout(go,100)};setTimeout(go,200)}
@@ -784,15 +822,15 @@ $('bkGo').addEventListener('click',async()=>{let o;try{o=JSON.parse(await naviga
 /* ---- podcast player: a real audio file, so it keeps playing when you leave the app or lock the phone.
    It sits above the tabs and stays when you change tabs. Where you stopped is saved, so it picks up there next time. ---- */
 const AU=$('au'),AKEY='religion-audio';let AQ=null; /* AQ = what is loaded: {n, u, next, part, t} */
-try{const o=JSON.parse(localStorage.getItem(AKEY)||'null');if(o&&o.u&&o.n>=1&&o.n<=239)AQ=o}catch(e){}
+try{const o=JSON.parse(localStorage.getItem(AKEY)||'null');if(o&&o.u&&TR[o.k||'bom']&&o.n>=1&&o.n<=TR[o.k||'bom'].total)AQ=o}catch(e){}
+const aA=q=>TR[q.k||'bom'].auds[q.n-1],aName=q=>TR[q.k||'bom'].CH[q.n-1].name,aPart=q=>aA(q).next||q.part===2?' \u00b7 Part '+q.part:'';
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return (h?h+':'+pad(m):m)+':'+pad(s%60)};
-const aHank=q=>AUD[q.n-1][7]!=='t',aTitle=q=>CH[q.n-1].name+(aHank(q)?' \u00b7 Hank Smith\u2019s podcast':' \u00b7 John Hilton\u2019s class'),
- aWho=q=>(aHank(q)?'With '+AUD[q.n-1][2]:'BYU class')+(AUD[q.n-1][3]||q.part===2?' \u00b7 Part '+q.part:'');
-function aOn(n){return !!(AQ&&AQ.n===n&&!AU.paused)}
+const aTitle=q=>aName(q)+' \u00b7 '+aA(q).t;
+function aOn(n){return !!(AQ&&AQ.n===n&&(AQ.k||'bom')===T.id&&!AU.paused)}
 function aSave(){if(!AQ)return;if(AU.src)AQ.t=AU.currentTime;try{localStorage.setItem(AKEY,JSON.stringify(AQ))}catch(e){}}
 function aShow(){const m=$('mini');m.hidden=!AQ;document.body.classList.toggle('mini-on',!!AQ);if(!AQ)return;
- $('aT').textContent=aHank(AQ)?'Hank Smith\u2019s podcast':'John Hilton\u2019s class';const d=AU.duration,t=AU.src?AU.currentTime:AQ.t||0;
- $('aS').textContent=fmt(t)+(d>0&&isFinite(d)?' of '+fmt(d):'')+' \u00b7 '+CH[AQ.n-1].name+(AUD[AQ.n-1][3]||AQ.part===2?' \u00b7 Part '+AQ.part:'');
+ $('aT').textContent=aA(AQ).t;const d=AU.duration,t=AU.src?AU.currentTime:AQ.t||0;
+ $('aS').textContent=fmt(t)+(d>0&&isFinite(d)?' of '+fmt(d):'')+' \u00b7 '+aName(AQ)+aPart(AQ);
  if(d>0&&isFinite(d)&&!aDrag)$('aBar').value=Math.round(t/d*1000);
  const on=!AU.paused;$('aIcon').setAttribute('d',on?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z');$('aPlay').setAttribute('aria-label',on?'Pause':'Play');
  all('[data-aud]').forEach(b=>b.setAttribute('aria-pressed',aOn(+b.dataset.aud)))}
@@ -801,10 +839,10 @@ function aLoad(){AU.src=AQ.u+'#t='+Math.floor(AQ.t||0);AU.load()}
 AU.addEventListener('loadedmetadata',()=>{if(AQ&&Math.abs(AU.currentTime-(AQ.t||0))>2)AU.currentTime=AQ.t||0;aShow()});
 function aPlay(){if(!AQ)return;if(!AU.src)aLoad();all('.vids .pl').forEach(x=>x.remove());all('[data-vid]').forEach(x=>x.setAttribute('aria-expanded','false'));
  AU.play().catch(()=>toast('Could not play. Check your internet.'));aMeta()}
-function aTap(n){if(AQ&&AQ.n===n){AU.paused?aPlay():AU.pause();return}
- aSave();const A=AUD[n-1];AQ={n,u:A[0],next:A[3],part:A[6],t:A[1]};AU.removeAttribute('src');aPlay();aShow()}
+function aTap(n){if(AQ&&AQ.n===n&&(AQ.k||'bom')===T.id){AU.paused?aPlay():AU.pause();return}
+ aSave();const A=T.auds[n-1];AQ={k:T.id,n,u:A.u,next:A.next,part:A.part,t:A.s};AU.removeAttribute('src');aPlay();aShow()}
 function aMeta(){if(!('mediaSession' in navigator)||!AQ)return;
- try{navigator.mediaSession.metadata=new MediaMetadata({title:aTitle(AQ),artist:aHank(AQ)?'Hank Smith & John Bytheway '+aWho(AQ).toLowerCase():'John Hilton III',album:aHank(AQ)?'followHIM':'The Book of Mormon: A Master Class',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}}
+ try{const A=aA(AQ);navigator.mediaSession.metadata=new MediaMetadata({title:aTitle(AQ),artist:A.artist+' \u00b7 '+A.sub+aPart(AQ),album:A.album,artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}}
 const aSkip=s=>{if(!AQ)return;if(!AU.src){AQ.t=Math.max(0,(AQ.t||0)+s);aShow();return}AU.currentTime=Math.max(0,Math.min((AU.duration||1e9)-1,AU.currentTime+s));aSave();aShow()};
 if('mediaSession' in navigator){const H=(a,f)=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}};
  H('play',aPlay);H('pause',()=>AU.pause());H('seekbackward',()=>aSkip(-15));H('seekforward',()=>aSkip(30));
@@ -851,10 +889,8 @@ function loadSac(){const f=$('sacFrame');if(!f.src)f.src='sacrament.html'}
 const LIB=[
  {g:'Scriptures',c:'#b5832f',items:[
   {id:'christmas',h:'Christmas',t:'🎄 Christmas',s:'The birth of Jesus Christ, and why it matters'},
-  {id:'bom',h:'Book of Mormon',t:'Book of Mormon',s:'The whole story in 12 parts, and where you are'},
   {id:'ot',h:'Old Testament',t:'Old Testament',s:'Creation to Malachi, and who ruled when'},
-  {id:'nt',h:'New Testament',t:'New Testament',s:'Jesus\'s life and Paul\'s trips'},
-  {href:'#bomnotes',t:'My BoM notes',s:'8 lines, the wars, 15 books'}]},
+  {id:'nt',h:'New Testament',t:'New Testament',s:'Jesus\'s life and Paul\'s trips'}]},
  {g:'Commentaries',sub:'What the scholars say',c:'#2f6d9c',items:[
   {url:'https://followhim.co/',t:'followHIM',s:'Hank Smith + John Bytheway'},
   {url:'https://www.youtube.com/@hankrsmith/videos',t:'Hank Smith videos',s:'His BYU lectures'},
@@ -876,10 +912,14 @@ const LIB=[
   {id:'paul-test',t:'Paul\'s Letters Test',s:'Practice test'}]},
  {g:'Sunday and lessons',c:'#6d5aa6',items:[
   {id:'sac-focus',t:'Sacrament Focus',s:'Bread, water, after'},
-  {id:'lecciones',t:'Mis Lecciones',s:'Working on, got it down'}]}];
+  {id:'lecciones',t:'Mis Lecciones',s:'Working on, got it down'}]},
+ {g:'Otros',sub:'The Book of Mormon reading and guide, saved',c:'#8a6d1a',items:[
+  {href:'#bom',t:'Book of Mormon reading',s:()=>{const t=TR.bom,n=nextIdx(t),k=readIdx(t).length;return (n>t.total?'Finished':'You are on '+t.CH[n-1].name)+'. '+k+' of '+t.total+' read'}},
+  {id:'bom',h:'Book of Mormon',t:'Book of Mormon guide',s:'The whole story in 12 parts, and where you are'},
+  {href:'#bomnotes',t:'The Book of Mormon, made simple',s:'My notes: 8 lines, the wars, 15 books'}]}];
 const LIBBY={};LIB.forEach(g=>g.items.forEach(x=>{if(x.id)LIBBY[x.id]=x}));
-const LKEY={'Commentaries':'com','Acts and Paul':'acts','Religion 250 class':'r250','Sunday and lessons':'sun'};
-const libRow=x=>`<li><a href="${x.url?esc(x.url):x.href||'#lib-'+x.id}"${x.url?' target="_blank" rel="noopener"':''}><span class="t"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span>${x.url?'<span class="end" aria-label="opens the website">↗</span>':CHEV}</a></li>`;
+const LKEY={'Commentaries':'com','Acts and Paul':'acts','Religion 250 class':'r250','Sunday and lessons':'sun','Otros':'otros'};
+const libRow=x=>`<li><a href="${x.url?esc(x.url):x.href||'#lib-'+x.id}"${x.url?' target="_blank" rel="noopener"':''}><span class="t"><b>${esc(x.t)}</b><small>${esc(typeof x.s==='function'?x.s():x.s)}</small></span>${x.url?'<span class="end" aria-label="opens the website">↗</span>':CHEV}</a></li>`;
 function renderLib(){
  const [top,...rest]=LIB;
  $('libList').innerHTML=`<p class="gh">${esc(top.g)}</p><ul class="ig">${top.items.map(libRow).join('')}</ul>
@@ -896,30 +936,34 @@ function openLib(x,at){const f=$('libFrame'),u='library/'+x.id+'/index.html'+(at
   const i=e.target.closest('.quiz .mzi,.quiz .l3 p');if(i)i.classList.toggle('on')})}
 /* ---- router ---- */
 const TITLES={today:'Today',reading:'Reading',lessons:'Lessons',sacrament:'Sacrament',memory:'Memory',book:'Library',bomnotes:'My notes'};
-const SEG={reading:['reading','today'],'reading-all':['reading','all'],'reading-dm':['reading','all'],'reading-marks':['reading','marks'],lessons:['lessons','full'],'lessons-edited':['lessons','edited']};
+const SEG={bom:['reading','today'],'bom-all':['reading','all'],'bom-marks':['reading','marks'],reading:['reading','today'],'reading-all':['reading','all'],'reading-dm':['reading','all'],'reading-marks':['reading','marks'],lessons:['lessons','full'],'lessons-edited':['lessons','edited']};
 function showSeg(v,sg){const r=document.querySelector(`[data-view=${v}]`);all('[data-pane]',r).forEach(x=>x.classList.toggle('on',x.dataset.pane===sg));all('.seg a',r).forEach(a=>a.setAttribute('aria-selected',a.dataset.seg===sg))}
 let libFrom='book';
+/* switch the Reading view between the two readings */
+function useTrack(k){if(T.id===k)return;T=TR[k];({BOOKS,CH,first}=T);mClose();$('dayL').innerHTML='';$('allBooks').innerHTML='';
+ all('[data-view=reading] .seg a').forEach(a=>a.setAttribute('href','#'+T.h+{today:'',all:'-all',marks:'-marks'}[a.dataset.seg]));renderReading()}
 function route(){
  const h=(location.hash||'#today').slice(1);
+ if(/^bom(-all|-marks)?$/.test(h))useTrack('bom');else if(/^reading/.test(h))useTrack('nt');
  let view=TITLES[h]?h:SEG[h]?SEG[h][0]:'today',sub=false,spot=null;
  if(SEG[h])showSeg(...SEG[h]);
  const lm=h.match(/^(l\d|e\d|fe|es)(?:-(\d+))?$/),bm=h.match(/^lib-([a-z0-9-]+)(?:\/(\w+))?$/),sm=h.match(/^shelf-([a-z0-9]+)$/),sg=sm&&LIB.find(g=>LKEY[g.g]===sm[1]);
  if(sg){view='shelf';sub=true;renderShelf(sg);$('ttl').textContent=sg.g;libFrom=h}
- else if(bm&&LIBBY[bm[1]]){const x=LIBBY[bm[1]];view='libview';sub=true;openLib(x,bm[2]);if(bm[2])libFrom='reading';$('ttl').textContent=x.h||x.t}
+ else if(bm&&LIBBY[bm[1]]){const x=LIBBY[bm[1]];view='libview';sub=true;openLib(x,bm[2]);if(bm[2])libFrom=T.h;$('ttl').textContent=x.h||x.t}
  else if(lm){view='lessons';showSeg('lessons',lm[1][0]==='l'?'full':'edited');spot=$(h)||$(lm[1]);$('ttl').textContent='Lessons'}
- else $('ttl').textContent=TITLES[view];
+ else $('ttl').textContent=view==='reading'?(T.id==='bom'?'Book of Mormon':'Reading'):TITLES[view];
  if(view==='sacrament')loadSac();
- if(h==='reading-marks')renderMarks();
- if(view==='bomnotes')sub=true;
+ if(h==='reading-marks'||h==='bom-marks')renderMarks();
+ if(view==='bomnotes'||view==='reading'&&T.id==='bom')sub=true;
  if(view==='book')libFrom='book';
  document.body.classList.toggle('sub',sub);
  all('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===view));
- const tab=view==='libview'||view==='bomnotes'||view==='shelf'?'book':view;
+ const tab=view==='libview'||view==='bomnotes'||view==='shelf'||view==='reading'&&T.id==='bom'?'book':view;
  all('nav.tabs a').forEach(a=>{if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(spot){const d=spot.closest('details');if(d)d.open=true;spot.scrollIntoView()}else scrollTo(0,0);
  if(view==='reading')settleAll();
 }
-$('back').addEventListener('click',()=>{location.hash=/^lib-/.test(location.hash.slice(1))?libFrom:'book'});
+$('back').addEventListener('click',()=>{const h=location.hash.slice(1);location.hash=/^lib-/.test(h)?libFrom:/^bom/.test(h)?'shelf-otros':'book'});
 addEventListener('hashchange',route);
 
 function renderAll(){renderToday();renderReading();renderLessons();renderLib()}
