@@ -154,6 +154,10 @@ h3.h{font-size:24px;margin-top:34px}
 #todayL .pts li::before{display:none}#todayL .pts .acts{display:flex;gap:18px;align-items:center;margin-top:12px}#todayL .pts .acts a{display:inline;width:auto;min-height:0;padding:0;color:var(--acc);font-weight:600}#todayL .pts .acts .ghost{width:auto}
 #todayL p.note{font-size:14px;line-height:1.4;color:var(--soft);margin:8px 16px 0;padding:0;border:0}
 #todayL .pl{padding:0 16px 14px}#todayL .pl a{display:inline-flex;width:auto;min-height:44px;padding:0;color:var(--acc);font-weight:600}#todayL .note{margin:8px 16px 0}
+#hGo[hidden]{display:none}#todayL .three{margin-top:20px}
+.three a,.three button.r{min-height:76px;gap:16px}.three .n{font:500 30px/1 var(--serif);font-style:normal;color:var(--gold);width:22px;text-align:center;flex:none}
+.three b{font-size:19px;font-weight:600}#todayL .pts p.x{margin:12px 0 0;font-size:15.5px;line-height:1.4;color:var(--soft)}#todayL .pts p.x b{display:inline;font-size:15.5px;color:var(--ink)}#todayL .pts .x .link{min-height:0;font-size:15.5px}
+#todayL .pts{padding-left:54px}#todayL .pl{padding-left:16px}#todayL .foot{margin:12px 16px 0;font-size:14.5px;color:var(--soft)}#todayL .foot a{font-weight:600;text-decoration:none}
 .wk summary{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px 10px 16px;cursor:pointer;list-style:none}.wk summary::-webkit-details-marker{display:none}
 .wk ol{list-style:none;margin:0;padding:0 16px 12px}.wk ol li{display:flex;gap:12px;padding:5px 0;font-size:16px}.wk ol li span{width:34px;color:var(--soft);flex:none}.wk ol li.on{font-weight:600}.wk ol small{color:var(--soft)}
 .gf{font-size:13px;color:var(--soft);margin:7px 16px 0}
@@ -361,7 +365,7 @@ body.mini-on .toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
 .sign li span{color:var(--soft);font-size:14px;padding-top:1px}
 .bk .sign{margin:2px 0 12px}.bk .sign .pic{width:64px;height:80px}.bk .sign h3{display:none}.bk .sign .lab{display:none}.bk .sign li{grid-template-columns:64px minmax(0,1fr)}
 </style>
-<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Religion"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){if(window.top!==window)return;const mine="1798661703";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Religion"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){if(window.top!==window)return;const mine="1798664822";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
 <body>
 <header class="top">
  <button class="back" id="back" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
@@ -542,12 +546,12 @@ body.mini-on .toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
  <ul><li><b>En el nombre de Jesucristo, amén.</b></li></ul>
 </template>
 
-<script src="lessons.js?v=1798661703"></script>
-<script src="edited.js?v=1798661703"></script>
-<script src="bom-context.js?v=1798661703"></script>
-<script src="videos.js?v=1798661703"></script>
-<script src="nt-context.js?v=1798661703"></script>
-<script src="cfm.js?v=1798661703"></script>
+<script src="lessons.js?v=1798664822"></script>
+<script src="edited.js?v=1798664822"></script>
+<script src="bom-context.js?v=1798664822"></script>
+<script src="videos.js?v=1798664822"></script>
+<script src="nt-context.js?v=1798664822"></script>
+<script src="cfm.js?v=1798664822"></script>
 <script>
 {
 const $=id=>document.getElementById(id), all=(q,r=document)=>[...r.querySelectorAll(q)];
@@ -635,39 +639,31 @@ const row=(inner,h)=>h.startsWith('sheet:')?`<li><button class="r" type="button"
 const tx=(b,s)=>`<span class="t"><b>${esc(b)}</b>${s?`<small>${esc(s)}</small>`:''}</span>`;
 /* his own Spanish lesson part, like "l3-4" = Lesson 3, part 4 */
 const myPart=k=>{const[id,i]=k.split('-');const l=[...L,...ED].find(x=>x.id===id);return l&&l.s[+i-1]?{l,s:l.s[+i-1],id:secId(l,+i-1)}:null};
+/* Today = three things (Jacob 12/30/26: "at max three things and make it look beautiful"): read, say it, watch. Sunday: the sacrament instead of a video. */
 function renderToday(){
- const t=TR.nt,w=wkNow(),sun=[['#sacrament','Sacrament journal','Before and after the sacrament'],['sheet:prayers','Sacrament prayers','El pan y el agua'],['sheet:pray','Praying in Spanish','The 3 forms']];
- const sunG=`<p class="gh">Sunday</p><ul class="ig">${sun.map(([h,k,v])=>row(tx(k,v),h)).join('')}</ul>`;
+ const t=TR.nt,w=wkNow();$('hGo').hidden=true;
  if(!w){const before=today()<CW[0].s;$('hLab').textContent='Come, Follow Me';$('hCh').textContent=before?'Starts '+nice(CW[0].s):'2027 is done';
-  $('hSub').textContent=before?'The New Testament, one week at a time.':'You read the whole New Testament this year.';$('hGo').hidden=true;$('todayL').innerHTML=sunG;return}
- const di=dayOf(w),tod=w.days[di]||[],early=w.days.slice(0,di).flat().filter(c=>!ntRead(c)||S.nt.readings[c].date===today()),p=w.pmg,mine=p.k&&myPart(p.k),left=tod.filter(c=>!ntRead(c)).length+early.filter(c=>!ntRead(c)).length;
- $('hLab').textContent=`Week ${w.n} of 52, ${nice(w.s)} to ${nice(w.e)}`;$('hCh').textContent=w.b;$('hSub').textContent='\u201c'+w.t+'\u201d';
- $('hGo').hidden=false;$('hGo').textContent=!tod.length&&!early.length?'See the week':left?'Read today\u2019s chapter':'Done for today \u2713';$('hGo').setAttribute('href',!tod.length&&!early.length?'#reading-all':'#reading');
- /* 1. today's reading */
- const chRow=(c,s)=>`<li><button class="r" type="button" data-open="${c}">${tx(t.CH[c-1].name,s)}${ntRead(c)?'<span class="end">\u2713</span>':''}${CHEV}</button></li>`;
- let g1=tod.map(c=>chRow(c,(w.lab[di]?'Verses '+w.lab[di]+'. ':'')+t.title(c))).join('')+early.map(c=>chRow(c,(ntRead(c)?'You read it today. ':'From earlier this week. ')+t.title(c))).join('');
- if(!g1)g1=di===6?`<li><a href="#sacrament">${tx('Sunday: church day','No new chapter. Take the sacrament journal with you.')}${CHEV}</a></li>`
-  :`<li><a href="#reading-marks">${tx('No new chapter today','Go deeper: say the lesson below out loud, re-read a verse you marked, or watch one video.')}${CHEV}</a></li>`;
- /* 2. Preach My Gospel this week */
- const sayB=mine?`<li class="say1"><button class="r" type="button" data-say aria-expanded="false">${tx('Say it out loud: '+mine.s.t,mine.l.n+(mine.l.t?', '+mine.l.t:'')+'. Say it in Spanish first, then tap to check.')}${S.known[mine.id]?'<span class="end">\u2713</span>':''}${CHEV}</button>
-   <div class="pts" hidden><ol>${mine.s.p.map(x=>`<li>${esc(x.t)}${x.r?` <i>${esc(x.r)}</i>`:''}</li>`).join('')}</ol><div class="acts"><button class="ghost" type="button" data-sknow="${mine.id}" aria-pressed="${!!S.known[mine.id]}">${S.known[mine.id]?'\u2713 I know it':'I know it'}</button><a class="link" href="#${mine.id}">See the whole lesson</a></div></div></li>`
-  :row(tx('Say it out loud: '+p.s,p.t+'. '+p.say),p.u);
- const [vc,vv]=p.vn;
- const g2=sayB+`<li><button class="r" type="button" data-go="${vc}:${vv}">${tx(p.v,p.pv?'Preach My Gospel teaches with this verse':'A good verse for this lesson')}${CHEV}</button></li>`
-  +row(tx('Christlike attribute: '+w.at,w.ad),window.CFM.attrUrl)
-  +row(tx('Study tip',w.tip),'https://www.churchofjesuschrist.org/study/manual/preach-my-gospel-2023/04-chapter-2?lang=spa')
-  +row(tx('Read it in Preach My Gospel',mine?mine.l.t||mine.s.t:p.t),p.u);
- /* 3. videos, all optional */
- const other=w.vids.some(v=>!v.kind.startsWith('Latter-day Saint'));
- const g3=w.vids.map((v,j)=>`<li><button class="r" type="button" data-wv="${j}" aria-expanded="false">${tx(v.who,v.kind+'. '+v.about)}${CHEV}</button></li>`).join('');
- /* 4. the week */
- const plan=w.days.map((d,i)=>`<li${i===di?' class="on"':''}><span>${WD[i].slice(0,3)}</span>${d.length?d.map(c=>esc(t.CH[c-1].name)+(ntRead(c)?' \u2713':'')).join(', ')+(w.lab[i]?` <small>${esc(w.lab[i])}</small>`:''):i===6?'Church':'<small>Go deeper</small>'}</li>`).join('');
- const g4=`<li><details class="wk"><summary>${tx('The week\u2019s plan',w.ch.filter(ntRead).length+' of '+w.ch.length+' chapters read')}</summary><ol>${plan}</ol></details></li>`
-  +row(tx('Come, Follow Me lesson',w.t),w.u)+(w.x?row(tx(w.x[0],'Also in this week\u2019s reading'),w.x[1]):'');
- $('todayL').innerHTML=`<p class="gh">Today, ${WD[di]}</p><ul class="ig">${g1}</ul>${di===6?sunG:''}
-  <p class="gh">Preach My Gospel this week</p><ul class="ig">${g2}</ul>
-  <p class="gh">Watch, if you want</p><ul class="ig vw">${g3}</ul>${other?'<p class="sub2 note">Bishop Barron, BibleProject and N. T. Wright are other Christians. They see some things differently, like the Godhead and priesthood. Listen for what helps you love Jesus more.</p>':''}
-  <p class="gh">This week</p><ul class="ig">${g4}</ul>${di===6?'':sunG}`;
+  $('hSub').textContent=before?'The New Testament, one week at a time.':'You read the whole New Testament this year.';
+  $('todayL').innerHTML=`<ul class="ig three">${row(tx('Sacrament journal','Before and after the sacrament'),'#sacrament')}</ul>`;return}
+ const di=dayOf(w),p=w.pmg,mine=p.k&&myPart(p.k),[vc,vv]=p.vn;
+ $('hLab').textContent=`Week ${w.n}, ${nice(w.s)} to ${nice(w.e)}`;$('hCh').textContent=w.b;$('hSub').textContent='\u201c'+w.t+'\u201d';
+ /* 1. read: today's chapter, else one left from earlier this week, else the one you read today, else a rest day */
+ const tod=w.days[di]||[],early=w.days.slice(0,di).flat(),un=[...tod,...early].filter(c=>!ntRead(c)),rd=[...tod,...early].filter(c=>ntRead(c)&&S.nt.readings[c].date===today());
+ const c=un[0]||rd[0],more=un.length>1?` and ${un.length-1} more`:'';
+ const r1=c?`<li><button class="r" type="button" data-open="${c}"><i class="n">1</i>${tx(ntRead(c)?'Read \u2713':'Read',t.CH[c-1].name+more+'. '+(w.lab[di]&&tod.includes(c)?'Verses '+w.lab[di]+'. ':'')+t.title(c))}${CHEV}</button></li>`
+  :`<li><a href="#reading-marks"><i class="n">1</i>${tx(di===6?'Church day':'Rest day','No new chapter. Read a verse you marked.')}${CHEV}</a></li>`;
+ /* 2. say it: his own Spanish lesson part, hidden until he tries. The verse, attribute and links sit inside. */
+ const extra=`<p class="x"><button class="link" type="button" data-go="${vc}:${vv}">${esc(p.v)}</button> ${p.pv?'is a verse Preach My Gospel teaches with.':'goes with this lesson.'}</p><p class="x"><b>${esc(w.at)}.</b> ${esc(w.ad)}</p>`;
+ const r2=mine?`<li><button class="r" type="button" data-say aria-expanded="false"><i class="n">2</i>${tx(S.known[mine.id]?'Say it \u2713':'Say it out loud',mine.s.t+', '+(mine.l.t||mine.l.n)+'. In Spanish, then tap to check.')}${CHEV}</button>
+   <div class="pts" hidden><ol>${mine.s.p.map(x=>`<li>${esc(x.t)}${x.r?` <i>${esc(x.r)}</i>`:''}</li>`).join('')}</ol>${extra}<div class="acts"><button class="ghost" type="button" data-sknow="${mine.id}" aria-pressed="${!!S.known[mine.id]}">${S.known[mine.id]?'\u2713 I know it':'I know it'}</button><a class="link" href="${esc(p.u)}" target="_blank" rel="noopener">Preach My Gospel \u2197</a></div></div></li>`
+  :`<li><button class="r" type="button" data-say aria-expanded="false"><i class="n">2</i>${tx('Say it out loud',p.s+'. '+p.say)}${CHEV}</button><div class="pts" hidden>${extra}<div class="acts"><a class="link" href="${esc(p.u)}" target="_blank" rel="noopener">Preach My Gospel \u2197</a></div></div></li>`;
+ /* 3. watch one video (Sunday: the sacrament journal) */
+ const v=w.vids[0];
+ const r3=di===6?`<li><a href="#sacrament"><i class="n">3</i>${tx('Sacrament','Journal, the prayers, praying in Spanish')}${CHEV}</a></li>`
+  :v?`<li><button class="r" type="button" data-wv="0" aria-expanded="false"><i class="n">3</i>${tx('Watch, if you want',v.who+'. '+v.about.replace(/\s*\(.*\)/,''))}${CHEV}</button></li>`:'';
+ const k=w.ch.filter(ntRead).length;
+ $('todayL').innerHTML=`<ul class="ig three">${r1}${r2}${r3}</ul>
+  <p class="foot">${k} of ${w.ch.length} chapters read this week. <a href="${esc(w.u)}" target="_blank" rel="noopener">Come, Follow Me lesson \u2197</a></p>`;
 }
 $('todayL').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=wkNow();
  if(b.dataset.open){pick=+b.dataset.open;renderReading();location.hash='#reading';if(location.hash==='#reading')route()}
@@ -675,7 +671,7 @@ $('todayL').addEventListener('click',e=>{const b=e.target.closest('button');if(!
  else if(b.dataset.sknow){const id=b.dataset.sknow,on=!S.known[id];if(on)S.known[id]=Date.now();else delete S.known[id];save();renderLessons();renderToday();
   const s=$('todayL').querySelector('[data-say]');s.click();if(on)toast('Nice. That part is marked known.')}
  else if(b.dataset.go){const[n,v]=b.dataset.go.split(':').map(Number);if(T.id!=='nt')useTrack('nt');goVerse(n,v)}
- else if(b.dataset.wv&&w){const li=b.parentElement,was=li.querySelector('.pl');all('#todayL .vw .pl').forEach(x=>x.remove());all('#todayL [data-wv]').forEach(x=>x.setAttribute('aria-expanded','false'));
+ else if(b.dataset.wv&&w){const li=b.parentElement,was=li.querySelector('.pl');all('#todayL .pl').forEach(x=>x.remove());all('#todayL [data-wv]').forEach(x=>x.setAttribute('aria-expanded','false'));
   if(!was){const v=w.vids[+b.dataset.wv];AU.pause();li.insertAdjacentHTML('beforeend',ytBox(v.id,v.s,v.who));b.setAttribute('aria-expanded','true')}}});
 
 /* ---- render: reading ---- */
