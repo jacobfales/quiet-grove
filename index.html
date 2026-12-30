@@ -365,7 +365,7 @@ body.mini-on .toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
 .sign li span{color:var(--soft);font-size:14px;padding-top:1px}
 .bk .sign{margin:2px 0 12px}.bk .sign .pic{width:64px;height:80px}.bk .sign h3{display:none}.bk .sign .lab{display:none}.bk .sign li{grid-template-columns:64px minmax(0,1fr)}
 </style>
-<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Religion"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){if(window.top!==window)return;const mine="1798664822";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Religion"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){if(window.top!==window)return;const mine="1798664982";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
 <body>
 <header class="top">
  <button class="back" id="back" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
@@ -546,12 +546,12 @@ body.mini-on .toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
  <ul><li><b>En el nombre de Jesucristo, amén.</b></li></ul>
 </template>
 
-<script src="lessons.js?v=1798664822"></script>
-<script src="edited.js?v=1798664822"></script>
-<script src="bom-context.js?v=1798664822"></script>
-<script src="videos.js?v=1798664822"></script>
-<script src="nt-context.js?v=1798664822"></script>
-<script src="cfm.js?v=1798664822"></script>
+<script src="lessons.js?v=1798664982"></script>
+<script src="edited.js?v=1798664982"></script>
+<script src="bom-context.js?v=1798664982"></script>
+<script src="videos.js?v=1798664982"></script>
+<script src="nt-context.js?v=1798664982"></script>
+<script src="cfm.js?v=1798664982"></script>
 <script>
 {
 const $=id=>document.getElementById(id), all=(q,r=document)=>[...r.querySelectorAll(q)];
@@ -841,16 +841,21 @@ document.querySelector('[data-view=reading]').addEventListener('input',e=>{if(!e
 let mFilter='',mSort='book',mFind='';
 /* ask the phone to keep this app's saved data, so marks are not cleared when space runs low */
 try{navigator.storage?.persist?.()}catch(e){}
-function renderMarks(){const box=$('marksL'),ks=Object.keys(S.marks).filter(k=>{if(T.mk?!k.startsWith(T.mk):!/^\d/.test(k))return false;const[n,v]=k.slice(T.mk.length).split(':').map(Number);return n>=1&&n<=T.total&&v>=1});
+/* every mark in one list (Jacob 12/30/26: "everything I mark should go there"): New Testament and Book of Mormon together */
+const mTrack=k=>k.startsWith('nt:')?TR.nt:/^\d/.test(k)?TR.bom:null;
+const mPos=k=>{const tk=mTrack(k);return tk?[tk,...k.slice(tk.mk.length).split(':').map(Number)]:[null,0,0]};
+const mRef=(tk,n,v)=>(tk.BOOKS[tk.CH[n-1].b][1]===1?tk.CH[n-1].name+' 1':tk.CH[n-1].name)+':'+v;
+function renderMarks(){const box=$('marksL'),ks=Object.keys(S.marks).filter(k=>{const[tk,n,v]=mPos(k);return tk&&n>=1&&n<=tk.total&&v>=1});
  if(!ks.length){box.innerHTML='<p class="mempty">Tap any verse while you read. Pick a color, and it shows up here.</p>'+mKey();return}
  const cnt=c=>ks.filter(k=>S.marks[k].c===c).length,f=mFind.trim().toLowerCase(),
-  show=ks.filter(k=>{const m=S.marks[k],[n,v]=k.slice(T.mk.length).split(':').map(Number);return (!mFilter||m.c===mFilter)&&(!f||((m.t||'')+' '+(m.note||'')+' '+ref(n,v)).toLowerCase().includes(f))});
- const pos=k=>k.slice(T.mk.length).split(':').map(Number),item=k=>{const[n,v]=pos(k),m=S.marks[k];
-  return `<li class="m${esc(m.c)}"><button type="button" class="r" data-go="${n}:${v}"><span class="bar"></span><span class="t"><b>${esc(ref(n,v))}<span class="md">${m.at?esc(new Date(m.at).toLocaleDateString('en-US',{month:'short',day:'numeric'})):''}</span></b><span class="q">${esc(m.t||'')}</span>${m.note?`<span class="nt">${esc(m.note)}</span>`:''}</span>${CHEV}</button></li>`};
+  show=ks.filter(k=>{const m=S.marks[k],[tk,n,v]=mPos(k);return (!mFilter||m.c===mFilter)&&(!f||((m.t||'')+' '+(m.note||'')+' '+mRef(tk,n,v)).toLowerCase().includes(f))});
+ const item=k=>{const[tk,n,v]=mPos(k),m=S.marks[k];
+  return `<li class="m${esc(m.c)}"><button type="button" class="r" data-go="${tk.id}:${n}:${v}"><span class="bar"></span><span class="t"><b>${esc(mRef(tk,n,v))}<span class="md">${m.at?esc(new Date(m.at).toLocaleDateString('en-US',{month:'short',day:'numeric'})):''}</span></b><span class="q">${esc(m.t||'')}</span>${m.note?`<span class="nt">${esc(m.note)}</span>`:''}</span>${CHEV}</button></li>`};
  let body='';
  if(mSort==='new')body='<ul class="ig">'+show.sort((a,b)=>(S.marks[b].at||0)-(S.marks[a].at||0)).map(item).join('')+'</ul>';
- else{const by={};show.sort((a,b)=>{const[x,y]=pos(a),[p,q]=pos(b);return x-p||y-q}).forEach(k=>{const b=CH[pos(k)[0]-1].b;(by[b]=by[b]||[]).push(k)});
-  body=Object.keys(by).map(b=>`<p class="gh">${esc(BOOKS[b][0])}</p><ul class="ig">${by[b].map(item).join('')}</ul>`).join('')}
+ else{const by=new Map(),ord=k=>{const[tk,n,v]=mPos(k);return (tk.id==='nt'?0:1e6)+n*1e3+v};
+  show.sort((a,b)=>ord(a)-ord(b)).forEach(k=>{const[tk,n]=mPos(k),g=tk.BOOKS[tk.CH[n-1].b][0];if(!by.has(g))by.set(g,[]);by.get(g).push(k)});
+  body=[...by].map(([g,ls])=>`<p class="gh">${esc(g)}</p><ul class="ig">${ls.map(item).join('')}</ul>`).join('')}
  box.innerHTML=`<div class="mf" role="group" aria-label="Show"><button type="button" data-mf="" aria-pressed="${!mFilter}">All ${ks.length}</button>${MC.map(([k,nm])=>cnt(k)?`<button type="button" class="m${k}" data-mf="${k}" aria-pressed="${mFilter===k}"><i></i>${nm} ${cnt(k)}</button>`:'').join('')}</div>
   <input type="search" id="mFind" class="mfind" placeholder="Search your verses and notes" aria-label="Search your marked verses and notes" value="${esc(mFind)}">
   <div class="row" style="display:flex;gap:18px"><button type="button" class="link" data-ms="book" aria-pressed="${mSort==='book'}" style="${mSort==='book'?'color:var(--ink)':''}">Book order</button><button type="button" class="link" data-ms="new" aria-pressed="${mSort==='new'}" style="${mSort==='new'?'color:var(--ink)':''}">Newest first</button></div>
@@ -859,7 +864,7 @@ const mKey=()=>`<p class="sub2" style="margin-top:22px">Colors: ${MC.map(([k,nm]
 $('marksL').addEventListener('input',e=>{if(e.target.id!=='mFind')return;mFind=e.target.value;const at=e.target.selectionStart;renderMarks();const i=$('mFind');i.focus();i.setSelectionRange(at,at)});
 $('marksL').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if('mf' in b.dataset){mFilter=b.dataset.mf;renderMarks()}else if(b.dataset.ms){mSort=b.dataset.ms;renderMarks()}
- else if(b.dataset.go){const[n,v]=b.dataset.go.split(':').map(Number);goVerse(n,v)}});
+ else if(b.dataset.go){const[k,n,v]=b.dataset.go.split(':');useTrack(k);goVerse(+n,+v)}});
 /* open the chapter (today's, or in Everything) and jump to the verse */
 function goVerse(n,v){const onToday=n===(doneToday()||nextIdx());location.hash=onToday?T.h:T.h+'-all';
  if(!onToday){const bk=document.querySelector(`#allBooks .bk[data-b="${CH[n-1].b}"]`);if(bk)bk.open=true;const ch=document.querySelector(`#allBooks .ch1[data-l="${n}"]`);if(ch)ch.open=true}
