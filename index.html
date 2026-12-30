@@ -150,6 +150,12 @@ h3.h{font-size:24px;margin-top:34px}
 .ig .end{color:var(--soft);font-size:16px;white-space:nowrap}
 .ig .chev{color:var(--soft);opacity:.7;display:block}
 .ig .chev svg{width:15px;height:15px;display:block}
+#todayL .pts{padding:0 16px 14px 16px}#todayL .pts ol{margin:0;padding-left:22px;display:grid;gap:6px;font-size:17px;line-height:1.4}#todayL .pts i{color:var(--soft);font-style:normal;font-size:15px}
+#todayL .pts li::before{display:none}#todayL .pts .acts{display:flex;gap:18px;align-items:center;margin-top:12px}#todayL .pts .acts a{display:inline;width:auto;min-height:0;padding:0;color:var(--acc);font-weight:600}#todayL .pts .acts .ghost{width:auto}
+#todayL p.note{font-size:14px;line-height:1.4;color:var(--soft);margin:8px 16px 0;padding:0;border:0}
+#todayL .pl{padding:0 16px 14px}#todayL .pl a{display:inline-flex;width:auto;min-height:44px;padding:0;color:var(--acc);font-weight:600}#todayL .note{margin:8px 16px 0}
+.wk summary{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px 10px 16px;cursor:pointer;list-style:none}.wk summary::-webkit-details-marker{display:none}
+.wk ol{list-style:none;margin:0;padding:0 16px 12px}.wk ol li{display:flex;gap:12px;padding:5px 0;font-size:16px}.wk ol li span{width:34px;color:var(--soft);flex:none}.wk ol li.on{font-weight:600}.wk ol small{color:var(--soft)}
 .gf{font-size:13px;color:var(--soft);margin:7px 16px 0}
 .libframe{display:block;width:100%;border:0;background:#fff;height:calc(100dvh - 53px - 63px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 @media(min-width:760px){.libframe{height:calc(100dvh - 53px)}}
@@ -355,7 +361,7 @@ body.mini-on .toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
 .sign li span{color:var(--soft);font-size:14px;padding-top:1px}
 .bk .sign{margin:2px 0 12px}.bk .sign .pic{width:64px;height:80px}.bk .sign h3{display:none}.bk .sign .lab{display:none}.bk .sign li{grid-template-columns:64px minmax(0,1fr)}
 </style>
-<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Religion"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){if(window.top!==window)return;const mine="1798279046";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Religion"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){if(window.top!==window)return;const mine="1798661703";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
 <body>
 <header class="top">
  <button class="back" id="back" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
@@ -387,7 +393,7 @@ body.mini-on .toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
   </div></div>
  </div>
  <div class="wrap">
-  <p class="gh">Keep going</p><ul class="ig" id="todayRows"></ul>
+  <div id="todayL"></div>
  </div>
 </section>
 
@@ -495,7 +501,7 @@ body.mini-on .toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
 <nav class="tabs" aria-label="Sections">
  <a href="#today" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M6 18a6 6 0 0112 0M12 5v3M5.6 9.6l2 2M18.4 9.6l-2 2"/></svg>Today</a>
  <a href="#reading" data-tab="reading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5V18c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6zm0 0v13.5"/></svg>Reading</a>
- <a href="#lessons" data-tab="lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5" stroke-linecap="round"/></svg>Lessons</a>
+ 
  <a href="#sacrament" data-tab="sacrament"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 4h10l-1.5 7a3.5 3.5 0 01-7 0z"/><path d="M12 14.5V20M8.5 20h7" stroke-linecap="round"/></svg>Sacrament</a>
  <a href="#memory" data-tab="memory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10l8-6 8 6v10H4z"/><path d="M12 9.5a2.2 2.2 0 011.2 4l.6 3h-3.6l.6-3a2.2 2.2 0 011.2-4z"/></svg>Memory</a>
  <a href="#book" data-tab="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h11a1 1 0 011 1v16H7a2 2 0 01-2-2V5a2 2 0 011-2z"/><path d="M5 18a2 2 0 012-2h11" /></svg>Library</a>
@@ -536,11 +542,12 @@ body.mini-on .toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
  <ul><li><b>En el nombre de Jesucristo, amén.</b></li></ul>
 </template>
 
-<script src="lessons.js?v=1798279046"></script>
-<script src="edited.js?v=1798279046"></script>
-<script src="bom-context.js?v=1798279046"></script>
-<script src="videos.js?v=1798279046"></script>
-<script src="nt-context.js?v=1798279046"></script>
+<script src="lessons.js?v=1798661703"></script>
+<script src="edited.js?v=1798661703"></script>
+<script src="bom-context.js?v=1798661703"></script>
+<script src="videos.js?v=1798661703"></script>
+<script src="nt-context.js?v=1798661703"></script>
+<script src="cfm.js?v=1798661703"></script>
 <script>
 {
 const $=id=>document.getElementById(id), all=(q,r=document)=>[...r.querySelectorAll(q)];
@@ -557,9 +564,14 @@ const KEY='religion-app-v1';
 /* marks = verses you marked: {"chapter:verse": {c: color key, t: the verse words, note, at: when}} */
 /* nt = the New Testament reading (Dec 26 2026): its own readings, cur and more, so the Book of Mormon numbers above are never touched. Its marks are "nt:chapter:verse". */
 const freshNT=o=>({readings:o&&o.readings&&typeof o.readings==='object'?o.readings:{},cur:o&&o.cur||0,more:o&&o.more||''});
-const fresh=o=>({readings:o.readings||{},known:o.known||{},dm:o.dm||{},cur:o.cur||0,more:o.more||'',marks:o.marks&&typeof o.marks==='object'?o.marks:{},nt:freshNT(o.nt&&typeof o.nt==='object'?o.nt:null)});
+/* ntv 2 (Dec 30 2026): Matthew to John were added in front of Acts, so New Testament chapter numbers from before move up 89 (Acts 1 was 1, now 90) */
+const mig=o=>{if(!o||o.ntv===2)return o;o={...o};
+ if(o.nt&&typeof o.nt==='object'){const nt={...o.nt},r={};Object.keys(nt.readings||{}).forEach(k=>{if(+k>=1)r[+k+89]=nt.readings[k]});nt.readings=r;if(nt.cur)nt.cur=+nt.cur+89;o.nt=nt}
+ if(o.marks&&typeof o.marks==='object'){const m={};Object.keys(o.marks).forEach(k=>{const x=k.match(/^nt:(\d+):(\d+)$/);m[x?'nt:'+(+x[1]+89)+':'+x[2]:k]=o.marks[k]});o.marks=m}
+ return o};
+const fresh=o=>{o=mig(o);return {readings:o.readings||{},known:o.known||{},dm:o.dm||{},cur:o.cur||0,more:o.more||'',marks:o.marks&&typeof o.marks==='object'?o.marks:{},nt:freshNT(o.nt&&typeof o.nt==='object'?o.nt:null),ntv:2}};
 let S=fresh({});
-try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object')S=fresh(o)}catch(e){}
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object'){S=fresh(o);if(o.ntv!==2)localStorage.setItem(KEY,JSON.stringify(S))}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save on this device')}};
 
 /* ---- two readings: the New Testament every day (Dec 26 2026), and the Book of Mormon, kept whole under Library > Otros ---- */
@@ -582,10 +594,20 @@ const TR={
 let T=TR.nt,{BOOKS,CH,first}=T;
 const R=()=>T.st(); /* the progress of the reading on screen */
 const readIdx=(t=T)=>Object.keys(t.st().readings).map(Number).filter(i=>i>=1&&i<=t.total);
-const nextIdx=(t=T)=>{const s=t.st();if(s.cur)return s.cur;const r=readIdx(t);return r.length?Math.max(...r)+1:1};
+/* ---- Come, Follow Me 2027: the Church's week, split into days (src/cfm2027.py). The New Testament reading follows it. ---- */
+const CW=window.CFM.weeks,DAY=864e5,wkNow=(d=today())=>CW.find(w=>w.s<=d&&d<=w.e)||null,dayOf=(w,d=today())=>Math.round((parse(d)-parse(w.s))/DAY);
+const ntRead=c=>!!S.nt.readings[c];
+let pick=0; /* a chapter opened from Today */
+/* today's chapter: the first one not read yet from today, then from earlier this week. All done: the one you read today. "Read one more": the next one in the plan. */
+function ntPick(){if(pick)return pick;const w=wkNow(),un=c=>!ntRead(c);
+ if(!w)return CW.flatMap(x=>x.ch).find(un)||1;
+ const di=dayOf(w),tod=w.days[di]||[],early=w.days.slice(0,di).flat();let c=tod.find(un)||early.find(un);if(c)return c;
+ if(S.nt.more===today()){c=w.days.slice(di+1).flat().find(un)||CW.slice(CW.indexOf(w)+1).flatMap(x=>x.ch).find(un);if(c)return c}
+ return w.ch.filter(x=>ntRead(x)&&S.nt.readings[x].date===today()).sort((a,b)=>(S.nt.readings[b].at||0)-(S.nt.readings[a].at||0))[0]||tod[0]||early[early.length-1]||w.ch[0]}
+const nextIdx=(t=T)=>{if(t.id==='nt')return ntPick();const s=t.st();if(s.cur)return s.cur;const r=readIdx(t);return r.length?Math.max(...r)+1:1};
 const today=()=>ymd(new Date());
 /* the chapter you already read today, unless you asked for one more */
-const doneToday=(t=T)=>{const s=t.st();return s.more===today()?0:readIdx(t).filter(i=>s.readings[i].date===today()).sort((a,b)=>(s.readings[b].at||0)-(s.readings[a].at||0))[0]||0};
+const doneToday=(t=T)=>{if(t.id==='nt'){const n=ntPick();return ntRead(n)?n:0}const s=t.st();return s.more===today()?0:readIdx(t).filter(i=>s.readings[i].date===today()).sort((a,b)=>(s.readings[b].at||0)-(s.readings[a].at||0))[0]||0};
 
 /* ---- toast with undo ---- */
 let undoFn=null,tt=0;
@@ -606,20 +628,55 @@ const firstOpen=()=>{for(const l of ED)for(let i=0;i<l.s.length;i++)if(!S.known[
 
 const CHEV='<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></span>';
 /* ---- render: today ---- */
+const WD=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const ytBox=(id,s,lab)=>`<div class="pl"><iframe src="https://www.youtube-nocookie.com/embed/${id}?start=${s||0}&autoplay=1&playsinline=1&rel=0" title="${esc(lab)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><a class="link" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${id}&t=${s||0}s">Open in YouTube</a></div>`;
+const OUT='<span class="end" aria-label="opens the website">↗</span>';
+const row=(inner,h)=>h.startsWith('sheet:')?`<li><button class="r" type="button" data-sheet="${h.slice(6)}">${inner}${CHEV}</button></li>`:h.startsWith('http')?`<li><a href="${esc(h)}" target="_blank" rel="noopener">${inner}${OUT}</a></li>`:`<li><a href="${h}">${inner}${CHEV}</a></li>`;
+const tx=(b,s)=>`<span class="t"><b>${esc(b)}</b>${s?`<small>${esc(s)}</small>`:''}</span>`;
+/* his own Spanish lesson part, like "l3-4" = Lesson 3, part 4 */
+const myPart=k=>{const[id,i]=k.split('-');const l=[...L,...ED].find(x=>x.id===id);return l&&l.s[+i-1]?{l,s:l.s[+i-1],id:secId(l,+i-1)}:null};
 function renderToday(){
- const t=TR.nt,d=doneToday(t),n=d||nextIdx(t),end=n>t.total;
- $('hLab').textContent=end?t.name:d?'Done for today ✓':'Today\'s chapter';
- $('hCh').textContent=end?'Finished':t.CH[n-1].name;
- $('hSub').textContent=end?`All ${t.total} chapters. Start again whenever you want.`:t.title(n)+'.';
- const [fl,fi]=firstOpen();
- const rows=[
-  ['#'+secId(fl,fi),'Message to work on',fl.t+', '+fl.s[fi].t],
-  ['#sacrament','Sunday','Sacrament journal'],
-  ['sheet:pray','Praying in Spanish','The 3 forms'],
-  ['sheet:prayers','Sacrament prayers','El pan y el agua']];
- $('todayRows').innerHTML=rows.map(([h,k,v])=>{const inner=`<span class="t"><b>${esc(k)}</b><small>${esc(v)}</small></span>${CHEV}`;
-  return h.startsWith('sheet:')?`<li><button class="r" type="button" data-sheet="${h.slice(6)}">${inner}</button></li>`:`<li><a href="${h}">${inner}</a></li>`}).join('');
+ const t=TR.nt,w=wkNow(),sun=[['#sacrament','Sacrament journal','Before and after the sacrament'],['sheet:prayers','Sacrament prayers','El pan y el agua'],['sheet:pray','Praying in Spanish','The 3 forms']];
+ const sunG=`<p class="gh">Sunday</p><ul class="ig">${sun.map(([h,k,v])=>row(tx(k,v),h)).join('')}</ul>`;
+ if(!w){const before=today()<CW[0].s;$('hLab').textContent='Come, Follow Me';$('hCh').textContent=before?'Starts '+nice(CW[0].s):'2027 is done';
+  $('hSub').textContent=before?'The New Testament, one week at a time.':'You read the whole New Testament this year.';$('hGo').hidden=true;$('todayL').innerHTML=sunG;return}
+ const di=dayOf(w),tod=w.days[di]||[],early=w.days.slice(0,di).flat().filter(c=>!ntRead(c)||S.nt.readings[c].date===today()),p=w.pmg,mine=p.k&&myPart(p.k),left=tod.filter(c=>!ntRead(c)).length+early.filter(c=>!ntRead(c)).length;
+ $('hLab').textContent=`Week ${w.n} of 52, ${nice(w.s)} to ${nice(w.e)}`;$('hCh').textContent=w.b;$('hSub').textContent='\u201c'+w.t+'\u201d';
+ $('hGo').hidden=false;$('hGo').textContent=!tod.length&&!early.length?'See the week':left?'Read today\u2019s chapter':'Done for today \u2713';$('hGo').setAttribute('href',!tod.length&&!early.length?'#reading-all':'#reading');
+ /* 1. today's reading */
+ const chRow=(c,s)=>`<li><button class="r" type="button" data-open="${c}">${tx(t.CH[c-1].name,s)}${ntRead(c)?'<span class="end">\u2713</span>':''}${CHEV}</button></li>`;
+ let g1=tod.map(c=>chRow(c,(w.lab[di]?'Verses '+w.lab[di]+'. ':'')+t.title(c))).join('')+early.map(c=>chRow(c,(ntRead(c)?'You read it today. ':'From earlier this week. ')+t.title(c))).join('');
+ if(!g1)g1=di===6?`<li><a href="#sacrament">${tx('Sunday: church day','No new chapter. Take the sacrament journal with you.')}${CHEV}</a></li>`
+  :`<li><a href="#reading-marks">${tx('No new chapter today','Go deeper: say the lesson below out loud, re-read a verse you marked, or watch one video.')}${CHEV}</a></li>`;
+ /* 2. Preach My Gospel this week */
+ const sayB=mine?`<li class="say1"><button class="r" type="button" data-say aria-expanded="false">${tx('Say it out loud: '+mine.s.t,mine.l.n+(mine.l.t?', '+mine.l.t:'')+'. Say it in Spanish first, then tap to check.')}${S.known[mine.id]?'<span class="end">\u2713</span>':''}${CHEV}</button>
+   <div class="pts" hidden><ol>${mine.s.p.map(x=>`<li>${esc(x.t)}${x.r?` <i>${esc(x.r)}</i>`:''}</li>`).join('')}</ol><div class="acts"><button class="ghost" type="button" data-sknow="${mine.id}" aria-pressed="${!!S.known[mine.id]}">${S.known[mine.id]?'\u2713 I know it':'I know it'}</button><a class="link" href="#${mine.id}">See the whole lesson</a></div></div></li>`
+  :row(tx('Say it out loud: '+p.s,p.t+'. '+p.say),p.u);
+ const [vc,vv]=p.vn;
+ const g2=sayB+`<li><button class="r" type="button" data-go="${vc}:${vv}">${tx(p.v,p.pv?'Preach My Gospel teaches with this verse':'A good verse for this lesson')}${CHEV}</button></li>`
+  +row(tx('Christlike attribute: '+w.at,w.ad),window.CFM.attrUrl)
+  +row(tx('Study tip',w.tip),'https://www.churchofjesuschrist.org/study/manual/preach-my-gospel-2023/04-chapter-2?lang=spa')
+  +row(tx('Read it in Preach My Gospel',mine?mine.l.t||mine.s.t:p.t),p.u);
+ /* 3. videos, all optional */
+ const other=w.vids.some(v=>!v.kind.startsWith('Latter-day Saint'));
+ const g3=w.vids.map((v,j)=>`<li><button class="r" type="button" data-wv="${j}" aria-expanded="false">${tx(v.who,v.kind+'. '+v.about)}${CHEV}</button></li>`).join('');
+ /* 4. the week */
+ const plan=w.days.map((d,i)=>`<li${i===di?' class="on"':''}><span>${WD[i].slice(0,3)}</span>${d.length?d.map(c=>esc(t.CH[c-1].name)+(ntRead(c)?' \u2713':'')).join(', ')+(w.lab[i]?` <small>${esc(w.lab[i])}</small>`:''):i===6?'Church':'<small>Go deeper</small>'}</li>`).join('');
+ const g4=`<li><details class="wk"><summary>${tx('The week\u2019s plan',w.ch.filter(ntRead).length+' of '+w.ch.length+' chapters read')}</summary><ol>${plan}</ol></details></li>`
+  +row(tx('Come, Follow Me lesson',w.t),w.u)+(w.x?row(tx(w.x[0],'Also in this week\u2019s reading'),w.x[1]):'');
+ $('todayL').innerHTML=`<p class="gh">Today, ${WD[di]}</p><ul class="ig">${g1}</ul>${di===6?sunG:''}
+  <p class="gh">Preach My Gospel this week</p><ul class="ig">${g2}</ul>
+  <p class="gh">Watch, if you want</p><ul class="ig vw">${g3}</ul>${other?'<p class="sub2 note">Bishop Barron, BibleProject and N. T. Wright are other Christians. They see some things differently, like the Godhead and priesthood. Listen for what helps you love Jesus more.</p>':''}
+  <p class="gh">This week</p><ul class="ig">${g4}</ul>${di===6?'':sunG}`;
 }
+$('todayL').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=wkNow();
+ if(b.dataset.open){pick=+b.dataset.open;renderReading();location.hash='#reading';if(location.hash==='#reading')route()}
+ else if('say' in b.dataset){const d=b.parentElement.querySelector('.pts'),o=d.hidden;d.hidden=!o;b.setAttribute('aria-expanded',o)}
+ else if(b.dataset.sknow){const id=b.dataset.sknow,on=!S.known[id];if(on)S.known[id]=Date.now();else delete S.known[id];save();renderLessons();renderToday();
+  const s=$('todayL').querySelector('[data-say]');s.click();if(on)toast('Nice. That part is marked known.')}
+ else if(b.dataset.go){const[n,v]=b.dataset.go.split(':').map(Number);if(T.id!=='nt')useTrack('nt');goVerse(n,v)}
+ else if(b.dataset.wv&&w){const li=b.parentElement,was=li.querySelector('.pl');all('#todayL .vw .pl').forEach(x=>x.remove());all('#todayL [data-wv]').forEach(x=>x.setAttribute('aria-expanded','false'));
+  if(!was){const v=w.vids[+b.dataset.wv];AU.pause();li.insertAdjacentHTML('beforeend',ytBox(v.id,v.s,v.who));b.setAttribute('aria-expanded','true')}}});
 
 /* ---- render: reading ---- */
 const bar=set=>{let at=0;return BOOKS.map(([b,c])=>{let k=0;for(let i=1;i<=c;i++)if(set.has(at+i))k++;at+=c;return `<i style="flex:${c}"><u style="width:${(k/c*100).toFixed(1)}%"></u></i>`}).join('')};
@@ -702,6 +759,7 @@ const settleAll=()=>all('.txt[data-n]').forEach(settle);document.fonts?.ready.th
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(settleAll,120)});
 document.querySelector('[data-view=reading]').addEventListener('toggle',e=>{if(e.target.matches('.fold')){const b=e.target.closest('.les1').querySelector('.txt');settle(b)}},true);
 const fillAll=()=>all('.txt[data-n]').forEach(b=>{if(!TX[T.id+lang+b.dataset.n]||!b.querySelector('.vs'))fill(b);else settle(b)});
+const ntMeta=n=>{const w=wkNow()||CW.find(x=>x.ch.includes(n));if(!w)return '';const k=w.ch.filter(ntRead).length;return `Come, Follow Me week ${w.n}: ${esc(w.b)}. ${k} of ${w.ch.length} read this week.`};
 function renderReading(){
  const r=readIdx(),set=new Set(r),d=doneToday(),n=d||nextIdx();
  /* today: the chapter you are on */
@@ -709,7 +767,7 @@ function renderReading(){
  else{
   const prev=n>1?n-1:0,did='<span class="done">✓ Done for today</span>'+(d<T.total?'<button class="link" type="button" data-more>Read one more</button>':''),btn='<button class="btn" type="button" data-read>I read it</button>';
   const L=$('dayL'),old=L.querySelector('.vids iframe')&&L.dataset.t===T.id&&L.querySelector('.txt').dataset.n==n?L:null,html=`<div class="lh"><div><p class="lab">${d?'You read this today':'Read this today'}</p><h2>${esc(CH[n-1].name)}</h2><p class="t">${esc(T.title(n))}</p></div><div class="go">${d?did:btn}</div></div>
-   <p class="meta">${r.length} of ${T.total} chapters${d?(nextIdx()<=T.total?`. Tomorrow: ${esc(CH[nextIdx()-1].name)}`:''):R().readings[prev]?`. Last time: ${esc(CH[prev-1].name)}, ${esc(T.title(prev))}`:''}</p>
+   <p class="meta">${T.id==='nt'?ntMeta(n):`${r.length} of ${T.total} chapters${d?(nextIdx()<=T.total?`. Tomorrow: ${esc(CH[nextIdx()-1].name)}`:''):R().readings[prev]?`. Last time: ${esc(CH[prev-1].name)}, ${esc(T.title(prev))}`:''}`}</p>
    ${lessonFor(n,!folded).replace('@@END@@',d?did:btn)}`;
   /* a video is playing: change only the words around it, so "I read it" does not stop the sound */
   if(old){const f=document.createElement('template');f.innerHTML=html;['.lh','.meta','.end'].forEach(q=>L.querySelector(q).replaceWith(f.content.querySelector(q)))}else L.innerHTML=html;L.dataset.t=T.id;
@@ -727,15 +785,15 @@ function renderReading(){
  const old=r.filter(i=>{const x=R().readings[i];return x.j||x.s||x.q}).sort((a,b)=>b-a);
  $('oldNotes').innerHTML=old.length?`<details class="bk"><summary><b>Old notes</b><span>${old.length}</span></summary>${old.map(i=>{const x=R().readings[i];return `<div class="note"><h4>${esc(CH[i-1].name)}<span>${x.date?esc(nice(x.date)):''}</span></h4>${[['Jacob',x.j],['Sydney',x.s],['Questions',x.q]].filter(p=>p[1]).map(([w,t])=>`<p><span class="who">${w}</span>${esc(t)}</p>`).join('')}</div>`}).join('')}</details>`:'';
 }
-const inside=(i,open)=>lessonFor(i,open??!folded).replace('@@END@@',`${R().readings[i]?'<span class="done">✓ You read this</span>':`<button class="btn" type="button" data-rd="${i}">I read it</button>`}${i===nextIdx()?'':`<button class="link" type="button" data-start="${i}">Start from here</button>`}`);
+const inside=(i,open)=>lessonFor(i,open??!folded).replace('@@END@@',`${R().readings[i]?'<span class="done">✓ You read this</span>':`<button class="btn" type="button" data-rd="${i}">I read it</button>`}${i===nextIdx()||T.id==='nt'?'':`<button class="link" type="button" data-start="${i}">Start from here</button>`}`);
 $('allBooks').addEventListener('toggle',e=>{const d=e.target;if(d.classList.contains('ch1')&&d.open&&!d.querySelector('.les1')){d.lastElementChild.innerHTML=inside(+d.dataset.l);fillAll()}},true);
 /* every change to what you read goes through here, so Undo always works */
 function change(fn,msg,after){const old=JSON.stringify(S);fn();save();renderReading();renderToday();if(msg)toast(msg,after?after.fn:()=>{S=fresh(JSON.parse(old));save();renderReading();renderToday()},after&&after.label)}
 const mark=(i,date)=>{R().readings[i]={...R().readings[i],date,at:Date.now()}};
 document.querySelector('[data-view=reading]').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
- if('read' in b.dataset){const i=nextIdx();change(()=>{mark(i,today());R().cur=i+1;R().more=''},CH[i-1].name+' done');scrollTo(0,0)}
- else if('more' in b.dataset){change(()=>{R().more=today()});scrollTo(0,0)}
+ if('read' in b.dataset){const i=nextIdx();pick=0;change(()=>{mark(i,today());R().cur=i+1;R().more=''},CH[i-1].name+' done');scrollTo(0,0)}
+ else if('more' in b.dataset){pick=0;change(()=>{R().more=today()});scrollTo(0,0)}
  else if(b.dataset.rd){const i=+b.dataset.rd;change(()=>{if(R().readings[i])delete R().readings[i];else mark(i,'')},R().readings[i]?'Took the check off '+CH[i-1].name:'Checked '+CH[i-1].name)}
  else if(b.dataset.start){const i=+b.dataset.start,before=[...Array(i-1)].map((_,k)=>k+1).filter(k=>!R().readings[k]);
   change(()=>{R().cur=i;R().more=today()},'You are on '+CH[i-1].name,before.length?{label:before.length>1?`Check the ${before.length} before it`:'Check the one before it',fn:()=>change(()=>before.forEach(k=>mark(k,'')),'Checked '+before.length)}:null);location.hash=T.h;scrollTo(0,0)}
@@ -822,7 +880,7 @@ $('bkGo').addEventListener('click',async()=>{let o;try{o=JSON.parse(await naviga
 /* ---- podcast player: a real audio file, so it keeps playing when you leave the app or lock the phone.
    It sits above the tabs and stays when you change tabs. Where you stopped is saved, so it picks up there next time. ---- */
 const AU=$('au'),AKEY='religion-audio';let AQ=null; /* AQ = what is loaded: {n, u, next, part, t} */
-try{const o=JSON.parse(localStorage.getItem(AKEY)||'null');if(o&&o.u&&TR[o.k||'bom']&&o.n>=1&&o.n<=TR[o.k||'bom'].total)AQ=o}catch(e){}
+try{const o=JSON.parse(localStorage.getItem(AKEY)||'null');if(o&&o.u&&TR[o.k||'bom']&&o.n>=1&&o.n<=TR[o.k||'bom'].total&&(o.k!=='nt'||o.v2))AQ=o}catch(e){}
 const aA=q=>TR[q.k||'bom'].auds[q.n-1],aName=q=>TR[q.k||'bom'].CH[q.n-1].name,aPart=q=>aA(q).next||q.part===2?' \u00b7 Part '+q.part:'';
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return (h?h+':'+pad(m):m)+':'+pad(s%60)};
 const aTitle=q=>aName(q)+' \u00b7 '+aA(q).t;
@@ -840,7 +898,7 @@ AU.addEventListener('loadedmetadata',()=>{if(AQ&&Math.abs(AU.currentTime-(AQ.t||
 function aPlay(){if(!AQ)return;if(!AU.src)aLoad();all('.vids .pl').forEach(x=>x.remove());all('[data-vid]').forEach(x=>x.setAttribute('aria-expanded','false'));
  AU.play().catch(()=>toast('Could not play. Check your internet.'));aMeta()}
 function aTap(n){if(AQ&&AQ.n===n&&(AQ.k||'bom')===T.id){AU.paused?aPlay():AU.pause();return}
- aSave();const A=T.auds[n-1];AQ={k:T.id,n,u:A.u,next:A.next,part:A.part,t:A.s};AU.removeAttribute('src');aPlay();aShow()}
+ aSave();const A=T.auds[n-1];AQ={k:T.id,n,u:A.u,next:A.next,part:A.part,t:A.s,v2:1};AU.removeAttribute('src');aPlay();aShow()}
 function aMeta(){if(!('mediaSession' in navigator)||!AQ)return;
  try{const A=aA(AQ);navigator.mediaSession.metadata=new MediaMetadata({title:aTitle(AQ),artist:A.artist+' \u00b7 '+A.sub+aPart(AQ),album:A.album,artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}}
 const aSkip=s=>{if(!AQ)return;if(!AU.src){AQ.t=Math.max(0,(AQ.t||0)+s);aShow();return}AU.currentTime=Math.max(0,Math.min((AU.duration||1e9)-1,AU.currentTime+s));aSave();aShow()};
@@ -892,8 +950,10 @@ const LIB=[
   {id:'ot',h:'Old Testament',t:'Old Testament',s:'Creation to Malachi, and who ruled when'},
   {id:'nt',h:'New Testament',t:'New Testament',s:'Jesus\'s life and Paul\'s trips'}]},
  {g:'Commentaries',sub:'What the scholars say',c:'#2f6d9c',items:[
-  {url:'https://followhim.co/',t:'followHIM',s:'Hank Smith + John Bytheway'},
-  {url:'https://www.youtube.com/@hankrsmith/videos',t:'Hank Smith videos',s:'His BYU lectures'},
+  {url:'https://www.youtube.com/@BishopBarron/videos',t:'Bishop Robert Barron',s:'Catholic bishop, Word on Fire sermons'},
+  {url:'https://www.youtube.com/@bibleproject/videos',t:'BibleProject',s:'Short cartoon overview of every book'},
+  {url:'https://www.youtube.com/channel/UCpumfWNEXE5YbL5QMjg5agA/videos',t:'Unshaken',s:'Jared Halverson, verse by verse'},
+  {url:'https://www.youtube.com/@ScriptureCentral/videos',t:'Scripture Central',s:'Taylor Halverson and Tyler Griffin'},
   {url:'https://scripturecentral.org/knowhy',t:'KnoWhy',s:'Scripture Central, short answers'},
   {url:'https://bookofmormon.online/',t:'John W. Welch',s:'BoM verse by verse'},
   {url:'https://rsc.byu.edu/',t:'BYU Religious Studies',s:'Articles by professors'},
@@ -912,7 +972,10 @@ const LIB=[
   {id:'paul-test',t:'Paul\'s Letters Test',s:'Practice test'}]},
  {g:'Sunday and lessons',c:'#6d5aa6',items:[
   {id:'sac-focus',t:'Sacrament Focus',s:'Bread, water, after'},
-  {id:'lecciones',t:'Mis Lecciones',s:'Working on, got it down'}]},
+  {id:'lecciones',t:'Mis Lecciones',s:'Working on, got it down'},
+  {href:'#lessons',t:'My lessons in full',s:'Lessons 1 to 3, faith, the scriptures'},
+  {url:'https://www.churchofjesuschrist.org/study/manual/preach-my-gospel-2023?lang=spa',t:'Predicad Mi Evangelio',s:'Preach My Gospel 2023, the whole book'},
+  {url:'https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027?lang=spa',t:'Ven, sígueme 2027',s:'Come, Follow Me, New Testament'}]},
  {g:'Otros',sub:'The Book of Mormon reading and guide, saved',c:'#8a6d1a',items:[
   {href:'#bom',t:'Book of Mormon reading',s:()=>{const t=TR.bom,n=nextIdx(t),k=readIdx(t).length;return (n>t.total?'Finished':'You are on '+t.CH[n-1].name)+'. '+k+' of '+t.total+' read'}},
   {id:'bom',h:'Book of Mormon',t:'Book of Mormon guide',s:'The whole story in 12 parts, and where you are'},
@@ -958,7 +1021,7 @@ function route(){
  if(view==='book')libFrom='book';
  document.body.classList.toggle('sub',sub);
  all('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===view));
- const tab=view==='libview'||view==='bomnotes'||view==='shelf'||view==='reading'&&T.id==='bom'?'book':view;
+ const tab=view==='lessons'?'today':view==='libview'||view==='bomnotes'||view==='shelf'||view==='reading'&&T.id==='bom'?'book':view;
  all('nav.tabs a').forEach(a=>{if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(spot){const d=spot.closest('details');if(d)d.open=true;spot.scrollIntoView()}else scrollTo(0,0);
  if(view==='reading')settleAll();
@@ -970,7 +1033,7 @@ function renderAll(){renderToday();renderReading();renderLessons();renderLib()}
 $('date').textContent=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
 renderAll();route();
 /* left open overnight: show the new day */
-let day=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&day!==today()){day=today();$('date').textContent=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});renderToday();renderReading()}});
+let day=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&day!==today()){day=today();pick=0;$('date').textContent=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});renderToday();renderReading()}});
 }
 </script>
 </body>
